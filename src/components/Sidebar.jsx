@@ -9,6 +9,7 @@ const NAV = [
   { id: 'investissements', icon: '💡', label: 'Investissements', group: null },
   { id: 'marges', icon: '💹', label: 'Marges', group: null },
   { id: 'classement', icon: '🏆', label: 'Classement', group: null },
+  { id: 'aeroport', icon: '✈️', label: 'Boutique aéroport', group: 'Autre boutique' },
 ]
 
 export default function Sidebar({ page, setPage, open, onClose }) {

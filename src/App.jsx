@@ -8,6 +8,7 @@ import Historique from './pages/Historique'
 import Investissements from './pages/Investissements'
 import Marges from './pages/Marges'
 import Classement from './pages/Classement'
+import Aeroport from './pages/Aeroport'
 
 const PAGES = {
   dashboard:  Dashboard,
@@ -18,6 +19,7 @@ const PAGES = {
   investissements: Investissements,
   marges: Marges,
   classement: Classement,
+  aeroport: Aeroport,
 }
 
 export default function App() {
