@@ -4,6 +4,8 @@ import { useInvestissements } from '../hooks/useFirebase'
 import { SCard, Spinner, Empty, Field } from '../components/UI'
 import { fmt, today, currentMonth, monthKey, fmtMonth } from '../lib/utils'
 
+const INVESTISSEURS = ['Celia', 'Sophie']
+
 const CAT_INV = [
   'Marchandises', 'Loyer', 'Salaire', 'Équipement', 'Transport', 'Autre'
 ]
@@ -15,6 +17,7 @@ export default function Investissements() {
   const [desc, setDesc]     = useState('')
   const [mont, setMont]     = useState('')
   const [cat, setCat]       = useState('Marchandises')
+  const [qui, setQui]       = useState('Celia')
   const [date, setDate]     = useState(today())
   const [saving, setSaving] = useState(false)
 
@@ -43,7 +46,7 @@ export default function Investissements() {
   const handleAdd = async () => {
     if (!desc.trim() || !mont) { await alert('Remplissez la description et le montant.', { icon: '💡' }); return }
     setSaving(true)
-    await addInvestissement({ date, desc, cat, montant: Number(mont) })
+    await addInvestissement({ date, desc, cat, qui, montant: Number(mont) })
     setDesc(''); setMont('')
     setSaving(false)
   }
@@ -102,6 +105,11 @@ export default function Investissements() {
           <Field label="Montant (FCFA)">
             <input type="number" value={mont} onChange={e => setMont(e.target.value)} placeholder="0" />
           </Field>
+          <Field label="Investi par">
+            <select value={qui} onChange={e => setQui(e.target.value)}>
+              {INVESTISSEURS.map(n => <option key={n}>{n}</option>)}
+            </select>
+          </Field>
           <Field label="Catégorie">
             <select value={cat} onChange={e => setCat(e.target.value)}>
               {CAT_INV.map(c => <option key={c}>{c}</option>)}
@@ -146,6 +154,7 @@ export default function Investissements() {
               <tr>
                 <th>Date</th>
                 <th>Description</th>
+                <th>Investi par</th>
                 <th>Catégorie</th>
                 <th>Montant</th>
                 <th>Remboursé</th>
@@ -155,7 +164,7 @@ export default function Investissements() {
             </thead>
             <tbody>
               {liste.length === 0
-                ? <tr><td colSpan={7}><Empty icon="💡" text="Aucun investissement pour cette période" /></td></tr>
+                ? <tr><td colSpan={8}><Empty icon="💡" text="Aucun investissement pour cette période" /></td></tr>
                 : liste.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(inv => {
                   const reste = (inv.montant || 0) - (inv.rembourse || 0)
                   return (
@@ -164,6 +173,7 @@ export default function Investissements() {
                         {inv.date.slice(8,10)}/{inv.date.slice(5,7)}/{inv.date.slice(0,4)}
                       </td>
                       <td><strong>{inv.desc}</strong></td>
+                      <td><span className={`badge ${(inv.qui || 'Celia') === 'Celia' ? 'b-green' : 'b-gold'}`}>👤 {inv.qui || 'Celia'}</span></td>
                       <td>
                         <span style={{
                           background: 'rgba(99,102,241,.1)', color: '#4338ca',
@@ -208,6 +218,14 @@ export default function Investissements() {
         {/* Total filtre */}
         {liste.length > 0 && (
           <div style={{ marginTop: 14, padding: '10px 14px', background: 'var(--bg)', borderRadius: 10, display: 'flex', gap: 20, flexWrap: 'wrap' }}>
+            {INVESTISSEURS.map(n => {
+              const t = liste.filter(i => (i.qui || 'Celia') === n).reduce((a, i) => a + (i.montant || 0), 0)
+              return t > 0 && (
+                <span key={n} style={{ fontSize: 12, color: 'var(--text2)' }}>
+                  👤 {n} : <strong style={{ color: '#4338ca' }}>{fmt(t)} FCFA</strong>
+                </span>
+              )
+            })}
             <span style={{ fontSize: 12, color: 'var(--text2)' }}>
               Total investi : <strong style={{ color: '#4338ca' }}>{fmt(totalFiltreInv)} FCFA</strong>
             </span>
