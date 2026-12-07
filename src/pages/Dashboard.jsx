@@ -164,6 +164,99 @@ function ReportBlock({ m, getReport, setReport, resetReport, isAuto, caisse }) {
   )
 }
 
+// ── Objectif du mois ──
+function ObjectifBlock({ m, total, getObjectif, setObjectif, isObjectifAuto }) {
+  const [editing, setEditing] = useState(false)
+  const [val, setVal]         = useState('')
+  const objectif = getObjectif(m)
+  const pct      = objectif > 0 ? Math.round(total / objectif * 100) : 0
+  const atteint  = objectif > 0 && total >= objectif
+
+  // Jours d'ouverture restants (mercredi = repos), aujourd'hui inclus
+  let joursRestants = 0
+  if (m === currentMonth()) {
+    const [y, mo] = m.split('-').map(Number)
+    const fin = new Date(y, mo, 0).getDate()
+    for (let d = new Date().getDate(); d <= fin; d++) {
+      if (new Date(y, mo - 1, d).getDay() !== 3) joursRestants++
+    }
+  }
+  const reste = Math.max(0, objectif - total)
+  const parJour = joursRestants > 0 ? Math.ceil(reste / joursRestants) : 0
+  const couleur = atteint ? 'linear-gradient(90deg,#f0a500,#ffd44a)' : 'linear-gradient(90deg,var(--em),var(--em2))'
+
+  return (
+    <div style={{
+      background: 'rgba(255,255,255,.82)', border: '1.5px solid var(--border)', borderRadius: 24,
+      padding: '18px 22px', marginBottom: 20, boxShadow: 'var(--shadow-sm)',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
+        <span style={{ fontSize: 22 }}>{atteint ? '🏆' : '🎯'}</span>
+        <div style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 800, fontSize: 14, color: 'var(--em-dd)', flex: 1 }}>
+          Objectif de ventes — {fmtMonth(m)}
+        </div>
+        {editing ? (
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <input type="number" value={val} autoFocus placeholder="Objectif en FCFA"
+              onChange={e => setVal(e.target.value)} style={{ width: 160, padding: '7px 12px' }} />
+            <button className="btn btn-em btn-sm" onClick={async () => { await setObjectif(m, val); setEditing(false) }}>✔ Enregistrer</button>
+            {objectif > 0 && !isObjectifAuto(m) && (
+              <button className="btn btn-del btn-sm" onClick={async () => { await setObjectif(m, 0); setEditing(false) }}>Retirer</button>
+            )}
+            <button className="btn btn-outline btn-sm" onClick={() => setEditing(false)}>Annuler</button>
+          </div>
+        ) : (
+          <button className="btn btn-outline btn-sm" onClick={() => { setVal(objectif || ''); setEditing(true) }}>
+            ✏️ {objectif > 0 ? 'Modifier' : 'Définir un objectif'}
+          </button>
+        )}
+      </div>
+
+      {objectif > 0 ? (
+        <>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+            <span style={{ fontFamily: 'Nunito,sans-serif', fontWeight: 900, fontSize: 24, color: atteint ? '#8a5c00' : 'var(--em-d)' }}>{fmt(total)}</span>
+            <span style={{ fontSize: 13, color: 'var(--text2)' }}>/ {fmt(objectif)} FCFA</span>
+            <span className={`badge ${atteint ? 'b-gold' : 'b-green'}`}>{pct}%</span>
+            {isObjectifAuto(m) && <span style={{ fontSize: 10, color: 'var(--text3)' }}>⚙️ repris du mois précédent</span>}
+          </div>
+          <div className="prog-track" style={{ height: 12 }}>
+            <div className="prog-fill" style={{ width: Math.min(100, pct) + '%', background: couleur }} />
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 8 }}>
+            {atteint
+              ? `🎉 Objectif atteint${total > objectif ? ` — ${fmt(total - objectif)} FCFA au-dessus` : ''} !`
+              : m === currentMonth()
+                ? `Il reste ${fmt(reste)} FCFA à vendre, soit environ ${fmt(parJour)} FCFA par jour sur ${joursRestants} jour${joursRestants > 1 ? 's' : ''} d'ouverture (hors mercredi).`
+                : `Objectif non atteint : il manquait ${fmt(reste)} FCFA.`}
+          </div>
+        </>
+      ) : (
+        <div style={{ fontSize: 12, color: 'var(--text3)' }}>
+          Fixe un montant de ventes à atteindre ce mois-ci : la barre de progression se met à jour à chaque vente.
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ── Rappel de sauvegarde ──
+function BackupReminder({ setPage }) {
+  let last = null
+  try { last = localStorage.getItem('boutique_last_backup') } catch { /* ignoré */ }
+  const jours = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null
+  if (jours !== null && jours < 30) return null
+  return (
+    <div className="alert-strip" style={{ background: 'linear-gradient(135deg,rgba(14,165,107,.1),rgba(255,212,74,.12))', borderColor: 'rgba(14,165,107,.3)' }}>
+      <span style={{ fontSize: 20 }}>💾</span>
+      <div style={{ flex: 1, fontSize: 13, color: 'var(--em-dd)', fontWeight: 600 }}>
+        {jours === null ? "Tu n'as pas encore fait de sauvegarde sur cet appareil." : `Dernière sauvegarde il y a ${jours} jours.`}
+      </div>
+      <button className="btn btn-outline btn-sm" onClick={() => setPage('sauvegarde')}>Sauvegarder →</button>
+    </div>
+  )
+}
+
 // ── Comparaison mois/mois ──
 function ComparaisonMois({ current, previous, labelCurrent, labelPrevious }) {
   if (!previous) return null
@@ -309,7 +402,7 @@ export default function Dashboard({ setPage }) {
   const { produits, loading: lP } = useProduits()
   const { ventes,   loading: lV } = useVentes()
   const { depenses, loading: lD } = useDepenses()
-  const { getReport, setReport, resetReport, isAuto } = useCaisse(ventes, depenses)
+  const { getReport, setReport, resetReport, isAuto, setObjectif, getObjectif, isObjectifAuto } = useCaisse(ventes, depenses)
   const { marges }                = useMarges()
 
   const t = today()
@@ -482,6 +575,8 @@ export default function Dashboard({ setPage }) {
         )}
       </div>
 
+      <BackupReminder setPage={setPage} />
+
       {/* Alertes stocks */}
       {stats.low.length > 0 && (
         <div className="alert-strip">
@@ -505,6 +600,8 @@ export default function Dashboard({ setPage }) {
       {/* ══ ONGLET AUJOURD'HUI ══ */}
       {onglet === 'today' && (
         <>
+          <ObjectifBlock m={currentMonth()} total={stats.tvM} getObjectif={getObjectif} setObjectif={setObjectif} isObjectifAuto={isObjectifAuto} />
+
           <ReportBlock m={currentMonth()} getReport={getReport} setReport={setReport} resetReport={resetReport} isAuto={isAuto} caisse={stats.caisse} />
 
           <ComparaisonMois
@@ -567,6 +664,8 @@ export default function Dashboard({ setPage }) {
       {/* ══ ONGLET PAR MOIS ══ */}
       {onglet === 'mois' && (
         <>
+          <ObjectifBlock m={moisSel} total={stats.tvM} getObjectif={getObjectif} setObjectif={setObjectif} isObjectifAuto={isObjectifAuto} />
+
           <ReportBlock m={moisSel} getReport={getReport} setReport={setReport} resetReport={resetReport} isAuto={isAuto} caisse={stats.caisse} />
 
           <ComparaisonMois

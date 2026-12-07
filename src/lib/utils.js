@@ -4,6 +4,14 @@ export const nowTime = () => new Date().toTimeString().slice(0, 5)
 export const monthKey = (d) => d?.slice(0, 7) || ''
 export const currentMonth = () => today().slice(0, 7)
 
+// Nombre de mois chargés par défaut (mois en cours inclus) pour ventes/dépenses
+export const MOIS_CHARGES = 14
+export const sinceDate = (n = MOIS_CHARGES) => {
+  const [y, m] = currentMonth().split('-').map(Number)
+  const d = new Date(y, m - n, 1)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`
+}
+
 export const MONTHS = [
   'Janvier','Février','Mars','Avril','Mai','Juin',
   'Juillet','Août','Septembre','Octobre','Novembre','Décembre'

@@ -2,7 +2,7 @@ import { useDialog } from '../components/Dialog'
 import { useState, useMemo } from 'react'
 import { useVentes, useDepenses, useProduits } from '../hooks/useFirebase'
 import { StatCard, SCard, Spinner, Empty } from '../components/UI'
-import { fmt, monthKey, currentMonth, fmtMonth, MEDALS } from '../lib/utils'
+import { fmt, monthKey, currentMonth, fmtMonth, MEDALS, MOIS_CHARGES } from '../lib/utils'
 
 // ── Export CSV ──
 function exportCSV(filename, headers, rows) {
@@ -20,8 +20,9 @@ function exportCSV(filename, headers, rows) {
 
 export default function Historique() {
   const { confirm } = useDialog()
-  const { ventes, loading: lV, deleteVente } = useVentes()
-  const { depenses, loading: lD } = useDepenses()
+  const [toutCharger, setToutCharger] = useState(false) // false = derniers mois seulement
+  const { ventes, loading: lV, deleteVente } = useVentes(toutCharger ? null : undefined)
+  const { depenses, loading: lD } = useDepenses(toutCharger ? null : undefined)
   const { produits } = useProduits()
 
   const [mois, setMois]       = useState(() => currentMonth())
@@ -129,6 +130,12 @@ export default function Historique() {
               {months.map(m => <option key={m} value={m}>{fmtMonth(m)}</option>)}
             </select>
           </div>
+          {!toutCharger && (
+            <button className="btn btn-outline btn-sm" onClick={() => setToutCharger(true)}
+              title={`Seuls les ${MOIS_CHARGES} derniers mois sont chargés`}>
+              ⏳ Voir plus ancien
+            </button>
+          )}
         </div>
       </div>
 

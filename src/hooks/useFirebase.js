@@ -1,17 +1,21 @@
 import { useState, useEffect, useMemo } from 'react'
 import {
   collection, onSnapshot, addDoc, updateDoc,
-  deleteDoc, doc, serverTimestamp, query, orderBy
+  deleteDoc, doc, serverTimestamp, query, orderBy, where, setDoc, deleteField
 } from 'firebase/firestore'
 import { db, COLLECTIONS } from '../lib/firebase'
+import { sinceDate } from '../lib/utils'
 
 // ── Hook générique temps réel ──
-export function useCollection(colName, orderField = 'createdAt') {
+// since = 'YYYY-MM-DD' → ne charge que les documents dont `date` >= since (moins de lectures)
+export function useCollection(colName, orderField = 'createdAt', since = null) {
   const [data, setData] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const q = query(collection(db, colName), orderBy(orderField, 'desc'))
+    const q = since
+      ? query(collection(db, colName), where('date', '>=', since), orderBy('date', 'desc'))
+      : query(collection(db, colName), orderBy(orderField, 'desc'))
     const unsub = onSnapshot(q, (snap) => {
       let docs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       if (colName === 'boutique_produits') {
@@ -28,7 +32,7 @@ export function useCollection(colName, orderField = 'createdAt') {
       setLoading(false)
   })
     return () => unsub()
-  }, [colName])
+  }, [colName, since])
 
   return { data, loading }
 }
@@ -156,8 +160,12 @@ export function useProduits() {
 }
 
 // ── Ventes ──
-export function useVentes() {
-  const { data, loading } = useCollection(COLLECTIONS.VENTES, 'createdAt')
+// since: par défaut les derniers mois seulement ; passer null pour tout charger
+export function useVentes(since = sinceDate()) {
+  const { data: raw, loading } = useCollection(COLLECTIONS.VENTES, 'createdAt', since)
+  const data = useMemo(() => since
+    ? [...raw].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.heure || '').localeCompare(a.heure || ''))
+    : raw, [raw, since])
 
   const addVente = async (vente) => {
     await addDoc(collection(db, COLLECTIONS.VENTES), {
@@ -176,27 +184,45 @@ export function useVentes() {
 // Report = valeur saisie à la main si elle existe, sinon caisse du mois précédent
 // (report précédent + revenus − dépenses), calculée automatiquement.
 export function useCaisse(ventes = [], depenses = []) {
-  const [reports, setReports] = useState({})
+  const [reports, setReports]   = useState({})
+  const [objectifs, setObjectifs] = useState({})
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, COLLECTIONS.CAISSE), (snap) => {
-      const data = {}
-      snap.docs.forEach(d => { data[d.id] = d.data().report || 0 })
-      setReports(data)
+      const rep = {}, obj = {}
+      snap.docs.forEach(d => {
+        const x = d.data()
+        if ('report' in x) rep[d.id] = Number(x.report) || 0
+        if (x.objectif) obj[d.id] = Number(x.objectif) || 0
+      })
+      setReports(rep)
+      setObjectifs(obj)
       setLoading(false)
     })
     return () => unsub()
   }, [])
 
+  // report et objectif partagent le document du mois (pas de nouvelle règle Firestore)
   const setReport = async (mois, montant) => {
-    const { setDoc } = await import('firebase/firestore')
-    await setDoc(doc(db, COLLECTIONS.CAISSE, mois), { report: Number(montant) || 0 })
+    await setDoc(doc(db, COLLECTIONS.CAISSE, mois), { report: Number(montant) || 0 }, { merge: true })
   }
 
   const resetReport = async (mois) => {
-    await deleteDoc(doc(db, COLLECTIONS.CAISSE, mois))
+    await setDoc(doc(db, COLLECTIONS.CAISSE, mois), { report: deleteField() }, { merge: true })
   }
+
+  const setObjectif = async (mois, montant) => {
+    const n = Number(montant) || 0
+    await setDoc(doc(db, COLLECTIONS.CAISSE, mois), { objectif: n > 0 ? n : deleteField() }, { merge: true })
+  }
+
+  // objectif du mois : valeur saisie, sinon celui du dernier mois défini avant
+  const getObjectif = (mois) => {
+    const keys = Object.keys(objectifs).filter(k => k <= mois).sort()
+    return keys.length ? objectifs[keys[keys.length - 1]] : 0
+  }
+  const isObjectifAuto = (mois) => !(mois in objectifs)
 
   const { getReport, isAuto } = useMemo(() => {
     const sums = {}
@@ -227,12 +253,12 @@ export function useCaisse(ventes = [], depenses = []) {
     return { getReport: effective, isAuto: (m) => !(m in reports) }
   }, [reports, ventes, depenses])
 
-  return { reports, loading, setReport, resetReport, getReport, isAuto }
+  return { reports, loading, setReport, resetReport, getReport, isAuto, setObjectif, getObjectif, isObjectifAuto }
 }
 
 // ── Dépenses ──
-export function useDepenses() {
-  const { data, loading } = useCollection(COLLECTIONS.DEPENSES, 'createdAt')
+export function useDepenses(since = sinceDate()) {
+  const { data, loading } = useCollection(COLLECTIONS.DEPENSES, 'createdAt', since)
 
   const addDepense = async (dep) => {
     await addDoc(collection(db, COLLECTIONS.DEPENSES), {
