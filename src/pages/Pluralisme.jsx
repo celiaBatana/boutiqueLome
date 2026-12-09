@@ -1,0 +1,77 @@
+import { INDICATEURS, NIVEAUX, FAMILLES } from '../data/pluralisme'
+
+const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
+const fmt = (v, unite) => (unite === '%' ? `${String(v).replace('.', ',')} %` : v.toLocaleString('fr-FR'))
+
+function Chart({ chart }) {
+  return (
+    <figure className="pl-chart">
+      <figcaption>{chart.titre}</figcaption>
+      {chart.series.map((s, i) => {
+        const w = Math.max(2, Math.min(100, (s.valeur / chart.max) * 100))
+        return (
+          <div className="pl-bar" key={i}>
+            <span className="pl-bar-label">{s.label}</span>
+            <span className="pl-bar-track">
+              <span className="pl-bar-fill" style={{ width: `${w}%`, background: (FAMILLES[s.f] || FAMILLES.neutre).couleur }} />
+            </span>
+            <strong className="pl-bar-val">{fmt(s.valeur, chart.unite)}</strong>
+          </div>
+        )
+      })}
+    </figure>
+  )
+}
+
+export default function Pluralisme() {
+  return (
+    <>
+      <section className="fn-block pl-intro">
+        <h2>Pluralisme &amp; traitement de l’information</h2>
+        <p>
+          Peut-on mesurer qui parle à l’antenne, et comment ? Cette section réunit des mesures publiées, avec leur méthode et leurs limites.
+          Les mêmes règles s’appliquent à tous les médias et à tous les camps : quand une autorité a relevé un déséquilibre à droite comme à gauche, les deux figurent.
+        </p>
+        <div className="pl-niveaux">
+          {Object.entries(NIVEAUX).map(([k, v]) => (
+            <div key={k} className={`pl-niveau n-${k}`}><strong>{v.icone} {v.label}</strong><span>{v.aide}</span></div>
+          ))}
+        </div>
+        <p className="pl-warn">
+          Un déséquilibre mesuré n’est pas une preuve d’intention, et un chiffre ne dit pas comment un sujet est traité.
+          Les données comparables pour BFMTV, LCI et franceinfo restent plus rares que pour CNews : elles seront ajoutées dès qu’une source publie la mesure équivalente.
+        </p>
+      </section>
+
+      <section className="fn-results">
+        {INDICATEURS.map(ind => {
+          const n = NIVEAUX[ind.niveau]
+          return (
+            <article key={ind.id} className="fn-card pl-card">
+              <div className="fn-meta">
+                <span className={`pl-badge n-${ind.niveau}`}>{n.icone} {n.label}</span>
+                <span className="fn-date">{ind.periode}</span>
+                <span className="pl-chaine">{ind.chaine}</span>
+              </div>
+              <h3>{ind.titre}</h3>
+              <p className="pl-constat">{ind.constat}</p>
+              {ind.charts.map((c, i) => <Chart key={i} chart={c} />)}
+              <dl className="pl-dl">
+                <dt>Périmètre</dt><dd>{ind.perimetre}</dd>
+                <dt>Méthode</dt><dd>{ind.methode}</dd>
+                <dt>Limites</dt><dd>{ind.limites}</dd>
+                {ind.position && (<><dt>Position / contexte</dt><dd>{ind.position}</dd></>)}
+              </dl>
+              <div className="fn-sources">
+                <span>Sources :</span>
+                {ind.sources.map((s, i) => (
+                  <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.titre} <em>({domaine(s.url)})</em> ↗</a>
+                ))}
+              </div>
+            </article>
+          )
+        })}
+      </section>
+    </>
+  )
+}

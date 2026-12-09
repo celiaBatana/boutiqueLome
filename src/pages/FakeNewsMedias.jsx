@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { CHAINES, ANNEES, CATEGORIES, ENTREES } from '../data/medias'
+import Pluralisme from './Pluralisme'
 import './fakenews.css'
 
 const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -9,6 +10,7 @@ export default function FakeNewsMedias() {
   const [chaine, setChaine] = useState('cnews')
   const [annee, setAnnee]   = useState('toutes')
   const [cat, setCat]       = useState('toutes')
+  const [vue, setVue]       = useState('faits')
 
   useEffect(() => { document.title = 'Médias & désinformation · Chaînes de TV françaises' }, [])
 
@@ -37,7 +39,7 @@ export default function FakeNewsMedias() {
   })
 
   return (
-    <div className="fn-page" style={{ '--accent': ch.couleur }}>
+    <div className="fn-page" style={{ '--accent': vue === 'faits' ? ch.couleur : '#4a3fd6' }}>
       <header className="fn-hero">
         <div className="fn-kicker">Observatoire</div>
         <h1>Médias &amp; désinformation</h1>
@@ -47,6 +49,12 @@ export default function FakeNewsMedias() {
         </p>
       </header>
 
+      <nav className="fn-tabs" aria-label="Sections">
+        <button className={`fn-tab ${vue === 'faits' ? 'on' : ''}`} onClick={() => setVue('faits')}>🗂️ Faits &amp; décisions</button>
+        <button className={`fn-tab ${vue === 'pluralisme' ? 'on' : ''}`} onClick={() => setVue('pluralisme')}>📊 Pluralisme &amp; traitement</button>
+      </nav>
+
+      {vue === 'pluralisme' ? <Pluralisme /> : (<>
       <section className="fn-block">
         <div className="fn-label">1 · Choisis une chaîne</div>
         <div className="fn-chaines">
@@ -122,6 +130,7 @@ export default function FakeNewsMedias() {
           </div>
         ))}
       </section>
+      </>)}
 
       <footer className="fn-foot">
         Cette page ne recense que des faits publics et sourcés (décisions du régulateur, jugements, vérifications publiées,
