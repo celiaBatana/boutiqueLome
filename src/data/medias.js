@@ -88,11 +88,17 @@ export const ENTREES = [
       { titre: 'RSF', url: 'https://rsf.org/fr/contr%C3%B4le-du-pluralisme-en-france-une-d%C3%A9cision-sans-pr%C3%A9c%C3%A9dent-de-l-arcom-%C3%A0-l-encontre-de-cnews' } ] },
 
   // ───────── BFMTV ─────────
+  { id: 'bfmtv-2023-11-28', chaine: 'bfmtv', date: '2023-11-28', categorie: 'rectificatif',
+    titre: 'BFMTV présente ses excuses après avoir déformé des propos de Dominique de Villepin',
+    resume: 'Le 26 novembre 2023, dans « 120 minutes », le présentateur Ronald Guintrange soumet au président du Crif, Yonathan Arfi, des propos attribués à Dominique de Villepin (« Quotidien », 23 novembre) en les résumant par « Il dénonce la domination de la finance juive ». Selon Puremédias, la phrase affichée à l’écran ne faisait aucune référence à la religion juive. Le 28 novembre, la chaîne publie un communiqué : « une formulation inexacte et malheureuse a été utilisée concernant des propos de Dominique de Villepin ». Puremédias qualifie ces excuses de « service minimum ».',
+    sources: [
+      { titre: 'Puremédias (Ozap), 28/11/2023', url: 'https://www.ozap.com/actu/-il-denonce-la-domination-de-la-finance-juive-bfmtv-presente-ses-excuses-apres-avoir-deforme-des-propos-de-dominique-de-villepin/639973' } ] },
   { id: 'bfmtv-2024-04-03', chaine: 'bfmtv', date: '2024-04-03', categorie: 'sanction',
-    titre: 'Mise en demeure de l’Arcom : propos d’un ancien Premier ministre présentés de façon inexacte',
-    resume: 'Dans « 120 minutes » (26 novembre 2023), les commentaires de l’animateur et d’un invité, ainsi qu’un bandeau, présentaient de manière « factuellement inexacte » les propos d’un ancien Premier ministre. L’Arcom met l’éditeur en demeure de respecter l’exigence d’honnêteté et de rigueur de l’information (décision 2024-265). Aucune sanction financière.',
+    titre: 'Mise en demeure de l’Arcom : propos de Dominique de Villepin présentés de façon inexacte (« 120 minutes »)',
+    resume: 'Dans « 120 minutes » (26 novembre 2023), les commentaires de l’animateur et de son invité, ainsi qu’un bandeau, présentaient de manière « factuellement inexacte » les propos tenus par l’ancien Premier ministre dans « Quotidien ». L’Arcom met l’éditeur en demeure de respecter l’exigence d’honnêteté et de rigueur de l’information (décision 2024-265, adoptée le 3 avril, publiée le 30 avril 2024). Aucune sanction financière ; la chaîne s’était déjà excusée le 28 novembre 2023.',
     sources: [
       { titre: 'Arcom – mise en demeure', url: 'https://www.arcom.fr/se-documenter/espace-juridique/decisions/emission-120-minutes-diffusee-le-26-novembre-2023-bfm-tv-mise-en-demeure' },
+      { titre: 'Puremédias (Ozap), 30/04/2024', url: 'https://www.ozap.com/actu/-la-domination-de-la-finance-juive-bfmtv-mise-en-demeure-par-l-arcom-apres-avoir-deforme-des-propos-de-dominique-de-villepin/643719' },
       { titre: 'Légipresse', url: 'https://www.legipresse.com/011-52422-presentation-inexacte-de-propos-tenus-par-un-ancien-premier-ministre-bfm-tv-mise-en-demeure-par-larcom.html' },
       { titre: 'IRIS Merlin', url: 'https://merlin.obs.coe.int/article/10049' } ] },
   { id: 'bfmtv-2026-02-04', chaine: 'bfmtv', date: '2026-02-04', categorie: 'polemique',
