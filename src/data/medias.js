@@ -17,6 +17,9 @@ export const CHAINES = [
   { id: 'europe1', nom: 'Europe 1', couleur: '#b4232a', support: 'radio' },
 ]
 
+// Date de la dernière mise à jour des données (à modifier à chaque ajout ou correction)
+export const MAJ = '2026-12-09'
+
 export const ANNEES = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 // Types d'entrées

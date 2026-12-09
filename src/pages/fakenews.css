@@ -247,7 +247,8 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 .fn-filtres-btn, .fn-actifs, .fn-feuille-tete, .fn-feuille-pied { display: none; }
 @media (max-width: 640px) {
   .fn-ico, .fn-suite { display: none; }
-  .fn-tab { padding: 8px 12px; }
+  .fn-tab { padding: 8px 7px; font-size: 13.5px; }
+  .fn-sticky .fn-tabs { gap: 2px; }
   .fn-sticky { padding-top: 6px; padding-bottom: 8px; }
   .fn-search { padding-right: 6px; }
   .fn-filtres-btn {
@@ -285,3 +286,36 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
   .fn-feuille-reinit:disabled { opacity: .45; cursor: default; }
   .fn-filtres.ouvert .fn-annees-h { gap: 6px; }
 }
+
+/* Page Méthode et formulaire de contact */
+.me-bloc h3 { font-family: 'Nunito Variable', 'Nunito', sans-serif; font-weight: 800; font-size: 19px; margin: 0 0 8px; }
+.me-bloc { padding-top: 6px; }
+.me-bloc p, .me-bloc li { max-width: 720px; color: #2c3445; }
+.me-bloc p { margin: 0 0 10px; }
+.me-bloc ul, .me-bloc ol { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; }
+.me-intro strong, .me-bloc strong { color: var(--txt); }
+.me-cible { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 14px; padding: 10px 14px; margin-bottom: 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.me-cible button { cursor: pointer; font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; text-decoration: underline; padding: 0; }
+.me-form { display: grid; gap: 14px; max-width: 720px; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px; }
+.me-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--txt); }
+.me-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.me-req, .me-opt { font-weight: 500; color: var(--muted); }
+.fn-page .me-form input, .fn-page .me-form select, .fn-page .me-form textarea {
+  width: 100%; font: inherit; font-size: 15px; font-weight: 400; color: var(--txt); background: var(--bg); border: 1.5px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; box-shadow: none; outline: 0; -webkit-appearance: none; appearance: none;
+}
+.fn-page .me-form textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+.fn-page .me-form select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 34px; }
+.fn-page .me-form input:focus, .fn-page .me-form select:focus, .fn-page .me-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.me-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.me-ok { cursor: pointer; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 12px; padding: 12px 20px; }
+.me-ok:disabled { opacity: .45; cursor: default; }
+.me-aide, .me-note { font-size: 12.5px; color: var(--muted); }
+.me-note { margin-top: 12px !important; max-width: 720px; }
+.me-apres { max-width: 720px; margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; background: color-mix(in srgb, #16a34a 10%, var(--card)); border: 1px solid color-mix(in srgb, #16a34a 40%, var(--line)); }
+.me-copies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.me-copies button { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; color: var(--txt); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 12px; }
+.fn-lien { cursor: pointer; font: inherit; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; }
+.fn-signaler { margin-left: 2px; }
+@media (max-width: 640px) { .me-duo { grid-template-columns: 1fr; } .me-form { padding: 14px; } }
+@media (prefers-color-scheme: dark) { .me-bloc p, .me-bloc li { color: #c9d1e2; } }
