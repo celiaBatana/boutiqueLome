@@ -117,3 +117,9 @@
   .pl-badge.n-analyse { background: #3d2e10; color: #ffe1a6; }
   .fn-tab.on { box-shadow: none; }
 }
+.dl-list { list-style: none; margin: 0 0 14px; padding: 0 0 0 14px; border-left: 3px solid var(--accent); display: grid; gap: 10px; }
+.dl-list li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; font-size: 13.5px; }
+.dl-list strong { color: var(--txt); }
+.dl-list span { color: #2c3445; }
+@media (max-width: 640px) { .dl-list li { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-color-scheme: dark) { .dl-list span { color: #c9d1e2; } }

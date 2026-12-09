@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { CHAINES, ANNEES, CATEGORIES, ENTREES } from '../data/medias'
 import Pluralisme from './Pluralisme'
+import Delais from './Delais'
 import './fakenews.css'
 
 const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -52,9 +53,10 @@ export default function FakeNewsMedias() {
       <nav className="fn-tabs" aria-label="Sections">
         <button className={`fn-tab ${vue === 'faits' ? 'on' : ''}`} onClick={() => setVue('faits')}>🗂️ Faits &amp; décisions</button>
         <button className={`fn-tab ${vue === 'pluralisme' ? 'on' : ''}`} onClick={() => setVue('pluralisme')}>📊 Pluralisme &amp; traitement</button>
+        <button className={`fn-tab ${vue === 'delais' ? 'on' : ''}`} onClick={() => setVue('delais')}>⏱️ Délais</button>
       </nav>
 
-      {vue === 'pluralisme' ? <Pluralisme /> : (<>
+      {vue === 'pluralisme' ? <Pluralisme /> : vue === 'delais' ? <Delais /> : (<>
       <section className="fn-block">
         <div className="fn-label">1 · Choisis une chaîne</div>
         <div className="fn-chaines">
