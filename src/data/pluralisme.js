@@ -519,4 +519,15 @@ export const INDICATEURS = [
     limites: 'Échantillon restreint, travail universitaire de petite échelle (mémoire), sans groupe de comparaison de gauche dans ce que j’ai lu : il ne permet pas de conclure à un biais général. Je n’ai lu que des extraits.',
     sources: [ { titre: 'Omilía, vol. 1 (2025), Université de Sherbrooke', url: 'https://usherbrooke.scholaris.ca/server/api/core/bitstreams/f381e5f9-db83-4b64-8e12-c344b728cbd9/content' } ],
   },
+  {
+    id: 'departs-bollore-journalistes', niveau: 'analyse', chaine: 'Groupe Bolloré (i-Télé/CNews, Europe 1, JDD, Paris Match)',
+    sujets: ['pluralisme', 'pouvoir'],
+    titre: 'Départs de journalistes dans les médias rachetés par Vincent Bolloré : au moins 500 selon RSF, 618 selon Les Jours',
+    constat: 'RSF et le Fonds pour une presse libre ont documenté que plus de 500 journalistes ont quitté les médias rachetés par Vincent Bolloré (Canal+, i-Télé, Europe 1, JDD, Paris Match) en neuf ans. Le décompte de la revue Les Jours, publié en novembre 2026, avance 618 journalistes « virés » en dix ans. À i-Télé, 100 journalistes sur 120 sont partis après une grève de 31 jours en 2016. Selon La Revue des médias (Ina), la plupart des journalistes passés par le groupe Prisma sont partis à contrecœur, voire contraints, souvent après des intimidations ou des violences managériales, toujours dans un contexte d’ingérences du nouvel actionnaire.',
+    periode: '2015 – novembre 2026', perimetre: 'Rédactions rachetées par Bolloré (selon les sources : Canal+, i-Télé, Europe 1, JDD, Paris Match, Prisma)',
+    methode: 'Décomptes de RSF / FPL et du média Les Jours ; enquête de La Revue des médias.',
+    charts: [],
+    limites: 'Ce sont des décomptes de médias et d’ONG engagés sur le sujet, avec des définitions qui varient (licenciés, partis, départs négociés). Selon Le Canard enchaîné, les départs auraient officiellement été négociés et indemnisés, et des clauses imposeraient le silence aux anciens journalistes. Je n’ai pas trouvé de réponse du groupe Bolloré dans ces sources. Un départ n’est pas en soi une preuve d’ingérence pour chaque cas.',
+    sources: [ { titre: 'Les Jours via Paradis fiscaux et judiciaires, « Dix ans de Bolloré : 618 journalistes virés », 28/11/2026', url: 'https://www.paradisfj.info/Dix-ans-de-Bollore-618-journalistes-vires.html' }, { titre: 'La Revue des médias (Ina), « Que deviennent les journalistes naufragés de Vincent Bolloré ? », 04/11/2026', url: 'https://larevuedesmedias.ina.fr/vincent-bollore-licenciements-journalistes-prisma-presse-paris-match-jdd' }, { titre: 'Fonds pour une presse libre, entretien avec Alexis Lévrier', url: 'https://fondspresselibre.org/alexis-levrier-avec-bollore-nous-navons-jamais-connu-un-empire-aussi-coherent' }, { titre: 'Le Canard enchaîné via Newsly, 23/07/2025', url: 'https://newsly.fr/2025/07/23/selon-le-canard-enchaine-les-anciens-journalistes-du-groupe-bollore-seraient-condamnes-au-silence/' } ],
+  },
 ]
