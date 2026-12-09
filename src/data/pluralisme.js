@@ -295,13 +295,13 @@ export const INDICATEURS = [
   {
     id: 'gaza-observateurs-jt', niveau: 'analyse', chaine: 'JT de France 2, TF1, M6 et autres',
     titre: 'Gaza et Palestiniens au journal télévisé : ce que comptent les observateurs',
-    constat: 'Acrimed a compté, au 20 h de France 2, dix reportages entre le 1er janvier et le 1er octobre 2023 sur le conflit, avec 33 secondes de temps de parole cumulé pour des Palestiniens (chiffre rapporté par une étude sur la couverture médiatique, à partir des données de l’association). En novembre 2025, Politis a décompté 2 minutes 57 sur Gaza dans 56 journaux télévisés sur trois semaines, après la libération des otages israéliens. L’INA note, sur 1994-2023, une marginalisation du conflit israélo-palestinien dans les journaux télévisés.',
+    constat: 'Acrimed a compté, au 20 h de France 2, dix reportages entre le 1er janvier et le 1er octobre 2023 sur le conflit, avec 33 secondes de temps de parole cumulé pour des Palestiniens (chiffre rapporté par une étude sur la couverture médiatique, à partir des données de l’association). En novembre 2025, Politis a décompté 2 minutes 57 sur Gaza dans 56 journaux télévisés sur trois semaines, après la libération des otages israéliens.',
     periode: '2023 – novembre 2025', perimetre: 'Journaux télévisés des chaînes généralistes',
-    methode: 'Décomptes de durée par des associations et un magazine, parfois cités de seconde main ; l’analyse de l’INA est une étude statistique sur 1994-2023.',
+    methode: 'Décomptes de durée par des associations et un magazine, parfois cités de seconde main. Pour une mesure institutionnelle de la place du conflit dans les JT, voir la fiche de l’INA.',
     charts: [],
-    limites: 'Un décompte de minutes mesure la place d’un sujet, pas son traitement. Acrimed et Politis sont des acteurs critiques ; les chiffres d’Acrimed et de l’INA proviennent d’un article de synthèse, pas des sources originales que je n’ai pas consultées. Le faible temps consacré à Gaza peut aussi s’expliquer par la couverture d’autres actualités ou par l’accès restreint des journalistes étrangers.',
+    limites: 'Un décompte de minutes mesure la place d’un sujet, pas son traitement. Acrimed et Politis sont des acteurs critiques ; les chiffres d’Acrimed proviennent d’un article de synthèse, pas des sources originales que je n’ai pas consultées. Le faible temps consacré à Gaza peut aussi s’expliquer par la couverture d’autres actualités ou par l’accès restreint des journalistes étrangers.',
     position: null,
-    sources: [ { titre: 'Institute for Palestine Studies (synthèse citant Acrimed et l’INA)', url: 'https://www.palestine-studies.org/ar/node/1658321' }, { titre: 'Politis, 12/11/2025', url: 'https://www.politis.fr/articles/2025/11/dans-56-journaux-televises-moins-de-3-minutes-sur-gaza/' }, { titre: 'Acrimed, Médiacritiques n° 49 (janv.-mars 2024)', url: 'https://www.acrimed.org/IMG/pdf/mediacritiques49.pdf' } ]
+    sources: [ { titre: 'Institute for Palestine Studies (synthèse citant Acrimed)', url: 'https://www.palestine-studies.org/ar/node/1658321' }, { titre: 'Politis, 12/11/2025', url: 'https://www.politis.fr/articles/2025/11/dans-56-journaux-televises-moins-de-3-minutes-sur-gaza/' }, { titre: 'Acrimed, Médiacritiques n° 49 (janv.-mars 2024)', url: 'https://www.acrimed.org/IMG/pdf/mediacritiques49.pdf' } ]
   },
   {
     id: 'israel-gaza-deux-cotes', niveau: 'analyse', chaine: 'Radio France, CNews, France Télévisions',
@@ -324,5 +324,54 @@ export const INDICATEURS = [
     limites: 'Point de vue militant, sans décompte comparable publié ici ; aucune étude indépendante chiffrée sur le traitement des retraites n’a été retrouvée. Je n’ai pas vérifié la position de l’Arcom. Voir aussi la fiche sur les manifestations (France 3).',
     position: null,
     sources: [ { titre: 'Acrimed, tract « Retraites » n° 2', url: 'https://www.acrimed.org/IMG/pdf/tract_retraites_2.pdf' }, { titre: 'Acrimed, Médiacritiques n° 46 (avr.-juin 2023)', url: 'https://www.acrimed.org/IMG/pdf/mediacritiques46.pdf' } ]
+  },
+  {
+    id: 'ina-jt-israel-palestine', niveau: 'etude', chaine: 'JT du soir (TF1, France 2, France 3, M6, Arte, Canal+)',
+    titre: 'Le conflit israélo-palestinien dans les JT, 1995-2023 : l’étude de l’INA',
+    constat: 'Avant l’attaque du Hamas du 7 octobre 2023, la couverture du conflit dans les JT était en forte baisse depuis une vingtaine d’années : en moyenne 683 sujets entre 1995 et 2008, contre 230 entre 2009 et juin 2023. Sur plus de 13 000 reportages, brèves et plateaux, Arte en compte 31 %, France 2 22 %, TF1 16 %, France 3 15 %, M6 8 % et Canal+ 7 %. La seconde Intifada (2000-2005) représente environ 44 % des sujets depuis 1995. Les descriptions mentionnent l’armée israélienne dans 13 % des cas et les attentats dans 11 % ; la diplomatie ou la négociation dans 6 %.',
+    periode: 'Janvier 1995 – juin 2023', perimetre: 'JT du soir de TF1, France 2, France 3, M6, Arte et Canal+ (Canal+ n’a plus de JT du soir depuis 2018)',
+    methode: 'Recherche par mots-clés (Israël, Palestine, Gaza et dérivés) dans les notices documentaires de l’INA ; l’INA précise que ce sont des indicateurs de tendance, non des mesures exactes.',
+    charts: [ { titre: 'Part de chaque JT dans les sujets sur Israël et la Palestine (1995-2023)', unite: '%', max: 40, series: [
+      { label: 'Arte', valeur: 31, f: 'neutre' }, { label: 'France 2', valeur: 22, f: 'neutre' }, { label: 'TF1', valeur: 16, f: 'neutre' },
+      { label: 'France 3', valeur: 15, f: 'neutre' }, { label: 'M6', valeur: 8, f: 'neutre' }, { label: 'Canal+', valeur: 7, f: 'neutre' } ] } ],
+    limites: 'Cette étude s’arrête avant le 7 octobre 2023 : elle mesure le volume de sujets, pas le temps de parole des Israéliens et des Palestiniens ni le ton. Les notices comptent des sujets, non des durées, et le corpus dépend de la couverture documentaire de l’INA.',
+    position: null,
+    sources: [ { titre: 'INA, « Analyse médiatique de 30 ans du conflit israélo-palestinien »', url: 'https://www.ina.fr/ina-eclaire-actu/israel-palestine-television-guerre-medias-conflit-hamas' }, { titre: 'La Revue des médias (INA), « Avant l’attaque du Hamas, le conflit israélo-palestinien avait presque disparu des JT »', url: 'https://larevuedesmedias.ina.fr/hamas-israel-gaza-palestine-television-jt' } ]
+  },
+  {
+    id: 'ina-guerre-gaza-tele-radio', niveau: 'etude', chaine: 'Chaînes d’information et matinales radio',
+    titre: 'Deux ans de guerre : la médiatisation baisse, à la télé comme à la radio (INA)',
+    constat: 'La Revue des médias (INA) relève que, sur les onze derniers mois étudiés, la couverture de la guerre a reculé de 38 % en occurrences moyennes sur les chaînes d’information et de 33 % sur les matinales radio, par rapport aux onze premiers mois après le 7 octobre. Trois nouveaux pics ont eu lieu : avril 2024 (attaque de l’Iran contre Israël), fin septembre-début octobre 2024 (Liban, Iran) et juin 2025 (opération « Rising Lion »). Entre octobre 2023 et septembre 2024, CNews représente 22 % de la couverture du conflit israélo-palestinien.',
+    periode: 'Octobre 2023 – octobre 2025', perimetre: 'Chaînes d’information en continu et matinales radio',
+    methode: 'Transcriptions des antennes analysées par l’INA ; occurrences de termes liés au conflit.',
+    charts: [ { titre: 'Évolution de la couverture, derniers onze mois par rapport aux onze premiers', unite: '%', max: 40, series: [
+      { label: 'Chaînes d’information (baisse)', valeur: 38, f: 'neutre' }, { label: 'Matinales radio (baisse)', valeur: 33, f: 'neutre' } ] } ],
+    limites: 'Le volume de mentions ne dit rien du traitement. Je n’ai pas pu lire l’étude complète (accès refusé à la page) : les chiffres viennent des extraits de la page, sans le détail par station ni la méthode complète.',
+    position: null,
+    sources: [ { titre: 'La Revue des médias (INA), « Deux ans de guerre Israël-Hamas »', url: 'https://larevuedesmedias.ina.fr/guerre-israel-gaza-hamas-conflit-data-mediatisation' }, { titre: 'La Revue des médias (INA), « un an après l’attaque du 7 octobre »', url: 'https://larevuedesmedias.ina.fr/israel-hamas-un-apres-lattaque-du-7-octobre-que-retenir-de-la-mediatisation-du-conflit' } ]
+  },
+  {
+    id: 'thomas-more-matinales-radio-france-2025', niveau: 'etude', chaine: 'France Inter, franceinfo, France Culture (matinales)',
+    titre: 'Orientation politique des matinales de Radio France : l’étude de l’Institut Thomas More',
+    constat: 'Sur 1 280 chroniques de matinales de Radio France en octobre 2025, l’étude en classe 47 % à gauche, 14 % à droite et 38 % neutres. France Inter (-20,1) et France Culture (-28,9) sont jugées nettement à gauche sur une échelle de -100 à +100, franceinfo (-1,2) proche de la neutralité. Le ton moyen des mentions de personnalités politiques est critique (-1,28 sur une échelle de -10 à +10) : les formations les plus durement traitées sont la droite radicale (-3,04), la gauche radicale (-2,93) et la droite (-2,85), les mieux traitées les écologistes (-0,44) et la gauche modérée (-0,42). La gauche radicale et la droite radicale sont sous-exposées par rapport à leur poids à l’Assemblée (-6,6 et -11,5 points).',
+    periode: '1er – 31 octobre 2025', perimetre: 'La Grande Matinale (France Inter), Le 6/9 et Le 9/9h30 (franceinfo), Les Matins (France Culture) ; environ 200 heures, 2 600 prises de parole',
+    methode: 'Transcription des podcasts puis notation par des modèles d’IA (Mistral, OpenAI, Gemini) : hostilité ou bienveillance de -10 à +10 par mention, orientation gauche-droite de -100 à +100 par prise de parole.',
+    charts: [ { titre: 'Orientation des 1 280 chroniques (octobre 2025)', unite: '%', max: 60, series: [
+      { label: 'Classées à gauche', valeur: 47, f: 'gauche' }, { label: 'Neutres', valeur: 38, f: 'neutre' }, { label: 'Classées à droite', valeur: 14, f: 'droite' } ] } ],
+    limites: 'Étude d’un think tank, sur un seul mois, notée par des IA : les auteurs reconnaissent des erreurs de transcription, la difficulté à repérer l’ironie et des biais culturels des modèles sur ce qu’est « gauche » ou « droite ». Les moyennes masquent les écarts individuels. Selon les auteurs eux-mêmes, un ton critique envers la classe politique n’est pas en soi un manque de pluralisme. Ne pas confondre avec la mesure officielle de l’Arcom, qui porte sur les temps de parole des responsables politiques.',
+    position: 'Le document ne mentionne aucune réponse de Radio France. Le SNJ-CGT de Radio France a critiqué la méthode (une mesure sur un mois de matinales, alors que l’Arcom apprécie l’équilibre des temps de parole sur l’ensemble de l’année).',
+    sources: [ { titre: 'Institut Thomas More, rapport n° 33 (24/11/2025)', url: 'https://institut-thomas-more.org/wp-content/uploads/2025/11/202511-ITM-Rapport33.pdf' }, { titre: 'SNJ-CGT Radio France, réaction (05/12/2025)', url: 'https://snjcgt.fr/wp-content/uploads/sites/11/2025/12/SNJ-CGT-RF-IA-5-dec.-25.pdf' } ]
+  },
+  {
+    id: 'ina-matinales-radio-invites-2007-2017', niveau: 'etude', chaine: 'France Inter, Europe 1, RTL, RMC, France Culture (matinales)',
+    titre: 'Qui sont les invités des matinales radio ? L’étude de l’INA (2007-2017)',
+    constat: 'Entre septembre 2007 et août 2017, la part des invités politiques dans les matinales des radios généralistes est passée de 23,5 % (2007-2008) à 32,1 % (2016-2017). Près de 80 % des invités sont des hommes. RMC en reçoit le plus (46,4 % d’invités politiques) ; France Culture le moins (12,3 %), la station laissant la parole en priorité à des chercheurs en sciences humaines.',
+    periode: 'Septembre 2007 – août 2017', perimetre: 'Matinales de France Inter, Europe 1, RTL, RMC et France Culture, en semaine et le week-end',
+    methode: 'Étude de l’INA sur la liste des invités sous les présidences de Nicolas Sarkozy et de François Hollande.',
+    charts: [ { titre: 'Part des invités politiques dans les matinales radio', unite: '%', max: 40, series: [
+      { label: '2007-2008', valeur: 23.5, f: 'neutre' }, { label: '2016-2017', valeur: 32.1, f: 'neutre' } ] } ],
+    limites: 'Étude ancienne (jusqu’en 2017) : elle ne dit rien de l’équilibre gauche-droite des invités ni de la période actuelle. Je cite ici les chiffres rapportés par Public Sénat et Puremédias, sans avoir lu l’étude complète.',
+    position: null,
+    sources: [ { titre: 'Public Sénat, « A la radio, les invités politiques ont nettement augmenté en dix ans »', url: 'https://www.publicsenat.fr/actualites/politique/a-la-radio-les-invites-politiques-ont-nettement-augmente-en-dix-ans-141693' }, { titre: 'Puremédias (Ozap), matinales radios', url: 'https://www.ozap.com/actu/matinales-radios-le-nombre-d-invites-politiques-en-nette-hausse-sur-dix-ans/579359' } ]
   },
 ]
