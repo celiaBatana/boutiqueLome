@@ -1,54 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo } from 'react'
 import { ENTREES, MAJ } from '../data/medias'
 import { INDICATEURS } from '../data/pluralisme'
 
-// L'adresse n'est pas écrite en clair dans la page : elle est assemblée au moment où le visiteur la demande
-// (ce qui limite le repérage par les robots, sans la cacher à quelqu'un qui envoie un message).
-const PARTIES = ['celia.batana', 'gmail.com']
-const adresse = () => PARTIES.join('@')
-
-const TYPES = [
-  { id: 'erreur', label: 'Signaler une erreur dans une entrée' },
-  { id: 'reponse', label: 'Droit de réponse / ajout d’une réponse' },
-  { id: 'ajout', label: 'Proposer un fait à ajouter' },
-  { id: 'autre', label: 'Autre message' },
-]
-
 const fmtMaj = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
-export default function Methode({ cible, onRetirerCible }) {
-  const [type, setType] = useState('erreur')
-  const [message, setMessage] = useState('')
-  const [lien, setLien] = useState('')
-  const [nom, setNom] = useState('')
-  const [courriel, setCourriel] = useState('')
-  const [envoye, setEnvoye] = useState(false)
-  const [copie, setCopie] = useState('')
-  const zone = useRef(null)
-
-  // arrivée depuis le bouton « Signaler » d'une entrée : on va au formulaire
-  useEffect(() => {
-    if (cible) { setType('erreur'); setEnvoye(false); setTimeout(() => zone.current && zone.current.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60) }
-  }, [cible])
-
+export default function Methode() {
   const nb = useMemo(() => ({ faits: ENTREES.length, fiches: INDICATEURS.length }), [])
-  const sujet = `[Observatoire] ${TYPES.find(t => t.id === type).label}${cible ? ` — ${cible.titre}` : ''}`.slice(0, 160)
-  const corps = [
-    cible ? `Entrée concernée : ${cible.titre}\nLien : ${window.location.origin}${window.location.pathname}?e=${cible.id}\n` : '',
-    message.trim(),
-    lien.trim() ? `\nSource ou lien : ${lien.trim()}` : '',
-    nom.trim() || courriel.trim() ? `\n${nom.trim() ? `Nom : ${nom.trim()}` : ''}${nom.trim() && courriel.trim() ? ' — ' : ''}${courriel.trim() ? `Courriel pour répondre : ${courriel.trim()}` : ''}` : '',
-  ].filter(Boolean).join('\n')
-
-  const envoyer = (e) => {
-    e.preventDefault()
-    if (!message.trim()) return
-    setEnvoye(true)
-    window.location.href = `mailto:${adresse()}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`
-  }
-  const copier = async (quoi, texte) => {
-    try { await navigator.clipboard.writeText(texte); setCopie(quoi); setTimeout(() => setCopie(''), 1800) } catch { window.prompt('Copie ce texte :', texte) }
-  }
 
   return (
     <>
@@ -102,62 +59,11 @@ export default function Methode({ cible, onRetirerCible }) {
           <li><strong>La page n’est pas exhaustive.</strong> Elle dépend de ce qui a été recensé et publié ; l’absence d’entrée ne veut pas dire qu’il n’y a rien eu.</li>
           <li><strong>Le nombre d’entrées par média n’est pas un classement de fiabilité.</strong> Il reflète les sources trouvées, la visibilité du média et le régulateur, pas la qualité de son information.</li>
           <li>Certaines années ont peu ou pas d’entrées (2010-2012 et 2014-2016 en sont vides). La radio est moins couverte que la télévision, et les mesures comparables sont plus rares pour BFMTV, LCI et franceinfo que pour CNews.</li>
-          <li>Les <strong>sujets</strong> affichés sur chaque entrée (Palestine, immigration…) sont attribués par mots-clés : ils peuvent se tromper, et sont corrigés quand ils sont signalés.</li>
+          <li>Les <strong>sujets</strong> affichés sur chaque entrée (Palestine, immigration…) sont attribués par mots-clés : ils peuvent se tromper.</li>
           <li>Les résumés sont rédigés à partir des sources citées. Ils peuvent contenir des erreurs : c’est pourquoi chaque entrée renvoie à ses liens.</li>
         </ul>
       </section>
 
-      <section className="fn-block me-bloc">
-        <h3>Corrections et droit de réponse</h3>
-        <p>Toute erreur de fait signalée avec une source est vérifiée, puis corrigée si elle est confirmée. Une personne ou un média cité peut demander l’ajout de sa réponse ou la correction d’une formulation : l’entrée est modifiée pour en tenir compte quand la demande est étayée. Le formulaire ci-dessous sert à cela.</p>
-      </section>
-
-      <section className="fn-block me-bloc" id="contact" ref={zone}>
-        <h3>Contact et signalement</h3>
-        {cible && (
-          <div className="me-cible">
-            Entrée concernée : <strong>{cible.titre}</strong>
-            <button type="button" onClick={onRetirerCible}>Retirer</button>
-          </div>
-        )}
-        <form className="me-form" onSubmit={envoyer}>
-          <label><span>Objet</span>
-            <select value={type} onChange={(e) => { setType(e.target.value); setEnvoye(false) }}>
-              {TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
-            </select>
-          </label>
-          <label><span>Votre message <span className="me-req">(obligatoire)</span></span>
-            <textarea rows={6} value={message} onChange={(e) => { setMessage(e.target.value); setEnvoye(false) }} required
-              placeholder="Qu’est-ce qui est inexact ou manquant ? Précisez la phrase concernée et ce que vous proposez." />
-          </label>
-          <label><span>Lien vers une source <span className="me-opt">(recommandé)</span></span>
-            <input type="url" value={lien} onChange={(e) => setLien(e.target.value)} placeholder="https://…" />
-          </label>
-          <div className="me-duo">
-            <label><span>Nom <span className="me-opt">(facultatif)</span></span>
-              <input type="text" value={nom} onChange={(e) => setNom(e.target.value)} autoComplete="name" />
-            </label>
-            <label><span>Courriel pour répondre <span className="me-opt">(facultatif)</span></span>
-              <input type="email" value={courriel} onChange={(e) => setCourriel(e.target.value)} autoComplete="email" />
-            </label>
-          </div>
-          <div className="me-actions">
-            <button type="submit" className="me-ok" disabled={!message.trim()}>Envoyer par courriel</button>
-            <span className="me-aide">Ce bouton ouvre votre messagerie avec le message prêt à envoyer.</span>
-          </div>
-        </form>
-
-        {envoye && (
-          <div className="me-apres" role="status">
-            <strong>Votre messagerie devrait s’être ouverte.</strong> Sinon, copiez le message et envoyez-le à l’adresse ci-dessous :
-            <div className="me-copies">
-              <button type="button" onClick={() => copier('adresse', adresse())}>{copie === 'adresse' ? '✓ Adresse copiée' : 'Copier l’adresse'}</button>
-              <button type="button" onClick={() => copier('message', `Objet : ${sujet}\n\n${corps}`)}>{copie === 'message' ? '✓ Message copié' : 'Copier le message'}</button>
-            </div>
-          </div>
-        )}
-        <p className="me-note">Les messages ne sont pas publiés. Seules les informations que vous saisissez sont envoyées, depuis votre propre messagerie ; elles ne sont ni enregistrées sur ce site ni transmises à un tiers.</p>
-      </section>
     </>
   )
 }

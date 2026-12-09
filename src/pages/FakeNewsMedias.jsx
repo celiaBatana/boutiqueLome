@@ -43,7 +43,6 @@ export default function FakeNewsMedias() {
   const [copie, setCopie]   = useState('')
   const [haut, setHaut]     = useState(false)
   const [cible, setCible]   = useState(init.e)
-  const [signal, setSignal] = useState(null) // entrée à signaler (formulaire de l'onglet Méthode)
   const [panneau, setPanneau] = useState(false) // panneau de filtres (mobile)
   const champ = useRef(null)
 
@@ -135,7 +134,6 @@ export default function FakeNewsMedias() {
   }
 
   const peutChercher = vue !== 'delais' && vue !== 'methode'
-  const signaler = (e) => { setSignal({ id: e.id, titre: e.titre }); setVue('methode') }
 
   return (
     <div className="fn-page" style={{ '--accent': accent }}>
@@ -188,7 +186,7 @@ export default function FakeNewsMedias() {
       <main id="fn-contenu">
       {vue === 'pluralisme' && <Pluralisme q={q} />}
       {vue === 'delais' && <Delais />}
-      {vue === 'methode' && <Methode cible={signal} onRetirerCible={() => setSignal(null)} />}
+      {vue === 'methode' && <Methode />}
       {vue === 'sources' && <Sources q={q} annee={annee} onOuvrir={ouvrir} />}
 
       {vue === 'faits' && (<>
@@ -298,7 +296,6 @@ export default function FakeNewsMedias() {
                         {chaine === 'toutes' && <button className="fn-chip" style={{ '--c': col }} onClick={() => setChaine(e.chaine)} title="Filtrer sur cette chaîne"><span className="fn-dot" />{nomChaine(e.chaine)}</button>}
                         <span className={`fn-type t-${e.categorie}`}>{c.icone} {c.label}</span>
                         <button className="fn-perma" onClick={() => copier(e.id)} aria-label="Copier le lien vers cette entrée">{copie === e.id ? '✓ Lien copié' : '🔗'}</button>
-                        <button className="fn-perma fn-signaler" onClick={() => signaler(e)} aria-label="Signaler une erreur dans cette entrée" title="Signaler une erreur">⚑</button>
                       </div>
                       <h3>{surligne(e.titre, ts)}</h3>
                       <p className={deplie ? '' : 'fn-clamp'}>{surligne(e.resume, ts)}</p>
@@ -327,7 +324,7 @@ export default function FakeNewsMedias() {
       <footer className="fn-foot">
         Cette page ne recense que des faits publics et sourcés (décisions du régulateur, jugements, vérifications publiées,
         rectificatifs). Elle n'est pas exhaustive et ne porte aucun jugement sur les personnes. Une mise en cause n’est pas une condamnation :
-        quand aucune décision n’est connue, l’entrée le dit. Une erreur ? <button type="button" className="fn-lien" onClick={() => { setSignal(null); setVue('methode') }}>Signalez-la pour correction</button> ; la méthode est expliquée dans l’onglet Méthode.
+        quand aucune décision n’est connue, l’entrée le dit. La méthode est expliquée dans l’onglet Méthode.
       </footer>
 
       {haut && <button className="fn-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Retour en haut">↑</button>}
