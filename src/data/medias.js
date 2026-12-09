@@ -28,4 +28,82 @@ export const CATEGORIES = {
 //   sources: [{ titre, url }] }
 // Chaque entrée DOIT avoir au moins une source publique vérifiable
 // (décision Arcom, jugement, article de presse, vérification d'un média de fact-checking…).
-export const ENTREES = []
+export const ENTREES = [
+  // ───────── CNews ─────────
+  { id: 'cnews-2021-03-17', chaine: 'cnews', date: '2021-03-17', categorie: 'sanction',
+    titre: 'Amende de 200 000 € du CSA après les propos d’Éric Zemmour sur les mineurs isolés',
+    resume: 'Le CSA sanctionne CNews pour incitation à la haine et à la violence, après l’émission « Face à l’info » du 29 septembre 2020 où un chroniqueur avait qualifié les mineurs isolés étrangers de « voleurs », « assassins » et « violeurs ». Première sanction financière contre une chaîne d’information selon le CSA. Les recours ont été rejetés par le Conseil d’État (12 juillet 2022).',
+    sources: [
+      { titre: 'Conseil d’État, n° 451897 (12/07/2022)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2022-07-12/451897' },
+      { titre: 'IRIS Merlin – Observatoire européen de l’audiovisuel', url: 'https://merlin.obs.coe.int/article/9184' } ] },
+  { id: 'cnews-2022-05-10', chaine: 'cnews', date: '2022-05-10', categorie: 'sanction',
+    titre: 'Deux mises en demeure de l’Arcom (décisions 2022-288 et 2022-289)',
+    resume: 'L’Arcom met en demeure CNews de respecter l’obligation d’honnêteté et de rigueur de l’information et la maîtrise de l’antenne, après des propos non contredits sur la Seconde Guerre mondiale (« L’heure des pros 2 », 1er février 2022) et sur le Covid-19 (« Les points sur les i »). La mise en demeure du 1er février 2022 a été contestée devant le Conseil d’État, qui l’a confirmée le 4 août 2023.',
+    sources: [
+      { titre: 'Conseil d’État, n° 465759 (04/08/2023)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2023-08-04/465759' },
+      { titre: 'Europe 1 – deux mises en demeure', url: 'https://www.europe1.fr/node/83843' },
+      { titre: 'Arcom – décision 2022-288 (JO)', url: 'https://arcom.fr/sites/default/files/2022-05/MeD_Points%20sur%20les%20i.pdf' } ] },
+  { id: 'cnews-2024-01-17', chaine: 'cnews', date: '2024-01-17', categorie: 'sanction',
+    titre: 'Amende de 50 000 € pour une enquête en ligne présentée comme fiable (« Face à l’info »)',
+    resume: 'Le 26 septembre 2022, un classement mondial des villes les plus sûres issu du site Numbeo (alimenté par les déclarations de ses utilisateurs) est présenté sans la prudence nécessaire. L’Arcom sanctionne le manquement à l’honnêteté et à la rigueur de l’information (décision 2024-43). Sanction confirmée par le Conseil d’État le 21 juillet 2025.',
+    sources: [
+      { titre: 'Arcom – décision 2024-43 (PDF)', url: 'https://arcom.fr/sites/default/files/2024-01/Arcom-Decision-du-17-janvier-2024-portant-sanction-pecuniaire-a-encontre-de-la-Societe-exploitation-un-service-information-S.E.S.I.pdf' },
+      { titre: 'Conseil d’État, n° 492834 (21/07/2025)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-07-21/492834' } ] },
+  { id: 'cnews-2024-02-13', chaine: 'cnews', date: '2024-02-13', categorie: 'polemique',
+    titre: 'Pluralisme : le Conseil d’État examine le recours de Reporters sans frontières',
+    resume: 'RSF contestait le refus de l’Arcom d’adresser une mise en demeure à CNews en matière d’honnêteté et de pluralisme. Le Conseil d’État rend sa décision le 13 février 2024 ; l’Arcom réexamine ensuite la saisine et, le 24 juillet 2024, adresse à la chaîne une mise en garde sur le pluralisme.',
+    sources: [
+      { titre: 'Conseil d’État, n° 463162 (13/02/2024)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-02-13/463162' },
+      { titre: 'Arcom – réexamen de la saisine de RSF', url: 'https://www.arcom.fr/se-documenter/espace-juridique/decisions/reexamen-de-la-saisine-de-lassociation-reporters-sans-frontieres-rsf' } ] },
+  { id: 'cnews-2024-07-03', chaine: 'cnews', date: '2024-07-03', categorie: 'sanction',
+    titre: 'Amende de 20 000 € pour des propos sur le climat (« Punchline été »)',
+    resume: 'Sanction de l’Arcom (décision 2024-656) liée à des propos tenus dans l’émission du 8 août 2023 sur le dérèglement climatique, pour manquement à l’honnêteté et à la rigueur de l’information. Le Conseil d’État a rejeté le recours de la chaîne le 6 novembre 2025.',
+    sources: [
+      { titre: 'Arcom – décision (PDF)', url: 'https://arcom.fr/sites/default/files/2024-07/Arcom%20-%20Sanction%20p%C3%A9cuniaire%20Punchline%20Et%C3%A9%208%20ao%C3%BBt%202023.pdf' },
+      { titre: 'Conseil d’État, n° 497471 (06/11/2025)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/497471' } ] },
+  { id: 'cnews-2024-11-13', chaine: 'cnews', date: '2024-11-13', categorie: 'sanction',
+    titre: 'Deux amendes : 100 000 € (« En quête d’esprit ») et 50 000 € (« Morandini Live »)',
+    resume: 'L’Arcom sanctionne CNews pour des propos jugés inexacts : l’avortement présenté, sans contradiction, comme la première cause de mortalité dans le monde (émission du 25 février 2024), et des faits inexacts dans « Morandini Live » du 28 septembre 2023. Le montant tient compte des mises en demeure et sanctions antérieures.',
+    sources: [
+      { titre: 'IRIS Merlin – décisions 2024-1011 et 2024-1012', url: 'https://merlin.obs.coe.int/article/10209' },
+      { titre: 'The Media Leader', url: 'https://fr.themedialeader.com/larcom-sanctionne-cnews-damendes-de-150-000-euros/' } ] },
+  { id: 'cnews-2025-11-06', chaine: 'cnews', date: '2025-11-06', categorie: 'condamnation',
+    titre: 'Le Conseil d’État rejette les recours de CNews contre deux sanctions',
+    resume: 'Le Conseil d’État rejette les requêtes de la société éditrice contre la sanction de 20 000 € (décision 2024-656) et celle de 50 000 € (décision 2024-401).',
+    sources: [
+      { titre: 'Conseil d’État, n° 497471', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/497471' },
+      { titre: 'Conseil d’État, n° 495634', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/495634' } ] },
+  { id: 'cnews-2025-12-30', chaine: 'cnews', date: '2025-12-30', categorie: 'sanction',
+    titre: 'Mise en demeure de l’Arcom pour deux séquences jugées discriminatoires',
+    resume: 'Décision publiée au Journal officiel le 30 décembre 2025 : l’Arcom estime que des propos tenus à l’antenne pouvaient encourager des comportements discriminatoires et que le présentateur « a pris le parti de la personne les ayant tenus ». La chaîne n’avait pas souhaité réagir dans l’immédiat.',
+    sources: [
+      { titre: 'Puremédias (Ozap)', url: 'https://www.ozap.com/actu/ces-propos-vehiculent-de-nombreux-stereotypes-larcom-met-en-demeure-cnews-pour-deux-sequences-incitant-a-la-discrimination/653080' },
+      { titre: 'Orange – relais de l’AFP', url: 'https://divertissements.orange.fr/tv/actu-tv-media/ces-propos-vehiculent-de-nombreux-stereotypes-l-arcom-met-en-demeure-cnews-pour-deux-sequences-incitant-a-la-discrimination-CNT000002mpvxv.html' } ] },
+  { id: 'cnews-2026-06-12', chaine: 'cnews', date: '2026-06-12', categorie: 'sanction',
+    titre: 'Mise en demeure de l’Arcom pour manquement au pluralisme',
+    resume: 'Après une saisine de RSF (15 janvier 2026) et le visionnage de 168 heures de programmes (1er mars – 1er avril 2025), l’Arcom met CNews en demeure de respecter le pluralisme des courants de pensée et d’opinion. Décision rendue publique le 15 juin 2026 ; la mise en demeure précède toute éventuelle sanction financière.',
+    sources: [
+      { titre: 'Arcom – décision du 12 juin 2026', url: 'https://www.arcom.fr/en/find-out-more/legal-area/decisions/decision-12-june-2026-issuing-formal-notice-company-operating-information-service' },
+      { titre: 'Vie-publique.fr', url: 'https://www.vie-publique.fr/en-bref/303714-larcom-adresse-une-mise-en-demeure-la-chaine-cnews' },
+      { titre: 'RSF', url: 'https://rsf.org/fr/contr%C3%B4le-du-pluralisme-en-france-une-d%C3%A9cision-sans-pr%C3%A9c%C3%A9dent-de-l-arcom-%C3%A0-l-encontre-de-cnews' } ] },
+
+  // ───────── BFMTV ─────────
+  { id: 'bfmtv-2024-04-03', chaine: 'bfmtv', date: '2024-04-03', categorie: 'sanction',
+    titre: 'Mise en demeure de l’Arcom : propos d’un ancien Premier ministre présentés de façon inexacte',
+    resume: 'Dans « 120 minutes » (26 novembre 2023), les commentaires de l’animateur et d’un invité, ainsi qu’un bandeau, présentaient de manière « factuellement inexacte » les propos d’un ancien Premier ministre. L’Arcom met l’éditeur en demeure de respecter l’exigence d’honnêteté et de rigueur de l’information (décision 2024-265). Aucune sanction financière.',
+    sources: [
+      { titre: 'Arcom – mise en demeure', url: 'https://www.arcom.fr/se-documenter/espace-juridique/decisions/emission-120-minutes-diffusee-le-26-novembre-2023-bfm-tv-mise-en-demeure' },
+      { titre: 'Légipresse', url: 'https://www.legipresse.com/011-52422-presentation-inexacte-de-propos-tenus-par-un-ancien-premier-ministre-bfm-tv-mise-en-demeure-par-larcom.html' },
+      { titre: 'IRIS Merlin', url: 'https://merlin.obs.coe.int/article/10049' } ] },
+  { id: 'bfmtv-2026-02-04', chaine: 'bfmtv', date: '2026-02-04', categorie: 'polemique',
+    titre: 'Mise en garde de l’Arcom après une interview sur le conflit irano-israélien',
+    resume: 'L’Arcom adresse une simple mise en garde à la chaîne après une interview d’Apolline de Malherbe ; un manquement caractérisé à l’exigence d’honnêteté et de rigueur n’a pas été retenu.',
+    sources: [
+      { titre: 'Puremédias (Ozap)', url: 'https://www.ozap.com/actu/larcom-intervient-aupres-de-bfmtv-apres-une-interview-dapolline-de-malherbe-au-sujet-du-conflit-irano-israelien/653630' } ] },
+  { id: 'bfmtv-2026-08-05', chaine: 'bfmtv', date: '2026-08-05', categorie: 'polemique',
+    titre: 'L’Arcom intervient après un commentaire sur La France insoumise (« BFM Première »)',
+    resume: 'Décision du 5 août 2026 sur une séquence de janvier 2026 : l’Arcom rappelle l’exigence de rigueur après des « allégations ne reposant sur aucun élément factuel » exprimées par un éditorialiste invité. Rappel à l’ordre, pas de sanction financière.',
+    sources: [
+      { titre: 'Puremédias (Ozap)', url: 'https://www.ozap.com/actu/des-allegations-ne-reposant-sur-aucun-element-factuel-larcom-intervient-aupres-de-bfmtv-apres-un-edito-sur-la-france-insoumise/656400' },
+      { titre: 'Orange', url: 'https://divertissements.orange.fr/tv/actu-tv-media/des-allegations-ne-reposant-sur-aucun-element-factuel-l-arcom-intervient-aupres-de-bfmtv-apres-un-edito-sur-la-france-insoumise-CNT000002rdwru.html' } ] },
+]
