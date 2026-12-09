@@ -9,11 +9,13 @@ import './fakenews.css'
 
 const ACCENT_NEUTRE = '#4a3fd6'
 const ONGLETS = [
-  { id: 'faits', label: '🗂️ Faits & décisions' },
-  { id: 'pluralisme', label: '📊 Pluralisme & traitement' },
-  { id: 'delais', label: '⏱️ Délais' },
-  { id: 'sources', label: '🔗 Sources' },
+  { id: 'faits', ico: '🗂️', label: 'Faits', suite: ' & décisions' },
+  { id: 'pluralisme', ico: '📊', label: 'Pluralisme' },
+  { id: 'delais', ico: '⏱️', label: 'Délais' },
+  { id: 'sources', ico: '🔗', label: 'Sources' },
 ]
+// années sans aucune entrée : inutiles dans les filtres
+const ANNEES_UTILES = ANNEES.filter(a => ENTREES.some(e => e.date.startsWith(String(a))))
 
 const texteEntree = (e) => `${e.titre} ${e.resume} ${e.sources.map(s => s.titre).join(' ')}`
 // sujets et texte indexé calculés une seule fois par entrée
@@ -39,9 +41,22 @@ export default function FakeNewsMedias() {
   const [copie, setCopie]   = useState('')
   const [haut, setHaut]     = useState(false)
   const [cible, setCible]   = useState(init.e)
+  const [panneau, setPanneau] = useState(false) // panneau de filtres (mobile)
   const champ = useRef(null)
 
-  useEffect(() => { document.title = 'Médias & désinformation · Chaînes de TV françaises' }, [])
+  // panneau de filtres : Échap pour fermer, pas de défilement de la page derrière, fermé si l'écran s'élargit
+  useEffect(() => {
+    if (!panneau) return undefined
+    const mq = window.matchMedia('(min-width: 641px)')
+    const ferme = () => setPanneau(false)
+    const touche = (e) => { if (e.key === 'Escape') ferme() }
+    const avant = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', touche)
+    mq.addEventListener('change', ferme)
+    return () => { document.body.style.overflow = avant; window.removeEventListener('keydown', touche); mq.removeEventListener('change', ferme) }
+  }, [panneau])
+  useEffect(() => { document.title = 'Médias & désinformation · observatoire des faits documentés' }, [])
   useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, s: sujet, q, o: ordre }) }, [vue, chaine, annee, cat, sujet, q, ordre])
 
   // raccourci « / » pour chercher, bouton retour en haut
@@ -96,6 +111,7 @@ export default function FakeNewsMedias() {
     g ? g.items.push(e) : groupes.push({ y, items: [e] })
   })
 
+  const nbFiltres = (chaine !== 'toutes') + (annee !== 'toutes') + (cat !== 'toutes') + (sujet !== 'tous')
   const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || sujet !== 'tous' || q
   const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setSujet('tous'); setQ('') }
 
@@ -137,18 +153,31 @@ export default function FakeNewsMedias() {
       <div className="fn-sticky">
         <nav className="fn-tabs" aria-label="Sections">
           {ONGLETS.map(o => (
-            <button key={o.id} className={`fn-tab ${vue === o.id ? 'on' : ''}`} aria-current={vue === o.id ? 'page' : undefined} onClick={() => setVue(o.id)}>{o.label}</button>
+            <button key={o.id} className={`fn-tab ${vue === o.id ? 'on' : ''}`} aria-current={vue === o.id ? 'page' : undefined} onClick={() => { setVue(o.id); setPanneau(false) }}><span className="fn-ico" aria-hidden="true">{o.ico}</span>{o.label}{o.suite && <span className="fn-suite">{o.suite}</span>}</button>
           ))}
         </nav>
-        {peutChercher && (
+        {peutChercher && (<>
           <div className="fn-search">
             <span aria-hidden="true">🔍</span>
             <input ref={champ} type="search" value={q} onChange={e => setQ(e.target.value)}
-              placeholder={vue === 'sources' ? 'Chercher une source, un site, un sujet…' : 'Chercher un mot ou un sujet : Palestine, climat, Arcom, amende…   ( / )'}
+              placeholder={vue === 'sources' ? 'Chercher une source, un site…' : 'Rechercher : Palestine, Arcom, amende…'}
               aria-label="Rechercher" />
             {q && <button className="fn-x" onClick={() => setQ('')} aria-label="Effacer la recherche">✕</button>}
+            {vue === 'faits' && (
+              <button type="button" className={`fn-filtres-btn ${nbFiltres ? 'on' : ''}`} onClick={() => setPanneau(true)} aria-haspopup="dialog" aria-expanded={panneau}>
+                <span aria-hidden="true">☰</span> Filtres{nbFiltres ? <em>{nbFiltres}</em> : null}
+              </button>
+            )}
           </div>
-        )}
+          {vue === 'faits' && nbFiltres > 0 && (
+            <div className="fn-actifs" aria-label="Filtres actifs">
+              {chaine !== 'toutes' && <button className="fn-actif" onClick={() => setChaine('toutes')}>{(CHAINES.find(c => c.id === chaine) || {}).nom} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
+              {annee !== 'toutes' && <button className="fn-actif" onClick={() => setAnnee('toutes')}>{annee} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
+              {cat !== 'toutes' && <button className="fn-actif" onClick={() => setCat('toutes')}>{CATEGORIES[cat].label} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
+              {sujet !== 'tous' && <button className="fn-actif" onClick={() => setSujet('tous')}>{(SUJETS.find(x => x.id === sujet) || {}).label} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
+            </div>
+          )}
+        </>)}
       </div>
 
       <main id="fn-contenu">
@@ -157,7 +186,11 @@ export default function FakeNewsMedias() {
       {vue === 'sources' && <Sources q={q} annee={annee} onOuvrir={ouvrir} />}
 
       {vue === 'faits' && (<>
-        <section className="fn-block fn-filtres">
+        <section className={`fn-block fn-filtres ${panneau ? 'ouvert' : ''}`} role={panneau ? 'dialog' : undefined} aria-modal={panneau ? 'true' : undefined} aria-label="Filtres">
+          <div className="fn-feuille-tete">
+            <strong>Filtres</strong>
+            <button type="button" className="fn-feuille-x" onClick={() => setPanneau(false)} aria-label="Fermer les filtres">✕</button>
+          </div>
           <div className="fn-label">Chaîne</div>
           <div className="fn-chaines">
             <button className={`fn-chaine ${chaine === 'toutes' ? 'on' : ''}`} style={{ '--c': ACCENT_NEUTRE }} onClick={() => setChaine('toutes')}>
@@ -182,7 +215,7 @@ export default function FakeNewsMedias() {
           <div className="fn-label sp">Année</div>
           <div className="fn-annees fn-annees-h">
             <button className={`fn-pill ${annee === 'toutes' ? 'on' : ''}`} onClick={() => setAnnee('toutes')}>Toutes</button>
-            {ANNEES.map(a => {
+            {ANNEES_UTILES.map(a => {
               const n = cAnnee[a] || 0
               return (
                 <button key={a} className={`fn-pill fn-an ${annee === a ? 'on' : ''}`} disabled={!n && annee !== a} onClick={() => setAnnee(annee === a ? 'toutes' : a)} title={`${n} entrée${n > 1 ? 's' : ''}`}>
@@ -211,6 +244,11 @@ export default function FakeNewsMedias() {
                 {x.icone} {x.label} <em>{cSujet[x.id] || 0}</em>
               </button>
             ))}
+          </div>
+
+          <div className="fn-feuille-pied">
+            <button type="button" className="fn-feuille-reinit" onClick={reinit} disabled={!filtresActifs}>Réinitialiser</button>
+            <button type="button" className="fn-feuille-ok" onClick={() => setPanneau(false)}>Voir {liste.length} entrée{liste.length > 1 ? 's' : ''}</button>
           </div>
         </section>
 

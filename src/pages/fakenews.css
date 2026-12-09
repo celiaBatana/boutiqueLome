@@ -1,13 +1,13 @@
 .fn-page {
   --bg: #f6f7fb; --card: #ffffff; --txt: #101828; --muted: #5b6475; --line: #e3e6ee;
   min-height: 100vh; padding: 0 16px 60px; background: var(--bg); color: var(--txt);
-  font-family: 'Lexend', system-ui, sans-serif; font-size: 15px; line-height: 1.55;
+  font-family: 'Lexend Variable', 'Lexend', system-ui, sans-serif; font-size: 15px; line-height: 1.55;
 }
 .fn-page * { box-sizing: border-box; }
 .fn-hero, .fn-block, .fn-results, .fn-foot { max-width: 920px; margin-left: auto; margin-right: auto; }
 .fn-hero { padding: 54px 0 22px; }
 .fn-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-.fn-hero h1 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+.fn-hero h1 { font-family: 'Nunito Variable', 'Nunito', sans-serif; font-weight: 900; font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
 .fn-hero p { color: var(--muted); max-width: 640px; margin: 0; }
 
 .fn-block { margin-top: 24px; }
@@ -32,7 +32,7 @@
 
 .fn-results { margin-top: 34px; }
 .fn-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--accent); }
-.fn-head h2 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; margin: 0; display: flex; align-items: center; gap: 10px; }
+.fn-head h2 { font-family: 'Nunito Variable', 'Nunito', sans-serif; font-weight: 900; font-size: 24px; margin: 0; display: flex; align-items: center; gap: 10px; }
 .fn-dot.big { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: inline-block; }
 .fn-count { font-size: 13px; color: var(--muted); font-weight: 600; }
 
@@ -41,7 +41,7 @@
 .fn-empty strong { color: var(--txt); }
 
 .fn-year { margin-top: 28px; }
-.fn-year-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 34px; color: var(--accent); margin-bottom: 10px; letter-spacing: -.02em; }
+.fn-year-title { font-family: 'Nunito Variable', 'Nunito', sans-serif; font-weight: 900; font-size: 34px; color: var(--accent); margin-bottom: 10px; letter-spacing: -.02em; }
 .fn-timeline { position: relative; display: flex; flex-direction: column; gap: 14px; padding-left: 22px; border-left: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .fn-card { position: relative; background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: 0 6px 22px rgba(16,24,40,.05); }
 .fn-card::before { content: ''; position: absolute; left: -31px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
@@ -53,7 +53,7 @@
 .fn-type.t-condamnation { background: #e8e2ff; color: #4a2fb0; }
 .fn-type.t-polemique    { background: #ffe8d9; color: #a2400a; }
 .fn-type.t-rectificatif { background: #dcf6e8; color: #136b3c; }
-.fn-card h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
+.fn-card h3 { font-family: 'Nunito Variable', 'Nunito', sans-serif; font-weight: 800; font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
 .fn-card p { margin: 0 0 12px; color: #2c3445; }
 .fn-sources { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
 .fn-sources a { color: var(--accent); font-weight: 600; text-decoration: none; }
@@ -79,7 +79,7 @@
 .fn-tab.on { color: var(--txt); background: var(--card); border-color: var(--accent); box-shadow: 0 6px 18px rgba(16,24,40,.06); }
 
 /* ── Pluralisme ── */
-.pl-intro h2 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 26px; margin: 0 0 8px; }
+.pl-intro h2 { font-family: 'Nunito Variable', 'Nunito', sans-serif; font-weight: 900; font-size: 26px; margin: 0 0 8px; }
 .pl-intro p { color: #2c3445; max-width: 720px; margin: 0 0 14px; }
 .pl-niveaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 6px 0 16px; }
 .pl-niveau { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--muted); }
@@ -240,3 +240,48 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 .fn-groupe { flex-basis: 100%; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
 .fn-groupe:first-child { margin-top: 0; }
 @media (max-width: 640px) { .fn-groupe { flex-basis: auto; align-self: center; margin-top: 0; padding-right: 2px; } }
+
+/* Onglets : icône masquée sur petit écran ; bouton « Filtres », filtres actifs et panneau (mobile) */
+.fn-ico { margin-right: 6px; }
+.fn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fn-filtres-btn, .fn-actifs, .fn-feuille-tete, .fn-feuille-pied { display: none; }
+@media (max-width: 640px) {
+  .fn-ico, .fn-suite { display: none; }
+  .fn-tab { padding: 8px 12px; }
+  .fn-sticky { padding-top: 6px; padding-bottom: 8px; }
+  .fn-search { padding-right: 6px; }
+  .fn-filtres-btn {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+    color: var(--txt); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 11px; margin: 5px 0;
+  }
+  .fn-filtres-btn.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+  .fn-filtres-btn em { font-style: normal; font-size: 11px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 9px; background: var(--accent); color: #fff; }
+  .fn-actifs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; }
+  .fn-actifs::-webkit-scrollbar { display: none; }
+  .fn-actif {
+    flex: 0 0 auto; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--txt); white-space: nowrap;
+    background: color-mix(in srgb, var(--accent) 12%, var(--card)); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 10px;
+  }
+  .fn-actif span[aria-hidden] { opacity: .6; margin-left: 4px; }
+
+  /* les filtres deviennent un panneau plein écran */
+  .fn-filtres { display: none; margin: 0; max-width: none; }
+  .fn-filtres.ouvert {
+    display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--bg); padding: 0 16px 0; -webkit-overflow-scrolling: touch;
+  }
+  .fn-filtres.ouvert .fn-chaines { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
+  .fn-feuille-tete {
+    display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; margin: 0 -16px 14px;
+    padding: 14px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 17px;
+  }
+  .fn-feuille-x { cursor: pointer; font: inherit; font-size: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); color: var(--txt); }
+  .fn-feuille-pied {
+    display: flex; gap: 10px; position: sticky; bottom: 0; margin: 22px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  .fn-feuille-ok { flex: 1; cursor: pointer; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 12px; padding: 13px 16px; }
+  .fn-feuille-reinit { cursor: pointer; font: inherit; font-weight: 600; color: var(--txt); background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 16px; }
+  .fn-feuille-reinit:disabled { opacity: .45; cursor: default; }
+  .fn-filtres.ouvert .fn-annees-h { gap: 6px; }
+}
