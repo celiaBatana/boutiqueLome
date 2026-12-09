@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { CHAINES, ANNEES, CATEGORIES, ENTREES } from '../data/medias'
 import Pluralisme from './Pluralisme'
 import Delais from './Delais'
@@ -124,12 +124,12 @@ export default function FakeNewsMedias() {
         <div className="fn-kicker">Observatoire</div>
         <h1>Médias &amp; désinformation</h1>
         <p>
-          Faits documentés concernant les chaînes de télévision françaises : informations fausses ou trompeuses,
+          Faits documentés concernant les chaînes de télévision et les radios françaises : informations fausses ou trompeuses,
           sanctions du régulateur, décisions de justice, rectificatifs. Chaque entrée renvoie à ses sources.
         </p>
         <div className="fn-chiffres">
           <span><strong>{ENTREES.length}</strong> faits</span>
-          <span><strong>{new Set(ENTREES.map(e => e.chaine)).size}</strong> chaînes</span>
+          <span><strong>{new Set(ENTREES.map(e => e.chaine)).size}</strong> médias</span>
           <span><strong>{ANNEES[0]}–{ANNEES[ANNEES.length - 1]}</strong></span>
         </div>
       </header>
@@ -163,11 +163,20 @@ export default function FakeNewsMedias() {
             <button className={`fn-chaine ${chaine === 'toutes' ? 'on' : ''}`} style={{ '--c': ACCENT_NEUTRE }} onClick={() => setChaine('toutes')}>
               Toutes <em>{totalChaines}</em>
             </button>
-            {CHAINES.filter(c => cChaine[c.id] || chaine === c.id).map(c => (
-              <button key={c.id} className={`fn-chaine ${chaine === c.id ? 'on' : ''}`} style={{ '--c': c.couleur }} onClick={() => setChaine(chaine === c.id ? 'toutes' : c.id)}>
-                <span className="fn-dot" />{c.nom}<em>{cChaine[c.id] || 0}</em>
-              </button>
-            ))}
+            {[['Télévision', c => c.support !== 'radio'], ['Radio', c => c.support === 'radio']].map(([titre, test]) => {
+              const liste = CHAINES.filter(c => test(c) && (cChaine[c.id] || chaine === c.id))
+              if (!liste.length) return null
+              return (
+                <React.Fragment key={titre}>
+                  <span className="fn-groupe">{titre}</span>
+                  {liste.map(c => (
+                    <button key={c.id} className={`fn-chaine ${chaine === c.id ? 'on' : ''}`} style={{ '--c': c.couleur }} onClick={() => setChaine(chaine === c.id ? 'toutes' : c.id)}>
+                      <span className="fn-dot" />{c.nom}<em>{cChaine[c.id] || 0}</em>
+                    </button>
+                  ))}
+                </React.Fragment>
+              )
+            })}
           </div>
 
           <div className="fn-label sp">Année</div>

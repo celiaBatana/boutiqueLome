@@ -278,4 +278,51 @@ export const INDICATEURS = [
     position: 'Les chaînes visées contestent ces décisions (CNews a annoncé un recours devant le Conseil d’État pour l’amende de 200 000 €) et invoquent la liberté éditoriale.',
     sources: [ { titre: 'CNCDH, rapport 2025 sur la lutte contre le racisme', url: 'https://www.cncdh.fr/sites/default/files/2026-07/CNCDH_Rapport%20racisme%202025.pdf' }, { titre: 'CNCDH, rapport 2022 (Essentiels)', url: 'https://www.cncdh.fr/sites/default/files/2023-07/Les%20Essentiels%20Rapport%20Racisme%202022.pdf' }, { titre: 'Acrimed, « la CNCDH reprend les analyses d’Acrimed » (rapport 2019)', url: 'https://www.acrimed.org/Racisme-dans-les-medias-la-CNCDH-reprend-les' } ]
   },
+  {
+    id: 'gaza-franceinfo-orientxxi-2026', niveau: 'analyse', chaine: 'franceinfo (TV)',
+    titre: 'Palestine sur franceinfo TV : une enquête d’Orient XXI et d’Acrimed',
+    constat: 'Selon le décompte de cette enquête, l’ambassadeur d’Israël en France est intervenu 8 fois sur franceinfo TV entre septembre 2024 et juin 2026 (plus 2 fois dans « Télématin » sur France 2), contre une seule invitation (en duplex, 4 min 20) pour l’ambassadrice de Palestine. D’octobre 2025 à juin 2026, une journaliste israélienne a été invitée 67 fois en plateau et un correspondant palestinien 10 fois. Les occurrences du mot « Gaza » auraient baissé de 92 % (données INA citées).',
+    periode: 'Septembre 2024 – juin 2026', perimetre: 'franceinfo TV (chaîne d’information du service public)',
+    methode: 'Décompte des interventions à l’antenne, entretiens avec des journalistes de la chaîne (certains anonymes) et données INA sur le terme « Gaza ». Chiffres tels que rapportés par un site tiers.',
+    charts: [ { titre: 'Passages à l’antenne, octobre 2025 – juin 2026 (journalistes)', unite: '', max: 70, series: [
+      { label: 'Journaliste israélienne (plateau)', valeur: 67, f: 'neutre' }, { label: 'Correspondant palestinien', valeur: 10, f: 'neutre' } ] },
+      { titre: 'Invitations d’ambassadeurs, septembre 2024 – juin 2026', unite: '', max: 10, series: [
+      { label: 'Ambassadeur d’Israël', valeur: 8, f: 'neutre' }, { label: 'Ambassadrice de Palestine', valeur: 1, f: 'neutre' } ] } ],
+    limites: 'Orient XXI et Acrimed sont des médias critiques ; je n’ai pas retrouvé l’enquête originale et les chiffres viennent d’un relais militant (CAPJPO-EuroPalestine), non vérifiés auprès des auteurs ni de l’INA. Une invitation n’est pas un traitement : le décompte ne dit pas ce qui a été dit ni contredit. Les deux périodes diffèrent selon le graphique.',
+    position: 'Selon l’enquête, la direction de franceinfo TV n’a pas répondu à plusieurs sollicitations des auteurs. Aucune réponse de France Télévisions n’est mentionnée dans l’article relayé.',
+    sources: [ { titre: 'CAPJPO-EuroPalestine (relais de l’enquête), 01/10/2026', url: 'https://europalestine.com/2026/10/01/une-enquete-pointe-des-desequilibres-dans-la-couverture-de-la-palestine-par-france-info-tv/' } ]
+  },
+  {
+    id: 'gaza-observateurs-jt', niveau: 'analyse', chaine: 'JT de France 2, TF1, M6 et autres',
+    titre: 'Gaza et Palestiniens au journal télévisé : ce que comptent les observateurs',
+    constat: 'Acrimed a compté, au 20 h de France 2, dix reportages entre le 1er janvier et le 1er octobre 2023 sur le conflit, avec 33 secondes de temps de parole cumulé pour des Palestiniens (chiffre rapporté par une étude sur la couverture médiatique, à partir des données de l’association). En novembre 2025, Politis a décompté 2 minutes 57 sur Gaza dans 56 journaux télévisés sur trois semaines, après la libération des otages israéliens. L’INA note, sur 1994-2023, une marginalisation du conflit israélo-palestinien dans les journaux télévisés.',
+    periode: '2023 – novembre 2025', perimetre: 'Journaux télévisés des chaînes généralistes',
+    methode: 'Décomptes de durée par des associations et un magazine, parfois cités de seconde main ; l’analyse de l’INA est une étude statistique sur 1994-2023.',
+    charts: [],
+    limites: 'Un décompte de minutes mesure la place d’un sujet, pas son traitement. Acrimed et Politis sont des acteurs critiques ; les chiffres d’Acrimed et de l’INA proviennent d’un article de synthèse, pas des sources originales que je n’ai pas consultées. Le faible temps consacré à Gaza peut aussi s’expliquer par la couverture d’autres actualités ou par l’accès restreint des journalistes étrangers.',
+    position: null,
+    sources: [ { titre: 'Institute for Palestine Studies (synthèse citant Acrimed et l’INA)', url: 'https://www.palestine-studies.org/ar/node/1658321' }, { titre: 'Politis, 12/11/2025', url: 'https://www.politis.fr/articles/2025/11/dans-56-journaux-televises-moins-de-3-minutes-sur-gaza/' }, { titre: 'Acrimed, Médiacritiques n° 49 (janv.-mars 2024)', url: 'https://www.acrimed.org/IMG/pdf/mediacritiques49.pdf' } ]
+  },
+  {
+    id: 'israel-gaza-deux-cotes', niveau: 'analyse', chaine: 'Radio France, CNews, France Télévisions',
+    titre: 'Israël, Gaza : des reproches dans les deux sens',
+    constat: 'Le sujet est critiqué des deux côtés. D’un côté, des associations de critique des médias dénoncent une place trop faible de la parole palestinienne (voir fiches ci-dessus). De l’autre, l’Arcom a adressé en novembre 2023 une mise en garde à Radio France pour un sketch de Guillaume Meurice sur Benjamin Netanyahou, jugé de nature à nuire à la cohésion sociale, et, en avril 2026, mis en demeure France Télévisions pour des affirmations inexactes sur Zohran Mamdani et sa condamnation des attaques du Hamas, avec des corrections jugées tardives (2 puis 7 jours). Elle avait aussi ouvert la voie à des sanctions contre CNews pour des propos de Zemmour et Klarsfeld sur les musulmans.',
+    periode: 'Octobre 2023 – avril 2026', perimetre: 'Radio France, France Télévisions, CNews',
+    methode: 'Décisions de l’Arcom rapportées par la presse spécialisée.',
+    charts: [],
+    limites: 'Ces décisions concernent des séquences précises, pas une mesure globale du traitement du conflit. Elles ne permettent pas de comparer le biais de chaînes entre elles.',
+    position: 'Les éditeurs concernés plaident la liberté d’expression humoristique (Meurice) ou, pour France Inter, ont corrigé et la journaliste s’est excusée une semaine plus tard (Mamdani).',
+    sources: [ { titre: 'The Media Leader France, 23/11/2023', url: 'https://fr.themedialeader.com/?p=72839' }, { titre: 'Puremédias (Ozap), 25/04/2026', url: 'https://www.ozap.com/actu/manque-d-honnetete-et-de-rigueur-l-arcom-met-en-demeure-france-televisions-apres-une-interview-controversee-de-manuel-bompard/654815' }, { titre: 'CB News : l’Arcom réunit les médias sur la guerre Israël-Hamas', url: 'https://www.cbnews.fr/node/80045' } ]
+  },
+  {
+    id: 'acrimed-retraites-2023-editorialistes', niveau: 'analyse', chaine: 'Presse, radio et télévision',
+    titre: 'Réforme des retraites 2023 : la critique d’Acrimed sur les éditorialistes et la parole gouvernementale',
+    constat: 'Acrimed estime que la plupart des commentateurs, presse et audiovisuel confondus, ont défendu le projet de réforme dès janvier 2023 et ont continué après l’échec à convaincre ; elle cite notamment les dix éditorialistes invités à déjeuner par Emmanuel Macron et un agenda médiatique polarisé par la parole gouvernementale la veille de la première journée de grève. L’association ajoute que l’Arcom n’y a rien trouvé à redire.',
+    periode: 'Janvier – avril 2023', perimetre: 'Presse écrite, matinales radio, télévision',
+    methode: 'Analyse qualitative par une association de critique des médias (tracts et revue Médiacritiques).',
+    charts: [],
+    limites: 'Point de vue militant, sans décompte comparable publié ici ; aucune étude indépendante chiffrée sur le traitement des retraites n’a été retrouvée. Je n’ai pas vérifié la position de l’Arcom. Voir aussi la fiche sur les manifestations (France 3).',
+    position: null,
+    sources: [ { titre: 'Acrimed, tract « Retraites » n° 2', url: 'https://www.acrimed.org/IMG/pdf/tract_retraites_2.pdf' }, { titre: 'Acrimed, Médiacritiques n° 46 (avr.-juin 2023)', url: 'https://www.acrimed.org/IMG/pdf/mediacritiques46.pdf' } ]
+  },
 ]

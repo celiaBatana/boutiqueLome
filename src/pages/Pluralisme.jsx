@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { INDICATEURS, NIVEAUX, FAMILLES } from '../data/pluralisme'
 import { termes, correspond, surligne } from './fn/utils'
-import { indexer } from '../data/sujets'
+import { indexer, sujetsDe, SUJETS } from '../data/sujets'
 
 const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 const fmt = (v, unite) => (unite === '%' ? `${String(v).replace('.', ',')} %` : v.toLocaleString('fr-FR'))
@@ -28,10 +28,13 @@ function Chart({ chart }) {
 
 export default function Pluralisme({ q = '' }) {
   const [niveau, setNiveau] = useState('tous')
+  const [sujet, setSujet] = useState('tous')
   const ts = termes(q)
   const texte = (i) => [i.titre, i.constat, i.chaine, i.periode, i.perimetre, i.methode, i.limites, i.position, ...i.sources.map(s => s.titre)].join(' ')
   const base = INDICATEURS.filter(i => correspond(indexer(texte(i)), ts))
-  const liste = base.filter(i => niveau === 'tous' || i.niveau === niveau)
+  const sujetsInd = (i) => sujetsDe(texte(i)).map(x => x.id)
+  const parNiveau = base.filter(i => niveau === 'tous' || i.niveau === niveau)
+  const liste = parNiveau.filter(i => sujet === 'tous' || sujetsInd(i).includes(sujet))
   return (
     <>
       <section className="fn-block pl-intro">
@@ -56,6 +59,12 @@ export default function Pluralisme({ q = '' }) {
           <button className={`fn-tag ${niveau === 'tous' ? 'on' : ''}`} onClick={() => setNiveau('tous')}>Tous les niveaux <em>{base.length}</em></button>
           {Object.entries(NIVEAUX).map(([k, v]) => (
             <button key={k} className={`fn-tag ${niveau === k ? 'on' : ''}`} onClick={() => setNiveau(niveau === k ? 'tous' : k)}>{v.icone} {v.label} <em>{base.filter(i => i.niveau === k).length}</em></button>
+          ))}
+        </div>
+        <div className="fn-cats">
+          <button className={`fn-tag ${sujet === 'tous' ? 'on' : ''}`} onClick={() => setSujet('tous')}>Tous les sujets</button>
+          {SUJETS.filter(x => parNiveau.some(i => sujetsInd(i).includes(x.id))).map(x => (
+            <button key={x.id} className={`fn-tag ${sujet === x.id ? 'on' : ''}`} onClick={() => setSujet(sujet === x.id ? 'tous' : x.id)}>{x.icone} {x.label} <em>{parNiveau.filter(i => sujetsInd(i).includes(x.id)).length}</em></button>
           ))}
         </div>
         {liste.length > 1 && (
