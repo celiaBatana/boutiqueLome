@@ -125,10 +125,17 @@ export const ENTREES = [
     sources: [
       { titre: 'Actu-Juridique, 20/01/2022', url: 'https://www.actu-juridique.fr/ntic-numerique-medias-presse/eric-zemmour-et-les-mineurs-etrangers-condamnation-pour-injure-raciale-et-provocation-a-la-discrimination-et-a-la-haine-raciales/' } ] },
   { id: 'cnews-2024-12-11', chaine: 'cnews', date: '2024-12-11', categorie: 'condamnation',
-    titre: 'Condamnation définitive pour diffamation envers l’Ined',
-    resume: 'Condamné en première instance le 29 janvier 2024, Éric Zemmour (complicité de diffamation publique) et le directeur de publication de CNews (diffamation publique envers une administration publique) voient leur condamnation – 1 500 € d’amende avec sursis chacun – devenir définitive après un arrêt de la cour d’appel de Paris du 11 décembre 2024.',
+    titre: 'Diffamation envers l’Ined : condamnation confirmée en appel, définitive en cassation (2026)',
+    resume: 'Jugés pour des propos tenus dans « Face à l’info » (2 avril 2021) selon lesquels l’Ined « trafique les chiffres », Éric Zemmour (complicité de diffamation publique) et le directeur de publication de CNews (diffamation publique envers une administration publique) ont été condamnés le 29 janvier 2024 à 1 500 € d’amende avec sursis chacun. La cour d’appel de Paris confirme le 11 décembre 2024 ; la Cour de cassation rejette les pourvois le 27 janvier 2026, ce qui rend la condamnation définitive.',
     sources: [
-      { titre: 'Communiqué de l’Ined', url: 'https://www.ined.fr/fr/presse/condamnation-definitive-monsieur-eric-zemmour-et-monsieur-jean-christophe-thiery-bercegol-du' } ] },
+      { titre: 'Communiqué de l’Ined (30/01/2026)', url: 'https://www.ined.fr/fr/actualites/presse/condamnation-definitive-de-monsieur-eric-zemmour-et-de-monsieur-jean-christophe-thiery-de-bercegol-du-moulin-en-sa-qualite-de-directeur-de-publication-de-la-chaine-cnews-pour-diffamation-publique-envers-lined/' },
+      { titre: 'News Tank Éducation & Recherche', url: 'https://education.newstank.fr/article/view/428704/ined-eric-zemmour-chaine-cnews-condamnes-cassation-diffamation-publique.html' } ] },
+  { id: 'cnews-2026-06-23', chaine: 'cnews', date: '2026-06-23', categorie: 'condamnation',
+    titre: 'Diffamation envers la députée Danièle Obono : condamnation définitive',
+    resume: 'Propos tenus par Éric Zemmour dans « Face à l’info » en août 2020, accusant la députée LFI de « dire tout son amour pour Mohamed Merah ». Le directeur de la publication de CNews avait été condamné en première instance (amende avec sursis et dommages-intérêts), décision confirmée en appel en janvier 2025 ; le pourvoi en cassation est rejeté le 23 juin 2026.',
+    sources: [
+      { titre: 'Bonnes Nouvelles – CNews définitivement condamnée', url: 'https://www.bonnes-nouvelles.be/cnews-definitivement-condamnee-pour-les-propos-diffamatoires-deric-zemmour-contre-daniele-obono/' },
+      { titre: 'Times of Israël – jugement de première instance', url: 'https://fr.timesofisrael.com/eric-zemmour-condamne-pour-complicite-de-diffamation-a-lencontre-de-daniele-obono/' } ] },
   { id: 'cnews-2026-10-18', chaine: 'cnews', date: '2026-10-18', categorie: 'rectificatif',
     titre: 'Excuses d’une journaliste du JDD après une information démentie par le ministère de l’Intérieur',
     resume: 'Selon Arrêt sur images, trois fausses informations ont été données à l’antenne le 18 octobre. L’une a fait l’objet d’une rectification à l’antenne et d’excuses de la journaliste du JDD à l’origine de l’affirmation, après un démenti du renseignement intérieur.',
