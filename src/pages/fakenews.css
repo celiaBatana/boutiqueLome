@@ -336,3 +336,9 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 .fn-src > summary span { font-weight: 500; font-size: 12px; margin-left: 4px; }
 .fn-src .fn-sources { border-top: 0; margin-top: 8px; padding-top: 0; }
 @media (min-width: 900px) { .pl-som ol { columns: 2; column-gap: 28px; display: block; } .pl-som li { break-inside: avoid; margin-bottom: 6px; } }
+@media (min-width: 900px) {
+  .pl-grid { align-items: stretch; }
+  .pl-grid .pl-card { display: flex; flex-direction: column; }
+  .pl-grid .pl-card .fn-sources { margin-top: auto; }
+  .pl-grid .pl-card .pl-det { margin-bottom: 14px; }
+}
