@@ -213,4 +213,58 @@ export const INDICATEURS = [
     position: null,
     sources: [ { titre: 'Puremédias (Ozap), 27/03/2023', url: 'https://www.ozap.com/actu/-les-casseurs-font-la-une-les-journalistes-de-france-televisions-denoncent-le-mauvais-traitement-des-manifestations/629819' }, { titre: 'Sociologies (OpenEdition) – représentation des Gilets jaunes', url: 'https://journals.openedition.org/socio/12204' } ],
   },
+  {
+    id: 'confiance-croix-verian-2026', niveau: 'etude', chaine: 'Tous médias (sondage)',
+    titre: 'La confiance des Français dans les médias (baromètre 2026)',
+    constat: '61 % des Français estiment qu’il faut se méfier de ce que disent les médias sur les grands sujets d’actualité, alors que 71 % suivent l’actualité avec un grand intérêt. Les journaux télévisés d’information (65 %) et la presse régionale (63 %) restent les plus crédibles ; 73 % souhaitent que les médias donnent davantage la parole aux citoyens.',
+    periode: 'Janvier 2026 (39e édition)', perimetre: 'Échantillon de 1 500 personnes, méthode des quotas',
+    methode: 'Sondage Verian pour La Croix et La Poste, réalisé depuis 1987 ; questions d’opinion sur la confiance et les attentes.',
+    charts: [ { titre: 'Confiance et intérêt (baromètre La Croix – Verian – La Poste, 2026)', unite: '%', max: 100, series: [
+      { label: 'Se méfient de ce que disent les médias', valeur: 61, f: 'neutre' }, { label: 'Suivent l’actualité avec un grand intérêt', valeur: 71, f: 'neutre' },
+      { label: 'Jugent crédibles les JT d’information', valeur: 65, f: 'neutre' }, { label: 'Jugent crédible la presse régionale', valeur: 63, f: 'neutre' },
+      { label: 'Souhaitent que les médias donnent plus la parole aux citoyens', valeur: 73, f: 'neutre' } ] } ],
+    limites: 'Un sondage mesure un sentiment, pas ses causes ni la réalité du traitement de l’information. La méfiance est générale (« les médias ») et n’est pas détaillée ici par chaîne.',
+    position: null,
+    sources: [ { titre: 'Baromètre La Croix – Verian – La Poste 2026 (rapport)', url: 'https://www.veriangroup.com/hubfs/C121003251%20-%20La%20Croix%20-%20Barom%C3%A8tre%20M%C3%A9dias%202025%20-%20Rapport%20final-2.pdf' }, { titre: 'The Media Leader France', url: 'https://fr.themedialeader.com/?p=208979' }, { titre: 'CB News', url: 'https://www.cbnews.fr/node/97972' } ],
+  },
+  {
+    id: 'quotaclimat-cnews-2025', niveau: 'etude', chaine: 'CNews, LCI, BFMTV, franceinfo',
+    titre: 'Environnement : la comparaison de QuotaClimat et de la Fondation Jean-Jaurès',
+    constat: 'Selon l’étude, 69 % des séquences longues de CNews sur l’environnement abordent une question controversée, contre 34 % pour LCI et franceinfo et 18 % pour BFMTV. Elle relève 98 cas de mésinformation climatique sur les quatre chaînes, dont 63 sur CNews, soit 3,4 cas par heure contre 0,8 (LCI), 0,3 (franceinfo) et 0,1 (BFMTV).',
+    periode: 'Juillet 2025 (6 h – 23 h)', perimetre: '460 séquences de plus de 4 minutes, environ 69 heures de programmes sur quatre chaînes d’information',
+    methode: 'Visionnage et codage par des analystes (QuotaClimat, avec la Fondation Jean-Jaurès) des séquences, des intervenants, des points de vue et des cas de mésinformation climatique.',
+    charts: [
+      { titre: 'Séquences sur l’environnement qui abordent une question controversée', unite: '%', max: 100, series: [
+        { label: 'CNews', valeur: 69, f: 'neutre' }, { label: 'LCI', valeur: 34, f: 'neutre' }, { label: 'franceinfo', valeur: 34, f: 'neutre' }, { label: 'BFMTV', valeur: 18, f: 'neutre' } ] },
+      { titre: 'Cas de mésinformation climatique par heure de couverture', unite: '', max: 4, series: [
+        { label: 'CNews', valeur: 3.4, f: 'neutre' }, { label: 'LCI', valeur: 0.8, f: 'neutre' }, { label: 'franceinfo', valeur: 0.3, f: 'neutre' }, { label: 'BFMTV', valeur: 0.1, f: 'neutre' } ] } ],
+    limites: 'Un seul mois et quatre chaînes : portée statistique limitée. Le codage repose sur le jugement des analystes, sans mesure de l’accord entre eux. La mésinformation est limitée au climat. Les auteurs sont des acteurs engagés sur le sujet et demandent eux-mêmes une mise en demeure de l’Arcom. L’étude note aussi que CNews ne consacre que 2 % de son temps à l’environnement (4,9 % pour franceinfo), et que la moyenne des quatre chaînes est de 3,4 %.',
+    position: null,
+    sources: [ { titre: 'QuotaClimat / Fondation Jean-Jaurès – étude « Invisibiliser, polariser, désinformer » (PDF)', url: 'https://www.jean-jaures.org/wp-content/uploads/2026/10/Etude_pluralisme_CNews.pdf' } ],
+  },
+  {
+    id: 'hexagone-matinales-2025', niveau: 'etude', chaine: 'Matinales (France 2, France Inter, CNews, Europe 1)',
+    titre: 'Les invités politiques des matinales selon une étude du cabinet Hexagone',
+    constat: 'Selon une étude publiée dans Marianne, l’équilibre est globalement respecté dans les matinales du service public : sur France 2, 32 % des invités viennent de la droite, 32 % du centre et 36 % de la gauche ; sur France Inter, la droite arrive en tête (37 %), devant le centre (31 %) et la gauche (19 %). Sur CNews et Europe 1, la même étude relève 75 % de politiques issus de la droite.',
+    periode: 'Septembre 2025', perimetre: '158 invités des matinales, classés par courant idéologique (droite, gauche, centre, neutre)',
+    methode: 'Classement des invités par le cabinet Hexagone, relayé par Marianne et Puremédias.',
+    charts: [ { titre: 'Part des invités issus de la droite', unite: '%', max: 100, series: [
+      { label: 'France 2', valeur: 32, f: 'droite' }, { label: 'France Inter', valeur: 37, f: 'droite' }, { label: 'CNews + Europe 1', valeur: 75, f: 'droite' } ] },
+      { titre: 'Part des invités issus de la gauche', unite: '%', max: 100, series: [
+      { label: 'France 2', valeur: 36, f: 'gauche' }, { label: 'France Inter', valeur: 19, f: 'gauche' } ] } ],
+    limites: 'Un seul mois, un cabinet privé dont la méthode complète n’est pas reprise ici ; la base exacte des pourcentages (invités ou politiques) varie selon les chaînes dans l’article. Chiffre CNews + Europe 1 groupé, sans détail par antenne. Cette carte montre que le déséquilibre mesuré n’est pas à sens unique : France Inter est plus à droite qu’à gauche dans cet échantillon.',
+    position: null,
+    sources: [ { titre: 'Puremédias (Ozap) – relais de l’étude parue dans Marianne', url: 'https://www.ozap.com/actu/temps-de-parole-en-septembre-cnews-et-europe-1-ont-invite-en-matinale-75-de-politiques-issus-de-la-droite/652169' } ],
+  },
+  {
+    id: 'arcom-sanctions-efficacite', niveau: 'analyse', chaine: 'CNews, C8 et audiovisuel',
+    titre: 'L’Arcom est-elle efficace ? Ce que disent juristes, parlementaires et régulateur',
+    constat: 'En décembre 2024, l’Arcom a écarté C8 de la TNT mais renouvelé CNews, alors qu’une juriste (Camille Broyelle) note un nombre équivalent de rappels à l’ordre, mises en demeure et sanctions en 2024 pour les deux chaînes. Le régulateur dit recourir « de façon très parcimonieuse » au retrait de fréquence. Un rapport du Sénat sur la concentration des médias invite l’Arcom à traiter plus rapidement les procédures de mise en demeure.',
+    periode: '2023 – 2026', perimetre: 'Pouvoirs de sanction de l’Arcom envers les chaînes du groupe Bolloré et de l’audiovisuel',
+    methode: 'Auditions parlementaires, analyses de juristes et déclarations publiques (Public Sénat, CB News, Europe 1).',
+    charts: [],
+    limites: 'Pas de mesure unique de « l’efficacité » : une mise en demeure précède une sanction éventuelle et le régulateur invoque la liberté éditoriale. Un député affirme que C8 et CNews ont subi 8 à 10 millions d’euros de sanctions pécuniaires contre aucun centime pour l’audiovisuel public ; ce chiffre est une déclaration d’élu, non vérifiée ici. Les amendes à CNews figurent dans l’onglet « Faits & décisions ».',
+    position: 'Le président de l’Arcom a rappelé que le régulateur « n’est pas une autorité de censure » et que la liberté éditoriale prévaut, que le média soit public ou privé.',
+    sources: [ { titre: 'Public Sénat – « Fin de C8 : pourquoi la décision de l’Arcom n’est pas de la censure »', url: 'https://www.publicsenat.fr/actualites/societe/fin-de-c8-pourquoi-la-decision-de-larcom-nest-pas-de-la-censure' }, { titre: 'Public Sénat – pouvoirs de l’Arcom', url: 'https://www.publicsenat.fr/actualites/politique/affaire-hanouna-boyard-quels-sont-les-pouvoirs-de-l-arcom-227255' }, { titre: 'CB News – amendes à CNews et C8', url: 'https://www.cbnews.fr/node/86124' }, { titre: 'CB News – audition de Roch-Olivier Maistre', url: 'https://www.cbnews.fr/node/81176' }, { titre: 'Europe 1 – audition à l’Assemblée, 11 décembre 2025', url: 'https://www.europe1.fr/societe/commission-denquete-sur-laudiovisuel-public-le-patron-de-larcom-defend-france-televisions-et-charge-a-nouveau-cnews-874801' } ],
+  },
 ]
