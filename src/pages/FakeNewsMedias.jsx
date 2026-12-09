@@ -188,7 +188,7 @@ export default function FakeNewsMedias() {
         </>)}
       </div>
 
-      <main id="fn-contenu">
+      <main id="fn-contenu" className={vue === 'faits' ? 'fn-main-faits' : undefined}>
       {vue === 'pluralisme' && <Pluralisme q={q} />}
       {vue === 'delais' && <Delais />}
       {vue === 'methode' && <Methode />}

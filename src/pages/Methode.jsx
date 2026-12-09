@@ -17,7 +17,9 @@ export default function Methode() {
         </p>
       </section>
 
-      <section className="fn-block me-bloc">
+      <div className="me-layout">
+        <div className="me-texte">
+      <section id="me-recense" className="fn-block me-bloc">
         <h3>Ce qui est recensé</h3>
         <ul>
           <li>Des <strong>décisions officielles</strong> : mises en garde, mises en demeure et sanctions de l’Arcom (ou du CSA avant 2022), décisions de justice, du Conseil d’État.</li>
@@ -27,8 +29,7 @@ export default function Methode() {
         </ul>
         <p>Ne sont pas recensés : les rumeurs, les propos non sourcés, les opinions, la vie privée des personnes, ni les faits dont la seule source est un message sur un réseau social.</p>
       </section>
-
-      <section className="fn-block me-bloc">
+      <section id="me-sources" className="fn-block me-bloc">
         <h3>Comment les sources sont classées</h3>
         <ol>
           <li><strong>Sources institutionnelles</strong> (Arcom, juridictions, assemblées) : elles établissent qu’une décision a été prise et ce qu’elle dit.</li>
@@ -37,8 +38,7 @@ export default function Methode() {
         </ol>
         <p>L’onglet <em>Sources</em> liste tous les liens, classés par type, avec les entrées qui les citent. La source la plus proche du fait est privilégiée (la décision elle-même plutôt qu’un article qui la résume) ; elle n’est pas toujours disponible.</p>
       </section>
-
-      <section className="fn-block me-bloc">
+      <section id="me-ecriture" className="fn-block me-bloc">
         <h3>Comment les faits sont écrits</h3>
         <ul>
           <li><strong>Une mise en cause n’est pas une condamnation.</strong> Quand aucune décision n’existe, l’entrée le dit.</li>
@@ -47,24 +47,21 @@ export default function Methode() {
           <li>La <strong>réponse ou le recours</strong> du média sont ajoutés quand ils sont connus. Quand on ne sait pas, l’entrée le précise.</li>
         </ul>
       </section>
-
-      <section className="fn-block me-bloc">
+      <section id="me-preuve" className="fn-block me-bloc">
         <h3>Le niveau de preuve de chaque fait</h3>
         <p>Chaque entrée porte une pastille qui indique sur quoi elle repose :</p>
-        <ul>
+        <ul className="me-preuves">
           <li><strong>Décision officielle</strong> : le fait est établi par une décision d’une autorité (Arcom, CSA, juridiction, loi).</li>
           <li><strong>Rapporté par la presse</strong> : le fait est rapporté par la presse ou par le média lui-même (excuses, rectificatif), sans décision officielle.</li>
           <li><strong>Selon une association ou un média critique</strong> : le fait repose surtout sur l’analyse d’une association ou d’un média critique (Acrimed, Arrêt sur images, RSF…). Il est présenté avec « selon… ».</li>
         </ul>
         <p>Ce classement est une appréciation éditoriale, faite entrée par entrée d’après les sources citées. Les sujets (Palestine, immigration…) sont, eux aussi, choisis à la main pour chaque entrée.</p>
       </section>
-
-      <section className="fn-block me-bloc">
+      <section id="me-pluralisme" className="fn-block me-bloc">
         <h3>Les niveaux de preuve de l’onglet Pluralisme</h3>
         <p>Chaque fiche est classée : <strong>Décision officielle</strong> (constat d’une autorité), <strong>Étude chiffrée</strong> (mesure avec méthode publiée) ou <strong>Analyse critique</strong> (point de vue d’une association ou d’un média). Chaque fiche indique sa méthode, ses limites et, quand elle existe, la position de la chaîne ou de la radio concernée.</p>
       </section>
-
-      <section className="fn-block me-bloc">
+      <section id="me-limites" className="fn-block me-bloc">
         <h3>Limites à connaître</h3>
         <ul>
           <li><strong>La page n’est pas exhaustive.</strong> Elle dépend de ce qui a été recensé et publié ; l’absence d’entrée ne veut pas dire qu’il n’y a rien eu.</li>
@@ -73,7 +70,19 @@ export default function Methode() {
                     <li>Les résumés sont rédigés à partir des sources citées. Ils peuvent contenir des erreurs : c’est pourquoi chaque entrée renvoie à ses liens.</li>
         </ul>
       </section>
-
+        </div>
+        <aside className="me-toc" aria-label="Sommaire de la page">
+          <strong>Sur cette page</strong>
+          <ol>
+            <li><a href="#me-recense">Ce qui est recensé</a></li>
+            <li><a href="#me-sources">Comment les sources sont classées</a></li>
+            <li><a href="#me-ecriture">Comment les faits sont écrits</a></li>
+            <li><a href="#me-preuve">Le niveau de preuve de chaque fait</a></li>
+            <li><a href="#me-pluralisme">Les niveaux de preuve de l’onglet Pluralisme</a></li>
+            <li><a href="#me-limites">Limites à connaître</a></li>
+          </ol>
+        </aside>
+      </div>
     </>
   )
 }

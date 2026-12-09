@@ -75,7 +75,7 @@ export default function Pluralisme({ q = '' }) {
         )}
       </section>
 
-      <section className="fn-results">
+      <section className="fn-results pl-grid">
         {liste.length === 0 && <div className="fn-empty"><strong>Aucun indicateur ne correspond</strong><span>Essaie moins de mots ou change de niveau de preuve.</span></div>}
         {liste.map(ind => {
           const n = NIVEAUX[ind.niveau]
@@ -89,12 +89,15 @@ export default function Pluralisme({ q = '' }) {
               <h3>{surligne(ind.titre, ts)}</h3>
               <p className="pl-constat">{surligne(ind.constat, ts)}</p>
               {ind.charts.map((c, i) => <Chart key={i} chart={c} />)}
+              <details className="pl-det" open={ts.length > 0}>
+                <summary>Périmètre, méthode et limites</summary>
               <dl className="pl-dl">
                 <dt>Périmètre</dt><dd>{ind.perimetre}</dd>
                 <dt>Méthode</dt><dd>{ind.methode}</dd>
                 <dt>Limites</dt><dd>{ind.limites}</dd>
                 {ind.position && (<><dt>Position / contexte</dt><dd>{ind.position}</dd></>)}
               </dl>
+              </details>
               <div className="fn-sources">
                 <span>Sources :</span>
                 {ind.sources.map((s, i) => (
