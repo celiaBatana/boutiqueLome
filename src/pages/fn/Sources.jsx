@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ENTREES, CHAINES } from '../../data/medias'
 import { INDICATEURS } from '../../data/pluralisme'
 import { SOURCES as SOURCES_DELAIS } from '../../data/delais'
+import { indexer } from '../../data/sujets'
 import { termes, correspond, surligne, domaine, typeSource, TYPES_SOURCE } from './utils'
 
 // Agrège toutes les sources citées sur la page, dédoublonnées par URL
@@ -28,7 +29,7 @@ export default function Sources({ q, annee, onOuvrir }) {
 
   const base = toutes.filter(s =>
     (annee === 'toutes' || s.usages.some(u => u.annee === String(annee))) &&
-    correspond(`${s.titre} ${s.url} ${s.usages.map(u => u.titre).join(' ')}`, ts))
+    correspond(indexer(`${s.titre} ${s.url} ${s.usages.map(u => u.titre).join(' ')}`), ts))
   const liste = base.filter(s => (genre === 'toutes' || s.genre === genre) && (dom === 'toutes' || s.domaine === dom))
 
   const parDomaine = useMemo(() => {

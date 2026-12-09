@@ -3,6 +3,7 @@ import { CHAINES, ANNEES, CATEGORIES, ENTREES } from '../data/medias'
 import Pluralisme from './Pluralisme'
 import Delais from './Delais'
 import Sources from './fn/Sources'
+import { SUJETS, sujetsDe, indexer } from '../data/sujets'
 import { norm, termes, correspond, surligne, domaine, fmtDate, lireUrl, ecrireUrl } from './fn/utils'
 import './fakenews.css'
 
@@ -15,6 +16,8 @@ const ONGLETS = [
 ]
 
 const texteEntree = (e) => `${e.titre} ${e.resume} ${e.sources.map(s => s.titre).join(' ')}`
+// sujets et texte indexé calculés une seule fois par entrée
+const INDEX = new Map(ENTREES.map(e => [e.id, { sujets: sujetsDe(texteEntree(e)), texte: indexer(texteEntree(e)) }]))
 
 function csv(liste, nomChaine) {
   const q = (s) => `"${String(s).replace(/"/g, '""')}"`
@@ -29,6 +32,7 @@ export default function FakeNewsMedias() {
   const [chaine, setChaine] = useState(init.c)
   const [annee, setAnnee]   = useState(init.a === 'toutes' ? 'toutes' : Number(init.a))
   const [cat, setCat]       = useState(init.t)
+  const [sujet, setSujet]   = useState(init.s)
   const [q, setQ]           = useState(init.q)
   const [ordre, setOrdre]   = useState(init.o)
   const [ouvert, setOuvert] = useState(() => new Set())
@@ -38,7 +42,7 @@ export default function FakeNewsMedias() {
   const champ = useRef(null)
 
   useEffect(() => { document.title = 'Médias & désinformation · Chaînes de TV françaises' }, [])
-  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, q, o: ordre }) }, [vue, chaine, annee, cat, q, ordre])
+  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, s: sujet, q, o: ordre }) }, [vue, chaine, annee, cat, sujet, q, ordre])
 
   // raccourci « / » pour chercher, bouton retour en haut
   useEffect(() => {
@@ -55,7 +59,7 @@ export default function FakeNewsMedias() {
   useEffect(() => {
     if (!cible) return
     const e = ENTREES.find(x => x.id === cible)
-    if (e) { setVue('faits'); setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setQ(''); setOuvert(o => new Set(o).add(e.id)) }
+    if (e) { setVue('faits'); setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setSujet('tous'); setQ(''); setOuvert(o => new Set(o).add(e.id)) }
     const t = setTimeout(() => {
       const el = document.getElementById(`e-${cible}`)
       if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('fn-flash') }
@@ -74,12 +78,14 @@ export default function FakeNewsMedias() {
     (ignore === 'chaine' || chaine === 'toutes' || e.chaine === chaine) &&
     (ignore === 'annee'  || annee === 'toutes' || e.date.startsWith(String(annee))) &&
     (ignore === 'cat'    || cat === 'toutes' || e.categorie === cat) &&
-    correspond(texteEntree(e), ts)), [chaine, annee, cat, q]) // eslint-disable-line
+    (ignore === 'sujet'  || sujet === 'tous' || INDEX.get(e.id).sujets.some(x => x.id === sujet)) &&
+    correspond(INDEX.get(e.id).texte, ts)), [chaine, annee, cat, sujet, q]) // eslint-disable-line
 
   const liste = useMemo(() => filtrer().sort((a, b) => ordre === 'recent' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)), [filtrer, ordre])
   const cChaine = useMemo(() => { const m = {}; filtrer('chaine').forEach(e => { m[e.chaine] = (m[e.chaine] || 0) + 1 }); return m }, [filtrer])
   const cAnnee  = useMemo(() => { const m = {}; filtrer('annee').forEach(e => { const y = e.date.slice(0, 4); m[y] = (m[y] || 0) + 1 }); return m }, [filtrer])
   const cCat    = useMemo(() => { const m = {}; filtrer('cat').forEach(e => { m[e.categorie] = (m[e.categorie] || 0) + 1 }); return m }, [filtrer])
+  const cSujet  = useMemo(() => { const m = {}; filtrer('sujet').forEach(e => INDEX.get(e.id).sujets.forEach(x => { m[x.id] = (m[x.id] || 0) + 1 })); return m }, [filtrer])
   const totalChaines = Object.values(cChaine).reduce((a, b) => a + b, 0)
   const maxAnnee = Math.max(1, ...Object.values(cAnnee))
 
@@ -90,8 +96,8 @@ export default function FakeNewsMedias() {
     g ? g.items.push(e) : groupes.push({ y, items: [e] })
   })
 
-  const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || q
-  const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setQ('') }
+  const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || sujet !== 'tous' || q
+  const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setSujet('tous'); setQ('') }
 
   const copier = async (id) => {
     const lien = `${window.location.origin}${window.location.pathname}?e=${id}`
@@ -138,7 +144,7 @@ export default function FakeNewsMedias() {
           <div className="fn-search">
             <span aria-hidden="true">🔍</span>
             <input ref={champ} type="search" value={q} onChange={e => setQ(e.target.value)}
-              placeholder={vue === 'sources' ? 'Chercher une source, un site, un sujet…' : 'Chercher : nom, mot-clé, Arcom, Villepin, amende…   ( / )'}
+              placeholder={vue === 'sources' ? 'Chercher une source, un site, un sujet…' : 'Chercher un mot ou un sujet : Palestine, climat, Arcom, amende…   ( / )'}
               aria-label="Rechercher" />
             {q && <button className="fn-x" onClick={() => setQ('')} aria-label="Effacer la recherche">✕</button>}
           </div>
@@ -184,6 +190,16 @@ export default function FakeNewsMedias() {
             {Object.entries(CATEGORIES).map(([k, v]) => (
               <button key={k} className={`fn-tag ${cat === k ? 'on' : ''}`} onClick={() => setCat(cat === k ? 'toutes' : k)}>
                 {v.icone} {v.label} <em>{cCat[k] || 0}</em>
+              </button>
+            ))}
+          </div>
+
+          <div className="fn-label sp">Sujet</div>
+          <div className="fn-cats nomt">
+            <button className={`fn-tag ${sujet === 'tous' ? 'on' : ''}`} onClick={() => setSujet('tous')}>Tous les sujets</button>
+            {SUJETS.filter(x => cSujet[x.id] || sujet === x.id).map(x => (
+              <button key={x.id} className={`fn-tag ${sujet === x.id ? 'on' : ''}`} onClick={() => setSujet(sujet === x.id ? 'tous' : x.id)}>
+                {x.icone} {x.label} <em>{cSujet[x.id] || 0}</em>
               </button>
             ))}
           </div>
@@ -233,6 +249,11 @@ export default function FakeNewsMedias() {
                       <h3>{surligne(e.titre, ts)}</h3>
                       <p className={deplie ? '' : 'fn-clamp'}>{surligne(e.resume, ts)}</p>
                       {long && ts.length === 0 && <button className="fn-more" onClick={() => bascule(e.id)}>{deplie ? 'Réduire' : 'Lire la suite'}</button>}
+                      <div className="fn-tags">
+                        {INDEX.get(e.id).sujets.map(x => (
+                          <button key={x.id} className={`fn-sujet ${sujet === x.id ? 'on' : ''}`} onClick={() => setSujet(sujet === x.id ? 'tous' : x.id)} title="Filtrer sur ce sujet">{x.icone} {x.label}</button>
+                        ))}
+                      </div>
                       <div className="fn-sources">
                         <span>Sources :</span>
                         {e.sources.map((s, i) => (
