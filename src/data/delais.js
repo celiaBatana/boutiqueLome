@@ -32,3 +32,48 @@ export const SOURCES = [
   { titre: 'Arcom, décision du 12 juin 2026', url: 'https://www.arcom.fr/en/find-out-more/legal-area/decisions/decision-12-june-2026-issuing-formal-notice-company-operating-information-service' },
   { titre: 'Puremédias (Ozap), saisine de Lyon', url: 'https://www.ozap.com/actu/cette-fake-news-na-pas-ete-corrigee-a-lantenne-larcom-saisie-par-la-mairie-de-lyon-apres-des-propos-tenus-sur-cnews/653854' },
 ]
+
+// Lenteur de la procédure et récidive : ce que disent les acteurs, avec leur qualité.
+// « selon » = point de vue d'une personne ou d'une association, pas un constat de l'Arcom.
+export const CONSTATS = [
+  {
+    date: '7 mars 2024', qui: 'Olivier Schrameck, ancien président du CSA (2013-2019)', type: 'selon',
+    texte: 'Auditionné par la commission d’enquête de l’Assemblée sur la TNT, il juge que la stratégie de sanctions graduées « n’est pas efficace » et la procédure « extrêmement lourde ». Il regrette que la mise en demeure soit « limitée à 5 années » et rappelle qu’en cas de récidive, elle ne permet une sanction que si le manquement est « exactement de même nature ». Selon lui, des juristes habiles trouvent des moyens de s’y soustraire.',
+    sources: [1],
+  },
+  {
+    date: '7 mai 2024', qui: 'Rapport de la commission d’enquête de l’Assemblée sur la TNT (rapporteur Aurélien Saintoul, LFI)', type: 'selon',
+    texte: 'Une personne auditionnée, Agnès Granchet, estime que l’Arcom fait « un usage assez modéré de son pouvoir de sanction » : la loi prévoit une mise en demeure avant toute sanction, mais le régulateur a ajouté des étapes (lettre simple, lettre ferme, mise en garde) et « la mise en demeure n’a aucune plus-value, si ce n’est de retarder la sanction ». Le rapport propose notamment de supprimer la caducité des mises en demeure après cinq ans (n° 34), de supprimer les lettres intermédiaires (n° 35), de permettre des amendes jusqu’à 10 % du chiffre d’affaires en cas de manquements répétés (n° 36) et le retrait de l’autorisation en cas de réitération (n° 38). Ce sont des propositions, pas des textes adoptés.',
+    sources: [2],
+  },
+  {
+    date: '15 novembre 2022', qui: 'Commission d’enquête du Sénat et président de l’Arcom, d’après Public Sénat', type: 'selon',
+    texte: 'La proposition n° 18 de la commission d’enquête du Sénat invite l’Arcom à « traiter plus rapidement la procédure de mise en demeure et de sanction », dans le respect du procès équitable. Son rapporteur David Assouline dit avoir « l’impression d’une impuissance totale » face aux mises en demeure répétées visant les mêmes émissions. Le président de l’Arcom, Roch-Olivier Maistre, répond que le régulateur « n’intervient toujours qu’a posteriori », après signalement.',
+    sources: [3],
+  },
+  {
+    date: 'Février 2025', qui: 'Public Sénat, sur la fin de C8', type: 'selon',
+    texte: 'À propos de C8, l’article cite 36 mises en garde et sanctions selon CheckNews (Libération) et plus de 7,6 millions d’euros d’amendes selon HuffPost, surtout pour « Touche pas à mon poste ». Il cite aussi la juriste Camille Broyelle : CNews a fait l’objet en 2024 d’un nombre équivalent de rappels à l’ordre, mises en demeure et sanctions. Ces chiffres sont rapportés par des tiers et ne sont pas ceux de l’Arcom.',
+    sources: [4],
+  },
+  {
+    date: '10 juillet 2024', qui: 'Conseil d’État, conclusions du rapporteur public (affaire C8)', type: 'droit',
+    texte: 'Règle sur la durée des mises en demeure : elles deviennent caduques au bout de cinq ans, sauf si une sanction pour des faits de même nature est intervenue entre-temps ; cette sanction rouvre alors un délai de cinq ans. Une chaîne qui ne récidive pas pendant cinq ans repart donc de zéro.',
+    sources: [5],
+  },
+  {
+    date: '2024 – 2026', qui: 'Contrepoint : ce que les juridictions ont confirmé', type: 'droit',
+    texte: 'Le Conseil d’État a confirmé en 2025 une amende de 50 000 € contre CNews pour une enquête d’opinion présentée comme fiable, et la Cour européenne des droits de l’homme a jugé le 17 juin 2026 qu’une mise en demeure de CNews ne violait pas la liberté d’expression. Les contraintes de la procédure viennent aussi de ce cadre constitutionnel et du droit à un procès équitable, que rappelle M. Schrameck lui-même.',
+    sources: [6, 7],
+  },
+]
+
+export const SOURCES2 = [
+  { titre: 'LCP, audition d’Olivier Schrameck, 7 mars 2024', url: 'https://lcp.fr/index%2Ephp/actualites/television-les-sanctions-graduees-contre-les-chaines-ne-sont-pas-efficaces-selon-l' },
+  { titre: 'Assemblée nationale, rapport de la commission d’enquête sur la TNT (n° 2610, 7 mai 2024)', url: 'https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L16B2610.html' },
+  { titre: 'Public Sénat, « Affaire Hanouna-Boyard : quels sont les pouvoirs de l’Arcom ? »', url: 'https://www.publicsenat.fr/actualites/politique/affaire-hanouna-boyard-quels-sont-les-pouvoirs-de-l-arcom-227255' },
+  { titre: 'Public Sénat, « Fin de C8 : pourquoi la décision de l’Arcom n’est pas de la censure »', url: 'https://www.publicsenat.fr/actualites/societe/fin-de-c8-pourquoi-la-decision-de-larcom-nest-pas-de-la-censure' },
+  { titre: 'Conseil d’État, conclusions du 10 juillet 2024 (C8, n° 472882)', url: 'https://conseil-etat.fr/fr/arianeweb/CRP/conclusion/2024-07-10/472882' },
+  { titre: 'IRIS Merlin 2025-9, le Conseil d’État confirme l’amende de 50 000 € contre CNews', url: 'https://merlin.obs.coe.int/download/10400/pdf' },
+  { titre: 'Vie-publique.fr, mise en demeure de CNews et décision de la CEDH du 17 juin 2026', url: 'https://www.vie-publique.fr/en-bref/303714-larcom-adresse-une-mise-en-demeure-la-chaine-cnews' },
+]

@@ -342,3 +342,6 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
   .pl-grid .pl-card .fn-sources { margin-top: auto; }
   .pl-grid .pl-card .pl-det { margin-bottom: 14px; }
 }
+
+.dl-list a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.dl-list em { font-style: normal; font-weight: 700; color: var(--muted); }
