@@ -170,7 +170,7 @@ export const INDICATEURS = [
     id: 'acrimed-europe1', niveau: 'analyse', chaine: 'Europe 1 (« La grande interview »)',
     titre: 'Europe 1 : la grande interview du matin sur quatre mois',
     constat: 'Selon Acrimed, sur 75 invités de « La grande interview » pendant quatre mois, 57 sont des responsables politiques ; 4 seulement sont des élus de gauche (LFI et PCF), soit 7 % des invitations politiques. Acrimed relève aussi 84 % d’hommes (63 sur 75).',
-    periode: 'Quatre mois (étude publiée en 2024)', perimetre: 'Interview de 8 h 15 d’Europe 1 menée par Sonia Mabrouk',
+    periode: 'Quatre mois (étude publiée en 2024)', perimetre: '« La grande interview » d’Europe 1, menée par Sonia Mabrouk',
     methode: 'Décompte manuel des invités par Acrimed ; classement des invités par Acrimed.',
     charts: [ { titre: 'Invités politiques de « La grande interview » (57 au total)', unite: '%', max: 100, series: [
       { label: 'Élus de gauche (LFI, PCF) : 4 sur 57', valeur: 7, f: 'gauche' }, { label: 'Autres responsables politiques : 53 sur 57', valeur: 93, f: 'neutre' } ] } ],
