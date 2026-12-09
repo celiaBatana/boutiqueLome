@@ -77,3 +77,40 @@ export const SOURCES2 = [
   { titre: 'IRIS Merlin 2025-9, le Conseil d’État confirme l’amende de 50 000 € contre CNews', url: 'https://merlin.obs.coe.int/download/10400/pdf' },
   { titre: 'Vie-publique.fr, mise en demeure de CNews et décision de la CEDH du 17 juin 2026', url: 'https://www.vie-publique.fr/en-bref/303714-larcom-adresse-une-mise-en-demeure-la-chaine-cnews' },
 ]
+
+// Délais mesurés : date de la séquence (ou des faits) → date de la décision de l'Arcom (ou du CSA).
+// Dates de décision = dates des décisions quand elles sont connues, sinon date d'annonce. Mois = jours / 30,44.
+// `entree` renvoie à l'entrée de la page Faits (ses sources sont reprises) ; `src` ajoute une source.
+export const CAS = [
+  { id: 'c8-boyard', chaine: 'c8', mesure: 'Sanction de 3,5 M€', faits: '2022-11-10', decision: '2023-02-09',
+    src: { titre: 'Conseil d’État, 10 juillet 2024 (C8, décision n° 2023-63 du 9 février 2023)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-07-10/472887' },
+    src2: { titre: 'Public Sénat, 15 novembre 2022 (faits « jeudi soir »)', url: 'https://www.publicsenat.fr/actualites/politique/affaire-hanouna-boyard-quels-sont-les-pouvoirs-de-l-arcom-227255' } },
+  { id: 'cnews-2020', chaine: 'cnews', mesure: 'Sanction de 200 000 € (CSA)', faits: '2020-09-29', decision: '2021-03-17', entree: 'cnews-2021-03-17' },
+  { id: 'cnews-2022-mad', chaine: 'cnews', mesure: 'Mise en demeure', faits: '2022-02-01', decision: '2022-05-10', entree: 'cnews-2022-05-10' },
+  { id: 'cnews-2022-num', chaine: 'cnews', mesure: 'Sanction de 50 000 €', faits: '2022-09-26', decision: '2024-01-17',
+    src: { titre: 'Conseil d’État, 21 juillet 2025 (décision Arcom 2024-43 du 17 janvier 2024)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-07-21/492834' } },
+  { id: 'cnews-2023-clim', chaine: 'cnews', mesure: 'Sanction de 20 000 €', faits: '2023-08-08', decision: '2024-07-03', entree: 'cnews-2024-07-03' },
+  { id: 'cnews-2023-mor', chaine: 'cnews', mesure: 'Sanction de 50 000 € (Morandini Live)', faits: '2023-09-28', decision: '2024-11-13', entree: 'cnews-2024-11-13' },
+  { id: 'cnews-2024-avort', chaine: 'cnews', mesure: 'Sanction de 100 000 € (En quête d’esprit)', faits: '2024-02-25', decision: '2024-11-13', entree: 'cnews-2024-11-13' },
+  { id: 'cnews-2025-0812', chaine: 'cnews', mesure: 'Sanction de 75 000 €', faits: '2025-08-12', decision: '2026-02-05', entree: 'cnews-2026-02-11' },
+  { id: 'cnews-2025-0808', chaine: 'cnews', mesure: 'Sanction de 25 000 €', faits: '2025-08-08', decision: '2026-02-05', entree: 'cnews-2026-02-11' },
+  { id: 'bfm-2023', chaine: 'bfmtv', mesure: 'Mise en demeure', faits: '2023-11-26', decision: '2024-04-03', entree: 'bfmtv-2024-04-03' },
+  { id: 'lci-2021', chaine: 'lci', mesure: 'Mise en garde', faits: '2021-12-03', decision: '2022-03-09', entree: 'lci-2022-03-09' },
+  { id: 'lci-2022', chaine: 'lci', mesure: 'Mise en demeure', faits: '2022-09-12', decision: '2023-03-08', entree: 'lci-2023-03-08' },
+  { id: 'f2-2025', chaine: 'france2', mesure: 'Mise en garde', faits: '2025-06-19', decision: '2025-11-27', entree: 'france2-2025-11-27' },
+  { id: 'ftv-2025', chaine: 'franceinfo', mesure: 'Mise en demeure (France Télévisions)', faits: '2025-11-09', decision: '2026-04-08', entree: 'franceinfo-2026-04-08' },
+]
+
+// Délai entre la décision de l'Arcom et le jugement du Conseil d'État sur le recours de la chaîne.
+export const RECOURS = [
+  { label: 'C8, sanction de 3,5 M€ : 9 févr. 2023 → 10 juil. 2024', debut: '2023-02-09', fin: '2024-07-10', chaine: 'c8' },
+  { label: 'CNews, sanction de 50 000 € : 17 janv. 2024 → 21 juil. 2025', debut: '2024-01-17', fin: '2025-07-21', chaine: 'cnews' },
+  { label: 'CNews, sanction de 50 000 € : 2 mai 2024 → 6 nov. 2025', debut: '2024-05-02', fin: '2025-11-06', chaine: 'cnews' },
+  { label: 'CNews, sanction de 20 000 € : 3 juil. 2024 → 6 nov. 2025', debut: '2024-07-03', fin: '2025-11-06', chaine: 'cnews' },
+]
+export const SRC_RECOURS = [
+  { titre: 'Conseil d’État, C8, 10 juillet 2024 (n° 472887)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2024-07-10/472887' },
+  { titre: 'Conseil d’État, CNews, 21 juillet 2025 (n° 492834)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-07-21/492834' },
+  { titre: 'Conseil d’État, CNews, 6 novembre 2025 (n° 495634)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/495634' },
+  { titre: 'Conseil d’État, CNews, 6 novembre 2025 (n° 497471)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/497471' },
+]

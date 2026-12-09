@@ -1,9 +1,24 @@
-import { ETAPES, CHART, SOURCES, CONSTATS, SOURCES2 } from '../data/delais'
+import { ETAPES, CHART, SOURCES, CONSTATS, SOURCES2, CAS, RECOURS, SRC_RECOURS } from '../data/delais'
 import { ENTREES, CHAINES } from '../data/medias'
 import { FAMILLES } from '../data/pluralisme'
 
 const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 
+const mois = (a, b) => (new Date(b) - new Date(a)) / 86400000 / 30.44
+const fm = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 })
+const fd = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
+const mediane = (a) => { const t = [...a].sort((x, y) => x - y); const m = Math.floor(t.length / 2); return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2 }
+const col = (id) => (CHAINES.find(c => c.id === id) || {}).couleur || '#64748b'
+const nom = (id) => (CHAINES.find(c => c.id === id) || {}).nom || id
+const MES = CAS.map(c => {
+  const e = c.entree ? ENTREES.find(x => x.id === c.entree) : null
+  const sources = [...(e ? e.sources.slice(0, 2) : []), ...[c.src, c.src2].filter(Boolean)]
+  return { ...c, m: mois(c.faits, c.decision), sources }
+}).sort((a, b) => b.m - a.m)
+const MAXM = Math.max(...MES.map(c => c.m))
+const PEC = MES.filter(c => c.mesure.startsWith('Sanction'))
+const AVERT = MES.filter(c => !c.mesure.startsWith('Sanction'))
+const REC = RECOURS.map(r => ({ ...r, m: mois(r.debut, r.fin) }))
 const SANC = ENTREES.filter(e => e.categorie === 'sanction')
 const TOP = Object.entries(SANC.reduce((a, e) => ({ ...a, [e.chaine]: (a[e.chaine] || 0) + 1 }), {}))
   .map(([id, n]) => { const c = CHAINES.find(x => x.id === id) || {}; return { id, n, nom: c.nom || id, couleur: c.couleur || '#64748b' } })
@@ -44,11 +59,45 @@ export default function Delais() {
             ))}
           </ol>
           <dl className="pl-dl">
-            <dt>Limites</dt><dd>Ce sont des opinions et des propositions, sauf la règle de droit citée. Je n’ai pas trouvé de statistique publique officielle sur le délai moyen entre un manquement et une sanction, ni sur le taux de récidive par chaîne : sans elle, « lent » et « récidive » restent des appréciations, pas des mesures.</dd>
+            <dt>Limites</dt><dd>Ce sont des opinions et des propositions, sauf la règle de droit citée. Je n’ai pas trouvé de statistique publique officielle sur le délai moyen entre un manquement et une sanction, ni sur le taux de récidive par chaîne : la mesure ci-dessous est un calcul sur un échantillon de cas, et la récidive n’est pas mesurée.</dd>
           </dl>
           <div className="fn-sources">
             <span>Sources :</span>
             {SOURCES2.map((s, i) => (<a key={i} href={s.url} target="_blank" rel="noopener noreferrer">[{i + 1}] {s.titre} <em>({domaine(s.url)})</em> ↗</a>))}
+          </div>
+        </article>
+
+        <article className="fn-card pl-card">
+          <div className="fn-meta"><span className="pl-badge n-etude">📊 Mesure</span><span className="fn-date">2020 – 2026</span><span className="pl-chaine">Toutes chaînes</span></div>
+          <h3>Combien de temps entre la séquence et la décision de l’Arcom ?</h3>
+          <p className="pl-constat">Sur {MES.length} décisions dont les deux dates sont publiques, la médiane est de {fm(mediane(MES.map(c => c.m)))} mois : {fm(mediane(AVERT.map(c => c.m)))} mois pour les mises en garde et mises en demeure ({AVERT.length} cas), {fm(mediane(PEC.map(c => c.m)))} mois pour les sanctions financières ({PEC.length} cas).</p>
+          <figure className="pl-chart">
+            <figcaption>Mois entre la diffusion (ou les faits) et la décision, par cas</figcaption>
+            {MES.map(c => (
+              <div className="pl-bar" key={c.id}>
+                <span className="pl-bar-label" title={`${fd(c.faits)} → ${fd(c.decision)}`}>{nom(c.chaine)} · {c.mesure}<br /><small>{fd(c.faits)} → {fd(c.decision)}</small></span>
+                <span className="pl-bar-track"><span className="pl-bar-fill" style={{ width: `${(c.m / MAXM) * 100}%`, background: col(c.chaine) }} /></span>
+                <strong className="pl-bar-val">≈ {fm(c.m)} mois</strong>
+              </div>
+            ))}
+          </figure>
+          <figure className="pl-chart">
+            <figcaption>Ensuite, le recours devant le Conseil d’État (mois entre la décision de l’Arcom et le jugement)</figcaption>
+            {REC.map((r, i) => (
+              <div className="pl-bar" key={i}>
+                <span className="pl-bar-label">{r.label}</span>
+                <span className="pl-bar-track"><span className="pl-bar-fill" style={{ width: `${(r.m / 24) * 100}%`, background: col(r.chaine) }} /></span>
+                <strong className="pl-bar-val">≈ {fm(r.m)} mois</strong>
+              </div>
+            ))}
+          </figure>
+          <dl className="pl-dl">
+            <dt>Méthode</dt><dd>Pour chaque cas, nombre de mois entre la date de diffusion (ou des faits) et la date de la décision, quand ces deux dates sont publiques. Pour le recours : entre la décision de l’Arcom et celle du Conseil d’État. Mois arrondis (jours ÷ 30,44).</dd>
+            <dt>Limites</dt><dd>Ce n’est pas un délai de « traitement » : l’Arcom intervient après signalement, la chaîne dispose de temps pour présenter ses observations et la procédure est contradictoire, avec un rapporteur indépendant pour les sanctions. Les cas ne sont qu’un échantillon, limité aux dossiers dont les dates sont publiques. Un délai plus long n’est donc pas en soi une défaillance. La date de saisine, qui permettrait de séparer ces étapes, n’est publique que pour peu de cas. Une décision en cours d’année n’est pas comparable à une sanction après mise en demeure préalable.</dd>
+          </dl>
+          <div className="fn-sources">
+            <span>Sources :</span>
+            {[...new Map(MES.flatMap(c => c.sources).concat(SRC_RECOURS).map(x => [x.url, x])).values()].map((x, i) => (<a key={i} href={x.url} target="_blank" rel="noopener noreferrer">{x.titre} <em>({domaine(x.url)})</em> ↗</a>))}
           </div>
         </article>
 
