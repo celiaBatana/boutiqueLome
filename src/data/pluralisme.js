@@ -487,15 +487,15 @@ export const INDICATEURS = [
     ],
   },
   {
-    id: 'hexagone-invites-2026', niveau: 'etude', chaine: 'Service public et chaînes privées (matinales, débats)',
+    id: 'hexagone-invites-2026', niveau: 'etude', chaine: 'Émissions de débat du service public',
     sujets: ['gauche', 'droite-ed', 'pluralisme'],
-    titre: 'Observatoire Hexagone : la droite très présente sur CNews et Europe 1, minoritaire dans les débats du service public',
-    constat: 'Dans une étude pour Marianne, l’institut Hexagone relève que sur CNews et Europe 1 la droite représente 73 % des invitations et 74 % du temps de parole en matinale. Sur le plateau de « C ce soir » (France 5), 14 % des invités seraient de droite, 43 % du centre et 43 % de gauche. Dans une étude d’avril 2026 sur quatre émissions de débat du service public (20 mars – 20 avril), parmi 202 invités identifiés idéologiquement, environ 37 % sont classés à gauche, 32 % au centre et 15 % à droite.',
-    periode: '2025 – avril 2026', perimetre: 'Matinales et émissions de débat, répartition des invités par famille politique',
-    methode: 'Classement des invités par l’observatoire lui-même, en gauche, centre et droite ; comptage des invitations et du temps de parole.',
+    titre: 'Observatoire Hexagone (avril 2026) : la droite minoritaire parmi les invités des débats du service public',
+    constat: 'Dans une étude d’avril 2026 sur quatre émissions de débat du service public (20 mars – 20 avril 2026), parmi 202 invités identifiés idéologiquement, environ 37 % sont classés à gauche, 32 % au centre et 15 % à droite. Sur un mois d’une émission, sur 48 invités, seuls 2 sont classés à droite contre 18 à gauche, 10 au centre et 18 non identifiés. L’observatoire note une situation plus équilibrée sur C Politique.',
+    periode: '20 mars – 20 avril 2026', perimetre: 'Quatre émissions de débat du service public ; invités classés à gauche, au centre ou à droite',
+    methode: 'Classement des invités par l’observatoire lui-même ; comptage des invités par émission.',
     charts: [],
-    limites: 'Le classement idéologique des invités (notamment des experts et des journalistes) est fait par l’observatoire, il est discutable. Compter les invités ne dit rien du traitement reçu (questions, interruptions). Les études sont diffusées par des médias (Marianne, JDD) qui ont leur propre ligne.',
-    sources: [ { titre: 'Observatoire Hexagone, « Sur le service public, la droite très minoritaire dans les émissions de débat », 27/04/2026', url: 'https://observatoire-hexagone.org/index.php/2026/04/27/sur-le-service-public-la-droite-tres-minoritaire-dans-les-emissions-de-debat/' }, { titre: 'Le JDD, « La France vote à droite, mais les matinales parlent à gauche » (étude Hexagone pour Marianne)', url: 'https://www.lejdd.fr/politique/medias-la-france-vote-a-droite-mais-les-matinales-parlent-a-gauche-163260' } ],
+    limites: 'Le classement idéologique des invités (notamment des experts et des journalistes) est fait par l’observatoire, il est discutable. Un mois seulement. Compter les invités ne dit rien du traitement reçu. À rapprocher de l’étude Hexagone sur les matinales (fiche ci-dessus), qui donne un tableau différent.',
+    sources: [ { titre: 'Observatoire Hexagone, « Sur le service public, la droite très minoritaire dans les émissions de débat », 27/04/2026', url: 'https://observatoire-hexagone.org/index.php/2026/04/27/sur-le-service-public-la-droite-tres-minoritaire-dans-les-emissions-de-debat/' } ],
   },
   {
     id: 'thomas-more-rapport-35', niveau: 'etude', chaine: 'Audiovisuel public',
@@ -530,4 +530,19 @@ export const INDICATEURS = [
     limites: 'Ce sont des décomptes de médias et d’ONG engagés sur le sujet, avec des définitions qui varient (licenciés, partis, départs négociés). Selon Le Canard enchaîné, les départs auraient officiellement été négociés et indemnisés, et des clauses imposeraient le silence aux anciens journalistes. Je n’ai pas trouvé de réponse du groupe Bolloré dans ces sources. Un départ n’est pas en soi une preuve d’ingérence pour chaque cas.',
     sources: [ { titre: 'Les Jours via Paradis fiscaux et judiciaires, « Dix ans de Bolloré : 618 journalistes virés », 28/11/2026', url: 'https://www.paradisfj.info/Dix-ans-de-Bollore-618-journalistes-vires.html' }, { titre: 'La Revue des médias (Ina), « Que deviennent les journalistes naufragés de Vincent Bolloré ? », 04/11/2026', url: 'https://larevuedesmedias.ina.fr/vincent-bollore-licenciements-journalistes-prisma-presse-paris-match-jdd' }, { titre: 'Fonds pour une presse libre, entretien avec Alexis Lévrier', url: 'https://fondspresselibre.org/alexis-levrier-avec-bollore-nous-navons-jamais-connu-un-empire-aussi-coherent' }, { titre: 'Le Canard enchaîné via Newsly, 23/07/2025', url: 'https://newsly.fr/2025/07/23/selon-le-canard-enchaine-les-anciens-journalistes-du-groupe-bollore-seraient-condamnes-au-silence/' } ],
   },
+]
+
+// Parcours de lecture : de « qui parle à l'antenne » jusqu'à « qui détient les médias ».
+// Chaque indicateur appartient à une seule rubrique ; l'ordre des ids est l'ordre d'affichage.
+export const RUBRIQUES = [
+  { id: 'antenne', titre: '1. Qui est à l’antenne ?', intro: 'Bandeaux, invités, horaires : qui est montré et à quelle heure, sur chaque chaîne.',
+    ids: ['rsf-jour-cnews', 'rsf-nuit-cnews', 'rsf-horaires-gauche-cnews', 'rsf-journalistes-cnews', 'rsf-comparatif-chaines', 'hexagone-matinales-2025', 'hexagone-invites-2026', 'thomas-more-matinales-radio-france-2025', 'thomas-more-rapport-35', 'ina-matinales-radio-invites-2007-2017', 'acrimed-matinales-2020', 'acrimed-europe1', 'acrimed-rn-2019', 'acrimed-conflans', 'acrimed-mobilisation-2020', 'arcom-radiofrance-2026'] },
+  { id: 'traitement', titre: '2. Comment les sujets et les invités sont-ils traités ?', intro: 'Questions posées, mots employés, angle des reportages : Palestine, immigration, social, climat.',
+    ids: ['sherbrooke-questions-droite-radicale', 'mots-complement-enquete', 'cncdh-racisme-medias', 'gaza-franceinfo-orientxxi-2026', 'gaza-observateurs-jt', 'israel-gaza-deux-cotes', 'ina-jt-israel-palestine', 'ina-guerre-gaza-tele-radio', 'manifestations-retraites-2023', 'acrimed-retraites-2023-editorialistes', 'quotaclimat-cnews-2025'] },
+  { id: 'officiel', titre: '3. La version officielle relayée, puis contredite', intro: 'Quand une information attribuée au pouvoir ou à la police est reprise à l’antenne avant d’être démentie.',
+    ids: ['nahel-version-policiere-2023', 'pitie-salpetriere-2019', 'source-gouvernementale-2026'] },
+  { id: 'regulateur', titre: '4. Que dit et que fait le régulateur ?', intro: 'Décisions de l’Arcom sur le pluralisme, contrepoints et efficacité des sanctions (voir aussi l’onglet Délais).',
+    ids: ['arcom-cnews-2026', 'arcom-contrepoint-2025', 'arcom-sanctions-efficacite'] },
+  { id: 'cadre', titre: '5. Propriété, indépendance et confiance', intro: 'Concentration, départs de journalistes et confiance du public (voir aussi l’onglet Propriétaires).',
+    ids: ['rsf-classement-france-2026', 'mpm-2026-france', 'departs-bollore-journalistes', 'reuters-dnr-2026-france', 'confiance-croix-verian-2026'] },
 ]

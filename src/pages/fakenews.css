@@ -355,3 +355,11 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 .pr-qui small a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 12px; }
 @media (max-width: 640px) { .pr-ligne { grid-template-columns: 1fr; } }
 @media (prefers-color-scheme: dark) { .pr-qui span { color: #c9d1e2; } }
+
+/* Pluralisme : titres de rubriques */
+.pl-rub { margin-top: 28px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 2px solid #e4e2f6; }
+.pl-rub h2 { font-size: 1.25rem; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.pl-rub h2 em { font-style: normal; font-size: .75rem; font-weight: 700; background: #eceafd; color: #4a3fd6; border-radius: 999px; padding: 2px 8px; }
+.pl-rub p { margin: 0; color: #5a6275; font-size: .92rem; }
+.pl-som h4 { margin: 12px 0 4px; font-size: .9rem; }
+.pl-som h4 a { color: inherit; text-decoration: none; }
