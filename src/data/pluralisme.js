@@ -530,13 +530,24 @@ export const INDICATEURS = [
     limites: 'Ce sont des décomptes de médias et d’ONG engagés sur le sujet, avec des définitions qui varient (licenciés, partis, départs négociés). Selon Le Canard enchaîné, les départs auraient officiellement été négociés et indemnisés, et des clauses imposeraient le silence aux anciens journalistes. Je n’ai pas trouvé de réponse du groupe Bolloré dans ces sources. Un départ n’est pas en soi une preuve d’ingérence pour chaque cas.',
     sources: [ { titre: 'Les Jours via Paradis fiscaux et judiciaires, « Dix ans de Bolloré : 618 journalistes virés », 28/11/2026', url: 'https://www.paradisfj.info/Dix-ans-de-Bollore-618-journalistes-vires.html' }, { titre: 'La Revue des médias (Ina), « Que deviennent les journalistes naufragés de Vincent Bolloré ? », 04/11/2026', url: 'https://larevuedesmedias.ina.fr/vincent-bollore-licenciements-journalistes-prisma-presse-paris-match-jdd' }, { titre: 'Fonds pour une presse libre, entretien avec Alexis Lévrier', url: 'https://fondspresselibre.org/alexis-levrier-avec-bollore-nous-navons-jamais-connu-un-empire-aussi-coherent' }, { titre: 'Le Canard enchaîné via Newsly, 23/07/2025', url: 'https://newsly.fr/2025/07/23/selon-le-canard-enchaine-les-anciens-journalistes-du-groupe-bollore-seraient-condamnes-au-silence/' } ],
   },
+  {
+    id: 'rsf-lfi-nuit-sept-2026', niveau: 'etude', chaine: 'CNews',
+    sujets: ['pluralisme', 'gauche'],
+    titre: 'CNews, septembre 2026 : près de 80 % des bandeaux LFI sont diffusés entre 23 h et 7 h',
+    constat: 'Selon RSF, près de 80 % des bandeaux d’information mentionnant des personnalités LFI relevés en septembre 2026 l’ont été entre 23 h et 7 h : la très grande majorité du temps de parole du parti a donc été diffusée la nuit. Sur les tranches les plus suivies, jusqu’à 800 000 téléspectateurs pour le programme le plus regardé, l’exposition de LFI serait « famélique » : 4 % des bandeaux mentionnant des personnalités politiques. RSF souligne que l’Arcom ne comptabilise plus les temps de parole politiques diffusés la nuit depuis le 1er octobre 2026, ce qui rend cette pratique moins visible dans ses relevés.',
+    periode: 'Septembre 2026', perimetre: 'Bandeaux de CNews mentionnant des personnalités politiques, plus de 250 000 captures d’écran',
+    methode: 'Capture d’écran automatique et lecture des bandeaux par RSF, comme pour l’enquête sur mars 2025 (voir fiches ci-dessus).',
+    charts: [],
+    limites: 'Il s’agit de la lecture des bandeaux, pas d’un décompte du temps de parole à la seconde près : la méthode de RSF est contestée par certains commentateurs. Un seul mois, une seule chaîne. Je n’ai lu que l’introduction et des extraits de l’enquête ; les tranches horaires précises du chiffre de 4 % ne figurent pas dans les extraits consultés. À rapprocher de la mise en demeure de Radio France par l’Arcom pour des horaires nocturnes comparables concernant le RN, fiche suivante.',
+    sources: [ { titre: 'RSF, « France : sur CNews, LFI jusqu’au bout de la nuit »', url: 'https://rsf.org/fr/france-sur-cnews-lfi-jusqu-au-bout-de-la-nuit' } ],
+  },
 ]
 
 // Parcours de lecture : de « qui parle à l'antenne » jusqu'à « qui détient les médias ».
 // Chaque indicateur appartient à une seule rubrique ; l'ordre des ids est l'ordre d'affichage.
 export const RUBRIQUES = [
   { id: 'antenne', titre: '1. Qui est à l’antenne ?', intro: 'Bandeaux, invités, horaires : qui est montré et à quelle heure, sur chaque chaîne.',
-    ids: ['rsf-jour-cnews', 'rsf-nuit-cnews', 'rsf-horaires-gauche-cnews', 'rsf-journalistes-cnews', 'rsf-comparatif-chaines', 'hexagone-matinales-2025', 'hexagone-invites-2026', 'thomas-more-matinales-radio-france-2025', 'thomas-more-rapport-35', 'ina-matinales-radio-invites-2007-2017', 'acrimed-matinales-2020', 'acrimed-europe1', 'acrimed-rn-2019', 'acrimed-conflans', 'acrimed-mobilisation-2020', 'arcom-radiofrance-2026'] },
+    ids: ['rsf-jour-cnews', 'rsf-nuit-cnews', 'rsf-lfi-nuit-sept-2026', 'rsf-horaires-gauche-cnews', 'rsf-journalistes-cnews', 'rsf-comparatif-chaines', 'hexagone-matinales-2025', 'hexagone-invites-2026', 'thomas-more-matinales-radio-france-2025', 'thomas-more-rapport-35', 'ina-matinales-radio-invites-2007-2017', 'acrimed-matinales-2020', 'acrimed-europe1', 'acrimed-rn-2019', 'acrimed-conflans', 'acrimed-mobilisation-2020', 'arcom-radiofrance-2026'] },
   { id: 'traitement', titre: '2. Comment les sujets et les invités sont-ils traités ?', intro: 'Questions posées, mots employés, angle des reportages : Palestine, immigration, social, climat.',
     ids: ['sherbrooke-questions-droite-radicale', 'mots-complement-enquete', 'cncdh-racisme-medias', 'gaza-franceinfo-orientxxi-2026', 'gaza-observateurs-jt', 'israel-gaza-deux-cotes', 'ina-jt-israel-palestine', 'ina-guerre-gaza-tele-radio', 'manifestations-retraites-2023', 'acrimed-retraites-2023-editorialistes', 'quotaclimat-cnews-2025'] },
   { id: 'officiel', titre: '3. La version officielle relayée, puis contredite', intro: 'Quand une information attribuée au pouvoir ou à la police est reprise à l’antenne avant d’être démentie.',
