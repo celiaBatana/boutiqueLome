@@ -139,4 +139,31 @@ export const ENTREES = [
     sources: [
       { titre: 'France Mag', url: 'https://www.francemag.fr/article/4127/bfmtv-sonia-mabrouk-manuel-bompard-fake-news-diner-melenchon-drouant' },
       { titre: 'Viralmag', url: 'https://viralmag.fr/erreur-live-bfmtv-sonia-mabrouk-melenchon-colere-bompard/' } ] },
+  // ───────── Affaires 2026 : Bagayoko, Rima Hassan ─────────
+  { id: 'bfmtv-2026-03-17', chaine: 'bfmtv', date: '2026-03-17', categorie: 'rectificatif',
+    titre: 'Apolline de Malherbe s’excuse auprès de Bally Bagayoko après une fausse citation (« la ville des Noirs »)',
+    resume: 'Après l’élection de Bally Bagayoko à la mairie de Saint-Denis (15 mars 2026), la journaliste l’interroge dans sa matinale (RMC / BFMTV) sur une phrase qu’il n’avait pas prononcée telle quelle, mal entendue lors d’un entretien sur LCI. Il rectifie en direct (« la ville des rois et du peuple vivant ») ; la journaliste présente ses excuses (« dans le brouhaha du duplex j’avais mal entendu ses propos »). L’Arcom est ensuite intervenue auprès de RMC. Selon le SNJ-CGT, la fausse citation a circulé sur plusieurs chaînes.',
+    sources: [
+      { titre: 'Puremédias (Ozap) – les excuses', url: 'https://www.ozap.com/actu/jen-suis-desolee-apolline-de-malherbe-presente-ses-excuses-au-nouveau-maire-lfi-de-saint-denis-apres-avoir-repris-une-fake-news-sur-rmc/654196' },
+      { titre: 'Puremédias (Ozap) – l’Arcom auprès de RMC', url: 'https://www.ozap.com/actu/la-ville-des-noirs-larcom-intervient-aupres-de-rmc-apres-linterview-de-bally-bagayoko-par-apolline-de-malherbe/656411' },
+      { titre: 'SNJ-CGT (communiqué, 01/04/2026)', url: 'https://snjcgt.fr/wp-content/uploads/sites/11/2026/04/SNJ-CGT-CNews-1er-avril-26.pdf' } ] },
+  { id: 'cnews-2026-03-28', chaine: 'cnews', date: '2026-03-28', categorie: 'polemique',
+    titre: 'Propos sur Bally Bagayoko : séquence jugée raciste, plainte annoncée, CNews conteste',
+    resume: 'Après des propos tenus à l’antenne sur le nouveau maire de Saint-Denis (analyse de son « profil psychologique » par un intervenant, puis les mots « mâle dominant » de Michel Onfray), l’élu annonce une plainte et des parlementaires et associations saisissent l’Arcom. La chaîne récuse toute accusation de racisme, parle d’une séquence « tronquée » et d’une « polémique infondée ». Aucune décision de l’Arcom ou de la justice n’est mentionnée dans les sources consultées.',
+    sources: [
+      { titre: 'Puremédias (Ozap), 29/03/2026', url: 'https://www.ozap.com/actu/cnews-bally-bagayoko-annonce-qu-il-va-porter-plainte-apres-les-propos-denonces-comme-racistes-qui-ont-ete-diffuses-sur-la-chaine/654385' },
+      { titre: 'Blick (AFP)', url: 'https://www.blick.ch/fr/monde/france-plainte-du-maire-lfi-de-saint-denis-contre-cnews-id21825528.html' },
+      { titre: 'Puremédias (Ozap) – saisine de l’Arcom', url: 'https://www.ozap.com/actu/cnews-est-un-cloaque-raciste-l-arcom-saisie-par-des-parlementaires-pour-des-propos-sur-le-maire-de-saint-denis-diffusees-a-l-antenne/654384' } ] },
+  { id: 'bfmtv-2026-04-02', chaine: 'bfmtv', date: '2026-04-02', categorie: 'polemique',
+    titre: 'Garde à vue de Rima Hassan : de la drogue annoncée, démentie par l’intéressée',
+    resume: 'Pendant la garde à vue de l’eurodéputée, des informations sur la découverte de drogue ont été diffusées ; Rima Hassan les conteste, indiquant n’avoir eu que du CBD acheté légalement. La France insoumise reproche à BFMTV d’avoir diffusé de fausses informations et saisit l’Arcom. Il s’agit de la version de LFI et de l’élue ; aucune décision de l’Arcom n’est mentionnée dans les sources consultées.',
+    sources: [
+      { titre: 'Ouest-France', url: 'https://www.ouest-france.fr/politique/la-france-insoumise/garde-a-vue-de-rima-hassan-lfi-denonce-des-fausses-informations-et-saisit-larcom-9de2fe12-32bc-11f1-9a1c-03e0a2077847' },
+      { titre: 'Entrevue', url: 'https://entrevue.fr/justice-et-scandales/rima-hassan-lfi-saisit-larcom-apres-la-diffusion-de-fausses-informations-sur-bfmtv/' } ] },
+  { id: 'cnews-2026-04-04', chaine: 'cnews', date: '2026-04-04', categorie: 'rectificatif',
+    titre: 'Pascal Praud s’excuse en direct après avoir accusé BFMTV à tort',
+    resume: 'Début avril 2026, l’animateur met en cause la déontologie de BFMTV au sujet d’une question posée à un ministre, puis reconnaît son erreur à l’antenne : « Je présente mes excuses. C’est de ma faute. J’aurais dû vérifier. »',
+    sources: [
+      { titre: 'Puremédias (Ozap)', url: 'https://www.ozap.com/actu/j-aurais-du-verifier-c-est-de-ma-faute-pascal-praud-attaque-bfmtv-sur-une-fake-news-avant-de-retropedaler-et-s-excuser-en-direct-sur-cnews/654507' },
+      { titre: 'Orange', url: 'https://divertissements.orange.fr/tv/actu-tv-media/j-aurais-du-verifier-c-est-de-ma-faute-pascal-praud-attaque-bfmtv-sur-une-fake-news-avant-de-retropedaler-et-s-excuser-en-direct-sur-cnews-CNT000002odHwT.html' } ] },
 ]
