@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { INDICATEURS, NIVEAUX, FAMILLES } from '../data/pluralisme'
 import { termes, correspond, surligne } from './fn/utils'
-import { indexer, sujetsDe, SUJETS } from '../data/sujets'
+import { indexerIds, SUJETS } from '../data/sujets'
 
 const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 const fmt = (v, unite) => (unite === '%' ? `${String(v).replace('.', ',')} %` : v.toLocaleString('fr-FR'))
@@ -31,8 +31,8 @@ export default function Pluralisme({ q = '' }) {
   const [sujet, setSujet] = useState('tous')
   const ts = termes(q)
   const texte = (i) => [i.titre, i.constat, i.chaine, i.periode, i.perimetre, i.methode, i.limites, i.position, ...i.sources.map(s => s.titre)].join(' ')
-  const base = INDICATEURS.filter(i => correspond(indexer(texte(i)), ts))
-  const sujetsInd = (i) => sujetsDe(texte(i)).map(x => x.id)
+  const base = INDICATEURS.filter(i => correspond(indexerIds(texte(i), i.sujets), ts))
+  const sujetsInd = (i) => i.sujets || []
   const parNiveau = base.filter(i => niveau === 'tous' || i.niveau === niveau)
   const liste = parNiveau.filter(i => sujet === 'tous' || sujetsInd(i).includes(sujet))
   return (

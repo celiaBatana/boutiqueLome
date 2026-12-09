@@ -1,10 +1,10 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
-import { CHAINES, ANNEES, CATEGORIES, ENTREES, MAJ } from '../data/medias'
+import { CHAINES, ANNEES, CATEGORIES, ENTREES, MAJ, PREUVES } from '../data/medias'
 import Pluralisme from './Pluralisme'
 import Delais from './Delais'
 import Methode from './Methode'
 import Sources from './fn/Sources'
-import { SUJETS, sujetsDe, indexer } from '../data/sujets'
+import { SUJETS, sujetsParIds, indexerIds } from '../data/sujets'
 import { norm, termes, correspond, surligne, domaine, fmtDate, lireUrl, ecrireUrl } from './fn/utils'
 import './fakenews.css'
 
@@ -21,12 +21,13 @@ const ANNEES_UTILES = ANNEES.filter(a => ENTREES.some(e => e.date.startsWith(Str
 
 const texteEntree = (e) => `${e.titre} ${e.resume} ${e.sources.map(s => s.titre).join(' ')}`
 // sujets et texte indexé calculés une seule fois par entrée
-const INDEX = new Map(ENTREES.map(e => [e.id, { sujets: sujetsDe(texteEntree(e)), texte: indexer(texteEntree(e)) }]))
+// sujets choisis à la main dans chaque entrée (champ « sujets »)
+const INDEX = new Map(ENTREES.map(e => [e.id, { sujets: sujetsParIds(e.sujets), texte: indexerIds(`${texteEntree(e)} ${(PREUVES[e.preuve] || {}).label || ''}`, e.sujets) }]))
 
 function csv(liste, nomChaine) {
   const q = (s) => `"${String(s).replace(/"/g, '""')}"`
-  const lignes = [['date', 'chaine', 'type', 'titre', 'resume', 'sources'].join(',')]
-  liste.forEach(e => lignes.push([e.date, nomChaine(e.chaine), CATEGORIES[e.categorie].label, e.titre, e.resume, e.sources.map(s => `${s.titre} <${s.url}>`).join(' | ')].map(q).join(',')))
+  const lignes = [['date', 'chaine', 'type', 'niveau_de_preuve', 'titre', 'resume', 'sources'].join(',')]
+  liste.forEach(e => lignes.push([e.date, nomChaine(e.chaine), CATEGORIES[e.categorie].label, (PREUVES[e.preuve] || {}).label || '', e.titre, e.resume, e.sources.map(s => `${s.titre} <${s.url}>`).join(' | ')].map(q).join(',')))
   return '﻿' + lignes.join('\n')
 }
 
@@ -37,6 +38,7 @@ export default function FakeNewsMedias() {
   const [annee, setAnnee]   = useState(init.a === 'toutes' ? 'toutes' : Number(init.a))
   const [cat, setCat]       = useState(init.t)
   const [sujet, setSujet]   = useState(init.s)
+  const [preuve, setPreuve] = useState(init.p)
   const [q, setQ]           = useState(init.q)
   const [ordre, setOrdre]   = useState(init.o)
   const [ouvert, setOuvert] = useState(() => new Set())
@@ -59,7 +61,7 @@ export default function FakeNewsMedias() {
     return () => { document.body.style.overflow = avant; window.removeEventListener('keydown', touche); mq.removeEventListener('change', ferme) }
   }, [panneau])
   useEffect(() => { document.title = 'Médias & désinformation · observatoire des faits documentés' }, [])
-  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, s: sujet, q, o: ordre }) }, [vue, chaine, annee, cat, sujet, q, ordre])
+  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, s: sujet, p: preuve, q, o: ordre }) }, [vue, chaine, annee, cat, sujet, preuve, q, ordre])
 
   // raccourci « / » pour chercher, bouton retour en haut
   useEffect(() => {
@@ -95,13 +97,15 @@ export default function FakeNewsMedias() {
     (ignore === 'chaine' || chaine === 'toutes' || e.chaine === chaine) &&
     (ignore === 'annee'  || annee === 'toutes' || e.date.startsWith(String(annee))) &&
     (ignore === 'cat'    || cat === 'toutes' || e.categorie === cat) &&
+    (ignore === 'preuve' || preuve === 'toutes' || e.preuve === preuve) &&
     (ignore === 'sujet'  || sujet === 'tous' || INDEX.get(e.id).sujets.some(x => x.id === sujet)) &&
-    correspond(INDEX.get(e.id).texte, ts)), [chaine, annee, cat, sujet, q]) // eslint-disable-line
+    correspond(INDEX.get(e.id).texte, ts)), [chaine, annee, cat, sujet, preuve, q]) // eslint-disable-line
 
   const liste = useMemo(() => filtrer().sort((a, b) => ordre === 'recent' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)), [filtrer, ordre])
   const cChaine = useMemo(() => { const m = {}; filtrer('chaine').forEach(e => { m[e.chaine] = (m[e.chaine] || 0) + 1 }); return m }, [filtrer])
   const cAnnee  = useMemo(() => { const m = {}; filtrer('annee').forEach(e => { const y = e.date.slice(0, 4); m[y] = (m[y] || 0) + 1 }); return m }, [filtrer])
   const cCat    = useMemo(() => { const m = {}; filtrer('cat').forEach(e => { m[e.categorie] = (m[e.categorie] || 0) + 1 }); return m }, [filtrer])
+  const cPreuve = useMemo(() => { const m = {}; filtrer('preuve').forEach(e => { m[e.preuve] = (m[e.preuve] || 0) + 1 }); return m }, [filtrer])
   const cSujet  = useMemo(() => { const m = {}; filtrer('sujet').forEach(e => INDEX.get(e.id).sujets.forEach(x => { m[x.id] = (m[x.id] || 0) + 1 })); return m }, [filtrer])
   const totalChaines = Object.values(cChaine).reduce((a, b) => a + b, 0)
   const maxAnnee = Math.max(1, ...Object.values(cAnnee))
@@ -113,9 +117,9 @@ export default function FakeNewsMedias() {
     g ? g.items.push(e) : groupes.push({ y, items: [e] })
   })
 
-  const nbFiltres = (chaine !== 'toutes') + (annee !== 'toutes') + (cat !== 'toutes') + (sujet !== 'tous')
-  const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || sujet !== 'tous' || q
-  const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setSujet('tous'); setQ('') }
+  const nbFiltres = (chaine !== 'toutes') + (annee !== 'toutes') + (cat !== 'toutes') + (sujet !== 'tous') + (preuve !== 'toutes')
+  const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || sujet !== 'tous' || preuve !== 'toutes' || q
+  const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setSujet('tous'); setPreuve('toutes'); setQ('') }
 
   const copier = async (id) => {
     const lien = `${window.location.origin}${window.location.pathname}?e=${id}`
@@ -177,6 +181,7 @@ export default function FakeNewsMedias() {
               {chaine !== 'toutes' && <button className="fn-actif" onClick={() => setChaine('toutes')}>{(CHAINES.find(c => c.id === chaine) || {}).nom} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
               {annee !== 'toutes' && <button className="fn-actif" onClick={() => setAnnee('toutes')}>{annee} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
               {cat !== 'toutes' && <button className="fn-actif" onClick={() => setCat('toutes')}>{CATEGORIES[cat].label} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
+              {preuve !== 'toutes' && <button className="fn-actif" onClick={() => setPreuve('toutes')}>{PREUVES[preuve].label} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
               {sujet !== 'tous' && <button className="fn-actif" onClick={() => setSujet('tous')}>{(SUJETS.find(x => x.id === sujet) || {}).label} <span aria-hidden="true">✕</span><span className="fn-sr">retirer</span></button>}
             </div>
           )}
@@ -240,6 +245,16 @@ export default function FakeNewsMedias() {
             ))}
           </div>
 
+          <div className="fn-label sp">Niveau de preuve</div>
+          <div className="fn-cats nomt">
+            <button className={`fn-tag ${preuve === 'toutes' ? 'on' : ''}`} onClick={() => setPreuve('toutes')}>Tous</button>
+            {Object.entries(PREUVES).map(([k, v]) => (
+              <button key={k} className={`fn-tag ${preuve === k ? 'on' : ''}`} title={v.aide} onClick={() => setPreuve(preuve === k ? 'toutes' : k)}>
+                {v.label} <em>{cPreuve[k] || 0}</em>
+              </button>
+            ))}
+          </div>
+
           <div className="fn-label sp">Sujet</div>
           <div className="fn-cats nomt">
             <button className={`fn-tag ${sujet === 'tous' ? 'on' : ''}`} onClick={() => setSujet('tous')}>Tous les sujets</button>
@@ -295,6 +310,7 @@ export default function FakeNewsMedias() {
                         <span className="fn-date">{fmtDate(e.date)}</span>
                         {chaine === 'toutes' && <button className="fn-chip" style={{ '--c': col }} onClick={() => setChaine(e.chaine)} title="Filtrer sur cette chaîne"><span className="fn-dot" />{nomChaine(e.chaine)}</button>}
                         <span className={`fn-type t-${e.categorie}`}>{c.icone} {c.label}</span>
+                        {PREUVES[e.preuve] && <span className={`fn-preuve p-${e.preuve}`} title={PREUVES[e.preuve].aide}>{PREUVES[e.preuve].label}</span>}
                         <button className="fn-perma" onClick={() => copier(e.id)} aria-label="Copier le lien vers cette entrée">{copie === e.id ? '✓ Lien copié' : '🔗'}</button>
                       </div>
                       <h3>{surligne(e.titre, ts)}</h3>

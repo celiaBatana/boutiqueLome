@@ -20,6 +20,7 @@ export const FAMILLES = {
 export const INDICATEURS = [
   {
     id: 'rsf-jour-cnews', niveau: 'etude', chaine: 'CNews',
+    sujets: ['pluralisme', 'gauche', 'droite-ed'],
     titre: 'CNews : qui apparaît en journée ?',
     constat: 'En journée (forte audience), l’extrême droite représente 40,6 % des bandeaux de personnalités politiques, la droite 28,2 %, Ensemble 15,7 % et la gauche 15,4 %.',
     periode: 'Mars 2025', perimetre: 'Bandeaux « personnalité politique » de CNews, hors nuit',
@@ -35,6 +36,7 @@ export const INDICATEURS = [
   },
   {
     id: 'rsf-nuit-cnews', niveau: 'etude', chaine: 'CNews',
+    sujets: ['pluralisme', 'gauche', 'droite-ed'],
     titre: 'CNews : où se situe l’antenne de chaque famille politique ? (la nuit)',
     constat: 'Part du temps d’antenne de chaque famille politique diffusée entre minuit et 7 h : 60 % pour la gauche, moins de 5 % pour la droite et moins de 2 % pour l’extrême droite.',
     periode: 'Mars 2025', perimetre: 'Bandeaux « personnalité politique » de CNews',
@@ -50,6 +52,7 @@ export const INDICATEURS = [
   },
   {
     id: 'arcom-cnews-2026', niveau: 'officiel', chaine: 'CNews',
+    sujets: ['pluralisme'],
     titre: 'CNews : la décision de l’Arcom sur le pluralisme des courants de pensée',
     constat: 'Après avoir visionné 168 heures de programmes, l’Arcom estime que trois quarts des séquences expriment « à quelques nuances près » le même point de vue, et met la chaîne en demeure (décision du 12 juin 2026).',
     periode: 'Mars 2025 (décision du 12 juin 2026)', perimetre: '168 heures des programmes les plus suivis de CNews',
@@ -65,6 +68,7 @@ export const INDICATEURS = [
   },
   {
     id: 'rsf-journalistes-cnews', niveau: 'etude', chaine: 'CNews',
+    sujets: ['pluralisme'],
     titre: 'CNews : les journalistes invités',
     constat: 'Plus de 70 % des journalistes invités sur CNews en mars 2025 sont issus de médias classés à droite ou à l’extrême droite.',
     periode: 'Mars 2025', perimetre: 'Journalistes invités à l’antenne de CNews',
@@ -77,6 +81,7 @@ export const INDICATEURS = [
   },
   {
     id: 'rsf-horaires-gauche-cnews', niveau: 'etude', chaine: 'CNews',
+    sujets: ['pluralisme', 'gauche'],
     titre: 'CNews : à quelle heure la gauche est-elle à l’antenne ?',
     constat: 'Selon RSF, en mars 2025, 40 % de l’exposition de la gauche est diffusée la nuit et 47 % aux heures creuses ; seulement 13 % aux heures de forte audience. Sur le premier trimestre 2025, 30 % de l’exposition de la gauche est reléguée la nuit, contre 6 % pour la droite et l’extrême droite.',
     periode: 'Mars 2025 et 1er trimestre 2025', perimetre: 'Exposition (bandeaux) des personnalités de gauche sur CNews',
@@ -89,6 +94,7 @@ export const INDICATEURS = [
   },
   {
     id: 'rsf-comparatif-chaines', niveau: 'etude', chaine: 'BFMTV, LCI, franceinfo, CNews',
+    sujets: ['pluralisme'],
     titre: 'Les autres chaînes d’info font-elles pareil ? Le comparatif de RSF',
     constat: 'RSF écrit que BFMTV ne fait pas varier son offre politique selon l’heure, que les variations observées sur LCI n’aboutissent à aucune discrimination caractérisée, et que franceinfo bascule sur France 24 la nuit. Selon RSF, CNews est la seule des quatre chaînes à s’éloigner de ce schéma.',
     periode: 'Mars 2025', perimetre: 'Quatre chaînes d’information en continu',
@@ -100,6 +106,7 @@ export const INDICATEURS = [
   },
   {
     id: 'arcom-contrepoint-2025', niveau: 'officiel', chaine: 'CNews',
+    sujets: ['pluralisme'],
     titre: 'Le contrepoint de l’Arcom : pas de « contournement » constaté sur le temps de parole en mars 2025',
     constat: 'Après l’enquête de RSF, l’Arcom a indiqué ne pas avoir constaté de « contournement des règles du pluralisme politique » sur le mois de mars 2025 ; RSF a maintenu ses conclusions. Par la suite, l’Arcom a pourtant mis CNews en demeure (12 juin 2026) sur un autre fondement : le pluralisme des courants de pensée et d’opinion, sur 168 heures de programmes de mars 2025. Depuis le 1er octobre 2025, l’Arcom ne comptabilise plus les temps de parole diffusés la nuit (minuit – 5 h 59).',
     periode: '2025 – 2026', perimetre: 'Pluralisme politique (temps de parole) et pluralisme des courants de pensée (décision de juin 2026)',
@@ -111,6 +118,7 @@ export const INDICATEURS = [
   },
   {
     id: 'arcom-radiofrance-2026', niveau: 'officiel', chaine: 'Radio France (France Inter, franceinfo)',
+    sujets: ['pluralisme', 'droite-ed'],
     titre: 'Même règle, autre camp : le service public mis en demeure pour sous-représentation du RN',
     constat: 'L’Arcom a constaté que près de 60 % du temps de parole du Rassemblement national sur France Inter, et plus de 70 % sur franceinfo, étaient diffusés entre minuit et 5 h 59. Première mise en demeure d’un service public de l’audiovisuel pour ce motif.',
     periode: '1er janvier – 31 mars 2026 (décision du 10 juin 2026)', perimetre: 'Temps de parole des personnalités politiques sur France Inter et franceinfo',
@@ -127,6 +135,7 @@ export const INDICATEURS = [
   },
   {
     id: 'mots-complement-enquete', niveau: 'analyse', chaine: 'CNews, franceinfo, LCI, BFMTV',
+    sujets: ['immigration'],
     titre: 'Les mots les plus utilisés à l’antenne : « islam » et « immigration »',
     constat: 'Entre 2020 et 2024, le mot « islam » a été prononcé 30 993 fois sur CNews, contre 12 213 à 15 587 fois sur les trois autres chaînes d’information ; « immigration », 69 000 fois sur CNews contre 24 633 à 32 836 ailleurs.',
     periode: '2020 – 2024', perimetre: 'Quatre chaînes d’information en continu',
@@ -144,6 +153,7 @@ export const INDICATEURS = [
   },
   {
     id: 'acrimed-conflans', niveau: 'analyse', chaine: 'Grandes matinales (radio et télévision)',
+    sujets: ['pluralisme', 'securite', 'droite-ed'],
     titre: 'Après l’assassinat de Samuel Paty : qui est invité pour réagir ?',
     constat: 'Selon Acrimed, la semaine suivante, dans onze grandes matinales audiovisuelles, les membres du gouvernement ou de la droite (LR, LREM, centre droit, RN) ont représenté « pas moins de neuf invités sur dix ».',
     periode: 'Octobre 2020', perimetre: 'Onze grandes matinales, radio et télévision',
@@ -156,6 +166,7 @@ export const INDICATEURS = [
   },
   {
     id: 'acrimed-rn-2019', niveau: 'analyse', chaine: 'BFMTV, CNews, franceinfo, LCI',
+    sujets: ['pluralisme', 'droite-ed'],
     titre: 'Les invitations du Rassemblement national sur les chaînes d’information',
     constat: 'Selon Acrimed, 161 invitations de représentants du RN sur BFMTV, CNews, franceinfo et LCI du 1er janvier au 17 mars 2019, dont 131 sur BFMTV et CNews à elles seules.',
     periode: '1er janvier – 17 mars 2019', perimetre: 'Quatre chaînes d’information en continu',
@@ -168,6 +179,7 @@ export const INDICATEURS = [
   },
   {
     id: 'acrimed-europe1', niveau: 'analyse', chaine: 'Europe 1 (« La grande interview »)',
+    sujets: ['pluralisme', 'gauche'],
     titre: 'Europe 1 : la grande interview du matin sur quatre mois',
     constat: 'Selon Acrimed, sur 75 invités de « La grande interview » pendant quatre mois, 57 sont des responsables politiques ; 4 seulement sont des élus de gauche (LFI et PCF), soit 7 % des invitations politiques. Acrimed relève aussi 84 % d’hommes (63 sur 75).',
     periode: 'Quatre mois (étude publiée en 2024)', perimetre: '« La grande interview » d’Europe 1, menée par Sonia Mabrouk',
@@ -180,6 +192,7 @@ export const INDICATEURS = [
   },
   {
     id: 'acrimed-matinales-2020', niveau: 'analyse', chaine: 'Cinq matinales radio',
+    sujets: ['pluralisme', 'droite-ed'],
     titre: 'Les matinales radio au printemps 2020',
     constat: 'Selon Acrimed, du 17 mars au 30 avril 2020, les libéraux et l’extrême droite ont capté 86 % des invitations politiques des cinq principales interviews matinales radio (287 invitations recensées au total).',
     periode: '17 mars – 30 avril 2020', perimetre: 'Interviews matinales de 7 h 30 à 8 h 45 sur Europe 1, France Inter, franceinfo, RMC et RTL',
@@ -192,6 +205,7 @@ export const INDICATEURS = [
   },
   {
     id: 'acrimed-mobilisation-2020', niveau: 'analyse', chaine: 'Matinales radio et télévision',
+    sujets: ['pluralisme', 'social'],
     titre: 'Un matin de mobilisation sociale : qui est interrogé ?',
     constat: 'Selon Acrimed, le 3 mars 2020, jour de mobilisation contre le recours au 49.3 sur la réforme des retraites, 9 des 14 responsables politiques interviewés dans les principales matinales (7 h – 9 h) étaient issus de la majorité LREM-Modem, dont 6 membres du gouvernement.',
     periode: '3 mars 2020', perimetre: 'Principales matinales radio et télévision, 7 h – 9 h',
@@ -204,6 +218,7 @@ export const INDICATEURS = [
   },
   {
     id: 'manifestations-retraites-2023', niveau: 'analyse', chaine: 'France 3 et chaînes d’information',
+    sujets: ['social', 'securite'],
     titre: 'Le traitement des manifestations : la focale sur les violences',
     constat: 'En mars 2023, la rédaction nationale de France 3 a elle-même dénoncé une couverture des manifestations contre la réforme des retraites trop centrée sur les « casseurs » et les violences plutôt que sur le fond, après l’ouverture du « 19/20 » du 23 mars. Des travaux universitaires sur les Gilets jaunes décrivent aussi, jusqu’à août 2019, une surreprésentation des violences contestataires à la télévision.',
     periode: '2019 et mars 2023', perimetre: 'Journaux télévisés et chaînes d’information',
@@ -215,6 +230,7 @@ export const INDICATEURS = [
   },
   {
     id: 'confiance-croix-verian-2026', niveau: 'etude', chaine: 'Tous médias (sondage)',
+    sujets: [],
     titre: 'La confiance des Français dans les médias (baromètre 2026)',
     constat: '61 % des Français estiment qu’il faut se méfier de ce que disent les médias sur les grands sujets d’actualité, alors que 71 % suivent l’actualité avec un grand intérêt. Les journaux télévisés d’information (65 %) et la presse régionale (63 %) restent les plus crédibles ; 73 % souhaitent que les médias donnent davantage la parole aux citoyens.',
     periode: 'Janvier 2026 (39e édition)', perimetre: 'Échantillon de 1 500 personnes, méthode des quotas',
@@ -229,6 +245,7 @@ export const INDICATEURS = [
   },
   {
     id: 'quotaclimat-cnews-2025', niveau: 'etude', chaine: 'CNews, LCI, BFMTV, franceinfo',
+    sujets: ['climat'],
     titre: 'Environnement : la comparaison de QuotaClimat et de la Fondation Jean-Jaurès',
     constat: 'Selon l’étude, 69 % des séquences longues de CNews sur l’environnement abordent une question controversée, contre 34 % pour LCI et franceinfo et 18 % pour BFMTV. Elle relève 98 cas de mésinformation climatique sur les quatre chaînes, dont 63 sur CNews, soit 3,4 cas par heure contre 0,8 (LCI), 0,3 (franceinfo) et 0,1 (BFMTV).',
     periode: 'Juillet 2025 (6 h – 23 h)', perimetre: '460 séquences de plus de 4 minutes, environ 69 heures de programmes sur quatre chaînes d’information',
@@ -244,6 +261,7 @@ export const INDICATEURS = [
   },
   {
     id: 'hexagone-matinales-2025', niveau: 'etude', chaine: 'Matinales (France 2, France Inter, CNews, Europe 1)',
+    sujets: ['pluralisme', 'gauche', 'droite-ed'],
     titre: 'Les invités politiques des matinales selon une étude du cabinet Hexagone',
     constat: 'Selon une étude publiée dans Marianne, l’équilibre est globalement respecté dans les matinales du service public : sur France 2, 32 % des invités viennent de la droite, 32 % du centre et 36 % de la gauche ; sur France Inter, la droite arrive en tête (37 %), devant le centre (31 %) et la gauche (19 %). Sur CNews et Europe 1, la même étude relève 75 % de politiques issus de la droite.',
     periode: 'Septembre 2025', perimetre: '158 invités des matinales, classés par courant idéologique (droite, gauche, centre, neutre)',
@@ -258,6 +276,7 @@ export const INDICATEURS = [
   },
   {
     id: 'arcom-sanctions-efficacite', niveau: 'analyse', chaine: 'CNews, C8 et audiovisuel',
+    sujets: ['pluralisme', 'pouvoir'],
     titre: 'L’Arcom est-elle efficace ? Ce que disent juristes, parlementaires et régulateur',
     constat: 'En décembre 2024, l’Arcom a écarté C8 de la TNT mais renouvelé CNews, alors qu’une juriste (Camille Broyelle) note un nombre équivalent de rappels à l’ordre, mises en demeure et sanctions en 2024 pour les deux chaînes. Le régulateur dit recourir « de façon très parcimonieuse » au retrait de fréquence. Un rapport du Sénat sur la concentration des médias invite l’Arcom à traiter plus rapidement les procédures de mise en demeure.',
     periode: '2023 – 2026', perimetre: 'Pouvoirs de sanction de l’Arcom envers les chaînes du groupe Bolloré et de l’audiovisuel',
@@ -269,6 +288,7 @@ export const INDICATEURS = [
   },
   {
     id: 'cncdh-racisme-medias', niveau: 'officiel', chaine: 'Médias en général (haine et racisme)',
+    sujets: ['immigration'],
     titre: 'Racisme et discours de haine : ce que dit la CNCDH du rôle des médias',
     constat: 'La Commission nationale consultative des droits de l’homme écrit dans son rapport 2025 que « la banalisation des discours de haine et d’exclusion » sur les réseaux sociaux et « dans certains médias » va dans le sens d’un niveau de racisme exceptionnellement élevé. Elle recommande à l’Arcom de sensibiliser les médias à l’importance d’éviter tout contenu haineux et d’accroître sa politique de sanction (recommandation n° 42). Dès son rapport 2022, elle demandait à l’Arcom d’émettre des rappels à la réglementation en cas d’injure, de diffamation ou d’incitation à la haine, et de renforcer les sanctions contre les médias déjà rappelés à l’ordre ; en 2019, elle interrogeait déjà la responsabilité des « grands médias » dans la propagation de discours de haine.',
     periode: 'Rapports 2019, 2022 et 2025', perimetre: 'Médias audiovisuels et numériques, sans classement par chaîne',
@@ -280,6 +300,7 @@ export const INDICATEURS = [
   },
   {
     id: 'gaza-franceinfo-orientxxi-2026', niveau: 'analyse', chaine: 'franceinfo (TV)',
+    sujets: ['palestine', 'pluralisme'],
     titre: 'Palestine sur franceinfo TV : une enquête d’Orient XXI et d’Acrimed',
     constat: 'Selon le décompte de cette enquête, l’ambassadeur d’Israël en France est intervenu 8 fois sur franceinfo TV entre septembre 2024 et juin 2026 (plus 2 fois dans « Télématin » sur France 2), contre une seule invitation (en duplex, 4 min 20) pour l’ambassadrice de Palestine. D’octobre 2025 à juin 2026, une journaliste israélienne a été invitée 67 fois en plateau et un correspondant palestinien 10 fois. Les occurrences du mot « Gaza » auraient baissé de 92 % (données INA citées).',
     periode: 'Septembre 2024 – juin 2026', perimetre: 'franceinfo TV (chaîne d’information du service public)',
@@ -294,6 +315,7 @@ export const INDICATEURS = [
   },
   {
     id: 'gaza-observateurs-jt', niveau: 'analyse', chaine: 'JT de France 2, TF1, M6 et autres',
+    sujets: ['palestine'],
     titre: 'Gaza et Palestiniens au journal télévisé : ce que comptent les observateurs',
     constat: 'Acrimed a compté, au 20 h de France 2, dix reportages entre le 1er janvier et le 1er octobre 2023 sur le conflit, avec 33 secondes de temps de parole cumulé pour des Palestiniens (chiffre rapporté par une étude sur la couverture médiatique, à partir des données de l’association). En novembre 2025, Politis a décompté 2 minutes 57 sur Gaza dans 56 journaux télévisés sur trois semaines, après la libération des otages israéliens.',
     periode: '2023 – novembre 2025', perimetre: 'Journaux télévisés des chaînes généralistes',
@@ -305,6 +327,7 @@ export const INDICATEURS = [
   },
   {
     id: 'israel-gaza-deux-cotes', niveau: 'analyse', chaine: 'Radio France, CNews, France Télévisions',
+    sujets: ['palestine'],
     titre: 'Israël, Gaza : des reproches dans les deux sens',
     constat: 'Le sujet est critiqué des deux côtés. D’un côté, des associations de critique des médias dénoncent une place trop faible de la parole palestinienne (voir fiches ci-dessus). De l’autre, l’Arcom a adressé en novembre 2023 une mise en garde à Radio France pour un sketch de Guillaume Meurice sur Benjamin Netanyahou, jugé de nature à nuire à la cohésion sociale, et, en avril 2026, mis en demeure France Télévisions pour des affirmations inexactes sur Zohran Mamdani et sa condamnation des attaques du Hamas, avec des corrections jugées tardives (2 puis 7 jours). Elle avait aussi ouvert la voie à des sanctions contre CNews pour des propos de Zemmour et Klarsfeld sur les musulmans.',
     periode: 'Octobre 2023 – avril 2026', perimetre: 'Radio France, France Télévisions, CNews',
@@ -316,6 +339,7 @@ export const INDICATEURS = [
   },
   {
     id: 'acrimed-retraites-2023-editorialistes', niveau: 'analyse', chaine: 'Presse, radio et télévision',
+    sujets: ['social', 'pluralisme'],
     titre: 'Réforme des retraites 2023 : la critique d’Acrimed sur les éditorialistes et la parole gouvernementale',
     constat: 'Acrimed estime que la plupart des commentateurs, presse et audiovisuel confondus, ont défendu le projet de réforme dès janvier 2023 et ont continué après l’échec à convaincre ; elle cite notamment les dix éditorialistes invités à déjeuner par Emmanuel Macron et un agenda médiatique polarisé par la parole gouvernementale la veille de la première journée de grève. L’association ajoute que l’Arcom n’y a rien trouvé à redire.',
     periode: 'Janvier – avril 2023', perimetre: 'Presse écrite, matinales radio, télévision',
@@ -327,6 +351,7 @@ export const INDICATEURS = [
   },
   {
     id: 'ina-jt-israel-palestine', niveau: 'etude', chaine: 'JT du soir (TF1, France 2, France 3, M6, Arte, Canal+)',
+    sujets: ['palestine'],
     titre: 'Le conflit israélo-palestinien dans les JT, 1995-2023 : l’étude de l’INA',
     constat: 'Avant l’attaque du Hamas du 7 octobre 2023, la couverture du conflit dans les JT était en forte baisse depuis une vingtaine d’années : en moyenne 683 sujets entre 1995 et 2008, contre 230 entre 2009 et juin 2023. Sur plus de 13 000 reportages, brèves et plateaux, Arte en compte 31 %, France 2 22 %, TF1 16 %, France 3 15 %, M6 8 % et Canal+ 7 %. La seconde Intifada (2000-2005) représente environ 44 % des sujets depuis 1995. Les descriptions mentionnent l’armée israélienne dans 13 % des cas et les attentats dans 11 % ; la diplomatie ou la négociation dans 6 %.',
     periode: 'Janvier 1995 – juin 2023', perimetre: 'JT du soir de TF1, France 2, France 3, M6, Arte et Canal+ (Canal+ n’a plus de JT du soir depuis 2018)',
@@ -340,6 +365,7 @@ export const INDICATEURS = [
   },
   {
     id: 'ina-guerre-gaza-tele-radio', niveau: 'etude', chaine: 'Chaînes d’information et matinales radio',
+    sujets: ['palestine', 'pluralisme'],
     titre: 'Deux ans de guerre : la médiatisation baisse, à la télé comme à la radio (INA)',
     constat: 'La Revue des médias (INA) relève que, sur les onze derniers mois étudiés, la couverture de la guerre a reculé de 38 % en occurrences moyennes sur les chaînes d’information et de 33 % sur les matinales radio, par rapport aux onze premiers mois après le 7 octobre. Trois nouveaux pics ont eu lieu : avril 2024 (attaque de l’Iran contre Israël), fin septembre-début octobre 2024 (Liban, Iran) et juin 2025 (opération « Rising Lion »). Entre octobre 2023 et septembre 2024, CNews représente 22 % de la couverture du conflit israélo-palestinien.',
     periode: 'Octobre 2023 – octobre 2025', perimetre: 'Chaînes d’information en continu et matinales radio',
@@ -352,6 +378,7 @@ export const INDICATEURS = [
   },
   {
     id: 'thomas-more-matinales-radio-france-2025', niveau: 'etude', chaine: 'France Inter, franceinfo, France Culture (matinales)',
+    sujets: ['pluralisme', 'gauche', 'droite-ed'],
     titre: 'Orientation politique des matinales de Radio France : l’étude de l’Institut Thomas More',
     constat: 'Sur 1 280 chroniques de matinales de Radio France en octobre 2025, l’étude en classe 47 % à gauche, 14 % à droite et 38 % neutres. France Inter (-20,1) et France Culture (-28,9) sont jugées nettement à gauche sur une échelle de -100 à +100, franceinfo (-1,2) proche de la neutralité. Le ton moyen des mentions de personnalités politiques est critique (-1,28 sur une échelle de -10 à +10) : les formations les plus durement traitées sont la droite radicale (-3,04), la gauche radicale (-2,93) et la droite (-2,85), les mieux traitées les écologistes (-0,44) et la gauche modérée (-0,42). La gauche radicale et la droite radicale sont sous-exposées par rapport à leur poids à l’Assemblée (-6,6 et -11,5 points).',
     periode: '1er – 31 octobre 2025', perimetre: 'La Grande Matinale (France Inter), Le 6/9 et Le 9/9h30 (franceinfo), Les Matins (France Culture) ; environ 200 heures, 2 600 prises de parole',
@@ -364,6 +391,7 @@ export const INDICATEURS = [
   },
   {
     id: 'ina-matinales-radio-invites-2007-2017', niveau: 'etude', chaine: 'France Inter, Europe 1, RTL, RMC, France Culture (matinales)',
+    sujets: ['pluralisme'],
     titre: 'Qui sont les invités des matinales radio ? L’étude de l’INA (2007-2017)',
     constat: 'Entre septembre 2007 et août 2017, la part des invités politiques dans les matinales des radios généralistes est passée de 23,5 % (2007-2008) à 32,1 % (2016-2017). Près de 80 % des invités sont des hommes. RMC en reçoit le plus (46,4 % d’invités politiques) ; France Culture le moins (12,3 %), la station laissant la parole en priorité à des chercheurs en sciences humaines.',
     periode: 'Septembre 2007 – août 2017', perimetre: 'Matinales de France Inter, Europe 1, RTL, RMC et France Culture, en semaine et le week-end',

@@ -4,7 +4,7 @@
 export const SUJETS = [
   { id: 'palestine', syn: 'palestine palestinien palestiniens gaza israël israélien hamas conflit israélo-palestinien', label: 'Palestine / Israël / Gaza', icone: '🕊️',
     mots: ['palestin', 'gaza', 'israel', 'hamas', 'intifada', 'mamdani', 'netanyahou', 'cisjordanie', 'unrwa', 'meurice', '7 octobre', 'proche-orient', 'moyen-orient', 'juif', 'antisemit', 'sionis'] },
-  { id: 'immigration', syn: 'immigration islam musulman racisme discrimination', label: 'Immigration / islam / racisme', icone: '🌍',
+  { id: 'immigration', syn: 'immigration islam musulman racisme discrimination', label: 'Immigration / racisme / antisémitisme', icone: '🌍',
     mots: ['immigr', 'islam', 'musulman', 'racis', 'racial', 'discrimin', 'algerien', 'albani', 'crepol', 'voile', 'etranger', 'noirs', 'communautar', 'haine', 'ined'] },
   { id: 'gauche', syn: 'gauche lfi insoumis', label: 'Gauche / LFI', icone: '🌹',
     mots: ['lfi', 'insoumis', 'melenchon', 'bompard', 'rima hassan', 'bagayoko', 'arnault', 'jeune garde', 'obono', 'faucillon', 'gauche', 'tondelier', 'ps '] },
@@ -26,8 +26,8 @@ export const SUJETS = [
     mots: ['iran', 'ukraine', 'venezuela', 'russie', 'guerre', 'albanie', 'etats-unis', 'trump'] },
   { id: 'social', syn: 'retraites réforme des retraites grève syndicats mobilisation sociale', label: 'Social / retraites / grèves', icone: '✊',
     mots: ['retraite', 'greve', 'gréviste', 'syndica', 'intersyndicale', 'mobilisation sociale', 'reforme des retraites', 'sainte-soline', 'gilets jaunes', 'bassines'] },
-  { id: 'rectificatif', syn: 'excuses erreur rectificatif', label: 'Erreurs & excuses', icone: '✏️',
-    mots: ['excuse', 'erratum', 'rectif', 'erreur', 'mea culpa', 'dementi', 'fausse information', 'fake'] },
+  { id: 'societe', syn: 'société santé éducation école enseignants lycée covid', label: 'Société / santé / éducation', icone: '🏫',
+    mots: ['covid', 'vaccin', 'sante', 'avortement', 'ecole', 'lycee', 'lyceen', 'enseignant', 'professeur', 'proviseur', 'education', 'seconde guerre'] },
 ]
 
 const n = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/’/g, "'").toLowerCase()
@@ -38,6 +38,15 @@ const PRET = SUJETS.map(s => ({ ...s, res: s.mots.map(reg) }))
 export const sujetsDe = (texte) => {
   const t = n(texte)
   return PRET.filter(s => s.res.some(r => r.test(t))).map(({ id, label, icone }) => ({ id, label, icone }))
+}
+
+// Sujets choisis à la main (ids) : objets {id, label, icone}
+export const sujetsParIds = (ids = []) => ids.map(id => SUJETS.find(s => s.id === id)).filter(Boolean).map(({ id, label, icone }) => ({ id, label, icone }))
+
+// Même principe que indexer, mais avec les sujets choisis à la main au lieu de ceux détectés par mots
+export const indexerIds = (texte, ids = []) => {
+  const extra = ids.map(id => SUJETS.find(s => s.id === id)).filter(Boolean).map(s => `${s.label} ${s.syn || ''}`)
+  return `${texte} ${extra.join(' ')}`
 }
 
 // Texte « indexé » : le texte + libellé et synonymes de ses sujets (pour que « palestine » trouve « Gaza »).

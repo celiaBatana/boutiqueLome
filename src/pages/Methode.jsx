@@ -49,6 +49,17 @@ export default function Methode() {
       </section>
 
       <section className="fn-block me-bloc">
+        <h3>Le niveau de preuve de chaque fait</h3>
+        <p>Chaque entrée porte une pastille qui indique sur quoi elle repose :</p>
+        <ul>
+          <li><strong>Décision officielle</strong> : le fait est établi par une décision d’une autorité (Arcom, CSA, juridiction, loi).</li>
+          <li><strong>Rapporté par la presse</strong> : le fait est rapporté par la presse ou par le média lui-même (excuses, rectificatif), sans décision officielle.</li>
+          <li><strong>Selon une association ou un média critique</strong> : le fait repose surtout sur l’analyse d’une association ou d’un média critique (Acrimed, Arrêt sur images, RSF…). Il est présenté avec « selon… ».</li>
+        </ul>
+        <p>Ce classement est une appréciation éditoriale, faite entrée par entrée d’après les sources citées. Les sujets (Palestine, immigration…) sont, eux aussi, choisis à la main pour chaque entrée.</p>
+      </section>
+
+      <section className="fn-block me-bloc">
         <h3>Les niveaux de preuve de l’onglet Pluralisme</h3>
         <p>Chaque fiche est classée : <strong>Décision officielle</strong> (constat d’une autorité), <strong>Étude chiffrée</strong> (mesure avec méthode publiée) ou <strong>Analyse critique</strong> (point de vue d’une association ou d’un média). Chaque fiche indique sa méthode, ses limites et, quand elle existe, la position de la chaîne ou de la radio concernée.</p>
       </section>
@@ -59,8 +70,7 @@ export default function Methode() {
           <li><strong>La page n’est pas exhaustive.</strong> Elle dépend de ce qui a été recensé et publié ; l’absence d’entrée ne veut pas dire qu’il n’y a rien eu.</li>
           <li><strong>Le nombre d’entrées par média n’est pas un classement de fiabilité.</strong> Il reflète les sources trouvées, la visibilité du média et le régulateur, pas la qualité de son information.</li>
           <li>Certaines années ont peu ou pas d’entrées (2010-2012 et 2014-2016 en sont vides). La radio est moins couverte que la télévision, et les mesures comparables sont plus rares pour BFMTV, LCI et franceinfo que pour CNews.</li>
-          <li>Les <strong>sujets</strong> affichés sur chaque entrée (Palestine, immigration…) sont attribués par mots-clés : ils peuvent se tromper.</li>
-          <li>Les résumés sont rédigés à partir des sources citées. Ils peuvent contenir des erreurs : c’est pourquoi chaque entrée renvoie à ses liens.</li>
+                    <li>Les résumés sont rédigés à partir des sources citées. Ils peuvent contenir des erreurs : c’est pourquoi chaque entrée renvoie à ses liens.</li>
         </ul>
       </section>
 
