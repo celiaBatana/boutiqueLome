@@ -219,3 +219,16 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 }
 @media (prefers-reduced-motion: reduce) { .fn-flash { animation: none; } .fn-chaine, .fn-pill, .fn-tag { transition: none; } }
 .fn-search input::placeholder { color: var(--muted); opacity: .8; }
+
+/* Neutralise les styles globaux d'input/select de l'app boutique (anneau vert doublé) */
+.fn-page .fn-search input,
+.fn-page .fn-search input:hover,
+.fn-page .fn-search input:focus {
+  width: auto; flex: 1; background: transparent; border: 0; border-radius: 0; box-shadow: none; outline: 0; padding: 12px 0;
+  color: var(--txt); font-family: inherit; font-size: 15px; -webkit-appearance: none; appearance: none;
+}
+.fn-page .fn-outils select, .fn-page .fn-outils select:hover, .fn-page .fn-outils select:focus {
+  width: auto; background-color: var(--card); color: var(--txt); border: 1.5px solid var(--line); border-radius: 10px;
+  padding: 6px 12px; font-family: inherit; font-size: 13px; box-shadow: none;
+}
+.fn-page .fn-outils select:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
