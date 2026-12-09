@@ -457,3 +457,18 @@ select {
   box-shadow: 0 8px 20px rgba(255,90,95,.32), inset 0 1px 0 rgba(255,255,255,.35);
 }
 .btn-del-solid:hover { transform: translateY(-2px); }
+
+/* ── CONNEXION ── */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-card {
+  width: 100%; max-width: 390px; padding: 34px 28px 26px; text-align: center;
+  background: rgba(255,255,255,.88); backdrop-filter: blur(20px);
+  border: 1.5px solid #fff; border-radius: 30px; box-shadow: var(--shadow-lg);
+  animation: slideUp .45s cubic-bezier(.4,0,.2,1);
+}
+.login-card .field { text-align: left; }
+.login-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 26px; color: var(--em-dd); }
+.login-sub { font-size: 12px; color: var(--text3); margin-bottom: 22px; }
+.login-links { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.login-links button { background: none; border: none; cursor: pointer; font-family: 'Lexend', sans-serif; font-size: 12px; font-weight: 600; color: var(--em); }
+.login-links button:hover { text-decoration: underline; }

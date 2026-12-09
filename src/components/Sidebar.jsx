@@ -1,3 +1,5 @@
+import { signOut } from 'firebase/auth'
+import { auth } from '../lib/firebase'
 import { useProduits } from '../hooks/useFirebase'
 
 const NAV = [
@@ -13,7 +15,7 @@ const NAV = [
   { id: 'aeroport', icon: '✈️', label: 'Boutique aéroport', group: 'Autre boutique' },
 ]
 
-export default function Sidebar({ page, setPage, open, onClose }) {
+export default function Sidebar({ page, setPage, open, onClose, user }) {
   const { produits } = useProduits()
   const lowCount = produits.filter(p => p.stock <= p.seuil).length
 
@@ -51,6 +53,12 @@ export default function Sidebar({ page, setPage, open, onClose }) {
           </div>
           {lowCount > 0 && (
             <div className="sb-badge">⚠ {lowCount} alerte{lowCount > 1 ? 's' : ''}</div>
+          )}
+          {user && (
+            <div style={{ marginTop: 12 }}>
+              <div style={{ fontSize: 11, color: 'var(--text3)', wordBreak: 'break-all', marginBottom: 6 }}>👤 {user.email}</div>
+              <button className="btn btn-outline btn-xs" onClick={() => signOut(auth)}>Se déconnecter</button>
+            </div>
           )}
         </div>
       </aside>

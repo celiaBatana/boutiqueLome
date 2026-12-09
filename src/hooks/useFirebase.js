@@ -29,6 +29,7 @@ export function useCollection(colName, orderField = 'createdAt', since = null) {
       setLoading(false)
   }, (err) => {
       console.error('Firebase error:', err)
+      if (err?.code === 'permission-denied') window.dispatchEvent(new CustomEvent('firebase-denied'))
       setLoading(false)
   })
     return () => unsub()
