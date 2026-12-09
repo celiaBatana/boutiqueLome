@@ -106,4 +106,37 @@ export const ENTREES = [
     sources: [
       { titre: 'Puremédias (Ozap)', url: 'https://www.ozap.com/actu/des-allegations-ne-reposant-sur-aucun-element-factuel-larcom-intervient-aupres-de-bfmtv-apres-un-edito-sur-la-france-insoumise/656400' },
       { titre: 'Orange', url: 'https://divertissements.orange.fr/tv/actu-tv-media/des-allegations-ne-reposant-sur-aucun-element-factuel-l-arcom-intervient-aupres-de-bfmtv-apres-un-edito-sur-la-france-insoumise-CNT000002rdwru.html' } ] },
+  // ───────── Journalistes / chroniqueurs : excuses, rectificatifs, condamnations ─────────
+  { id: 'bfmtv-2020-05-19', chaine: 'bfmtv', date: '2020-05-19', categorie: 'polemique',
+    titre: 'Avis du CDJM sur l’interview de Juan Branco par Apolline de Malherbe',
+    resume: 'Le Conseil de déontologie journalistique et de médiation (CDJM), dans ses tout premiers avis, se prononce sur la séquence du 17 février 2020 diffusée sur BFMTV (affaire Griveaux). Saisi par 23 personnes, il avait écrit à la chaîne, sans réponse à la date de l’avis. L’instance reconnaît que les notions d’agressivité ou de manque d’objectivité sont difficiles à matérialiser, mais se montre plus ferme sur la suite de son analyse. Avis consultatif, sans pouvoir de sanction.',
+    sources: [
+      { titre: 'Puremédias (Ozap), 20/05/2020', url: 'https://www.ozap.com/actu/interview-de-juan-branco-par-apolline-de-malherbe-le-nouveau-conseil-de-deontologie-charge-la-journaliste/593206' },
+      { titre: 'IRIS Merlin – premiers avis du CDJM', url: 'https://merlin.obs.coe.int/article/8939' } ] },
+  { id: 'cnews-2022-01-17', chaine: 'cnews', date: '2022-01-17', categorie: 'condamnation',
+    titre: 'Éric Zemmour et le directeur de publication de CNews condamnés pour injure raciale et provocation à la haine',
+    resume: 'Jugement du tribunal judiciaire de Paris (17e chambre) sur les propos tenus à l’antenne au sujet des mineurs étrangers : le chroniqueur et le directeur de la publication de la chaîne sont condamnés pour injure raciale et provocation à la discrimination et à la haine raciales.',
+    sources: [
+      { titre: 'Actu-Juridique, 20/01/2022', url: 'https://www.actu-juridique.fr/ntic-numerique-medias-presse/eric-zemmour-et-les-mineurs-etrangers-condamnation-pour-injure-raciale-et-provocation-a-la-discrimination-et-a-la-haine-raciales/' } ] },
+  { id: 'cnews-2024-12-11', chaine: 'cnews', date: '2024-12-11', categorie: 'condamnation',
+    titre: 'Condamnation définitive pour diffamation envers l’Ined',
+    resume: 'Condamné en première instance le 29 janvier 2024, Éric Zemmour (complicité de diffamation publique) et le directeur de publication de CNews (diffamation publique envers une administration publique) voient leur condamnation – 1 500 € d’amende avec sursis chacun – devenir définitive après un arrêt de la cour d’appel de Paris du 11 décembre 2024.',
+    sources: [
+      { titre: 'Communiqué de l’Ined', url: 'https://www.ined.fr/fr/presse/condamnation-definitive-monsieur-eric-zemmour-et-monsieur-jean-christophe-thiery-bercegol-du' } ] },
+  { id: 'cnews-2026-10-18', chaine: 'cnews', date: '2026-10-18', categorie: 'rectificatif',
+    titre: 'Excuses d’une journaliste du JDD après une information démentie par le ministère de l’Intérieur',
+    resume: 'Selon Arrêt sur images, trois fausses informations ont été données à l’antenne le 18 octobre. L’une a fait l’objet d’une rectification à l’antenne et d’excuses de la journaliste du JDD à l’origine de l’affirmation, après un démenti du renseignement intérieur.',
+    sources: [
+      { titre: 'Arrêt sur images – « Sur CNews le 18 octobre, deux journalistes, trois fake news »', url: 'https://www.arretsurimages.net/articles/sur-cnews-le-18-octobre-deux-journalistes-trois-fake-news' } ] },
+  { id: 'cnews-2026-10-24', chaine: 'cnews', date: '2026-10-24', categorie: 'rectificatif',
+    titre: 'Excuses de CNews après des images présentées comme celles des manifestations de Paris',
+    resume: 'Le 24 octobre 2026, des images présentées à l’antenne comme provenant des manifestations parisiennes ont été diffusées pendant de longues minutes avant que la chaîne ne reconnaisse son erreur (« une erreur en régie ») et ne présente ses excuses ; selon CGTV, les images provenaient d’Albanie.',
+    sources: [
+      { titre: 'CGTV, 24/10/2026', url: 'https://www.cg-tv.com/articles/on-a-fait-une-erreur-en-regie-c-news-presente-ses-excuses-apres-avoir-diffuse-des-images-des-manifestations-de-paris-depuis-l-albanie' } ] },
+  { id: 'bfmtv-2026-11-17', chaine: 'bfmtv', date: '2026-11-17', categorie: 'rectificatif',
+    titre: 'Rectificatif de Sonia Mabrouk sur un dîner de Jean-Luc Mélenchon',
+    resume: 'Dans « 100% Mabrouk », BFMTV annonce un dîner de Jean-Luc Mélenchon avec des patrons du CAC 40 dans un restaurant parisien. L’information était erronée sur le lieu : environ deux heures plus tard, la journaliste fait un « petit rectificatif » à l’antenne. Manuel Bompard (LFI) dénonce une « fake news » ; la chaîne parle d’une erreur de lieu corrigée dès que celui-ci a été précisé.',
+    sources: [
+      { titre: 'France Mag', url: 'https://www.francemag.fr/article/4127/bfmtv-sonia-mabrouk-manuel-bompard-fake-news-diner-melenchon-drouant' },
+      { titre: 'Viralmag', url: 'https://viralmag.fr/erreur-live-bfmtv-sonia-mabrouk-melenchon-colere-bompard/' } ] },
 ]
