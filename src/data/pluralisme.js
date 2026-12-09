@@ -469,4 +469,21 @@ export const INDICATEURS = [
     limites: 'Ce sont des perceptions, pas des mesures de l’influence réelle des propriétaires ou du gouvernement : elles disent ce que les gens croient. La liste des marques évaluées n’est pas exhaustive. Les attitudes négatives envers le service public viennent surtout des personnes qui se situent à droite (31 % d’avis négatifs contre 22 % de positifs sur son effet sur la société).',
     sources: [ { titre: 'Reuters Institute, Digital News Report 2026 : France', url: 'https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/france' } ],
   },
+  {
+    id: 'source-gouvernementale-2026', niveau: 'analyse', chaine: 'BFMTV (et d’autres médias)',
+    sujets: ['gauche', 'pouvoir', 'securite'],
+    titre: '2026 : trois affaires où une information attribuée au gouvernement a été relayée avant d’être démentie ou non confirmée',
+    constat: 'Trois cas de 2026 ont en commun une information mettant en cause des élus LFI, attribuée à une source gouvernementale ou policière, relayée à l’antenne puis démentie ou non confirmée. 1) Rima Hassan (2 avril) : de la « drogue de synthèse » annoncée dans son sac ; la procédure est classée sans suite et « Complément d’enquête » affirme que le ministre de l’Intérieur y a « en partie contribué ». 2) Mortiers (12-13 novembre) : des élus LFI accusés d’en avoir livré à des lycéens ; BFMTV répond « on n’a fait que citer le gouvernement ». 3) Grenoble (12 novembre) : un élu LFI aurait menacé de mort une proviseure ; le parquet n’identifie pas l’auteur et le ministre évoque une menace « par une enseignante ».',
+    periode: 'Avril – novembre 2026', perimetre: 'Principalement BFMTV ; l’AFP, Le Parisien et d’autres médias sont cités pour le cas Rima Hassan',
+    methode: 'Recoupement de comptes rendus (LCP, AFP, Ozap, Grenoble Mag, Acrimed, Mediapart). Chaque cas a sa fiche détaillée dans l’onglet Faits.',
+    charts: [],
+    limites: 'Il ne s’agit pas de mensonges établis : pour aucun de ces cas, une décision de justice ou de l’Arcom ne dit que le gouvernement a menti ou que les chaînes ont fauté. Le ministre Laurent Nuñez dément avoir organisé la moindre fuite (cas 1) et son entourage parle d’un échange en off à l’initiative de journalistes. Dans le cas 3, il a lui-même rectifié. Le cas 2 repose surtout sur Acrimed, média critique, et des tirs de mortiers ont bien eu lieu près d’établissements en octobre. Trois épisodes ne mesurent pas la fréquence du phénomène, et les sources de ces fiches viennent en partie de médias critiques ou de LFI, partie prenante.',
+    position: 'BFMTV a répondu, à propos des mortiers : « Il n’y a eu aucune fake news. On n’a fait que citer le gouvernement. » Dans le cas Rima Hassan, l’AFP et BFMTV disent, selon Libération, n’avoir « rien à se reprocher ».',
+    sources: [
+      { titre: 'LCP, 17 septembre 2026 : Laurent Nuñez et « Complément d’enquête » (Rima Hassan)', url: 'https://lcp.fr/actualites/fausse-information-sur-rima-hassan-accuse-par-lfi-laurent-nunez-nie-avoir-organise-des' },
+      { titre: 'Grenoble Mag, 14 novembre 2026 : l’auteur des menaces n’est pas identifié', url: 'https://www.grenoblemag.com/article/3671/menaces-contre-une-proviseure-a-grenoble-l-auteur-n-est-pas-identifie-l-accusation-visant-un-elu-lfi-s-effrite' },
+      { titre: 'Acrimed, « BFM-TV enchaîne erreurs et fake news contre LFI », 20 novembre 2026', url: 'https://www.acrimed.org/BFM-TV-enchaine-erreurs-et-fake-news-contre-LFI' },
+      { titre: 'Puremédias (Ozap), 14 novembre 2026 : Manuel Bompard et BFMTV', url: 'https://www.ozap.com/actu/on-pourrait-attendre-des-excuses-de-bfmtv-le-coup-de-gueule-de-manuel-bompard-contre-la-chaine-et-le-manque-de-verification-de-ses-informations/657985' },
+    ],
+  },
 ]
