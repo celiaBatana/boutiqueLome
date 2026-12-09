@@ -345,3 +345,13 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 
 .dl-list a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .dl-list em { font-style: normal; font-weight: 700; color: var(--muted); }
+
+.pr-liste { display: grid; gap: 10px; margin: 6px 0 14px; }
+.pr-ligne { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 6px 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--accent) 4%, var(--card)); }
+.pr-medias, .pr-qui { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+.pr-medias span { color: var(--muted); font-size: 12.5px; }
+.pr-qui span { color: #2c3445; }
+.pr-qui small { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.pr-qui small a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 12px; }
+@media (max-width: 640px) { .pr-ligne { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { .pr-qui span { color: #c9d1e2; } }

@@ -1,4 +1,4 @@
-import { ETAPES, CHART, SOURCES, CONSTATS, SOURCES2, CAS, RECOURS, SRC_RECOURS } from '../data/delais'
+import { ETAPES, CHART, SOURCES, CONSTATS, SOURCES2, CAS, RECOURS, SRC_RECOURS, AMENDES } from '../data/delais'
 import { ENTREES, CHAINES } from '../data/medias'
 import { FAMILLES } from '../data/pluralisme'
 
@@ -19,6 +19,14 @@ const MAXM = Math.max(...MES.map(c => c.m))
 const PEC = MES.filter(c => c.mesure.startsWith('Sanction'))
 const AVERT = MES.filter(c => !c.mesure.startsWith('Sanction'))
 const REC = RECOURS.map(r => ({ ...r, m: mois(r.debut, r.fin) }))
+const CA = AMENDES.base / AMENDES.partCE
+const PCT = [
+  { label: 'Une amende de 50 000 € (jugée non excessive par le Conseil d’État, 2025)', v: AMENDES.partCE * 100, f: 'neutre' },
+  { label: 'La plus lourde amende recensée : 200 000 € (2026)', v: AMENDES.max / CA * 100, f: 'neutre' },
+  { label: 'Total cumulé des amendes de CNews depuis 2021 : 630 000 €', v: AMENDES.cumul / CA * 100, f: 'neutre' },
+  { label: 'Plafond légal en cas de nouvelle violation de la même obligation', v: AMENDES.plafondRecidive * 100, f: 'droite' },
+]
+const fp = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: n < 1 ? 2 : 1 })
 const SANC = ENTREES.filter(e => e.categorie === 'sanction')
 const TOP = Object.entries(SANC.reduce((a, e) => ({ ...a, [e.chaine]: (a[e.chaine] || 0) + 1 }), {}))
   .map(([id, n]) => { const c = CHAINES.find(x => x.id === id) || {}; return { id, n, nom: c.nom || id, couleur: c.couleur || '#64748b' } })
@@ -64,6 +72,30 @@ export default function Delais() {
           <div className="fn-sources">
             <span>Sources :</span>
             {SOURCES2.map((s, i) => (<a key={i} href={s.url} target="_blank" rel="noopener noreferrer">[{i + 1}] {s.titre} <em>({domaine(s.url)})</em> ↗</a>))}
+          </div>
+        </article>
+
+        <article className="fn-card pl-card">
+          <div className="fn-meta"><span className="pl-badge n-etude">📊 Mesure</span><span className="fn-date">2021 – 2026</span><span className="pl-chaine">CNews</span></div>
+          <h3>Des amendes à la hauteur ? Montants face au chiffre d’affaires et au plafond légal</h3>
+          <p className="pl-constat">Selon le Conseil d’État, une amende de 50 000 € représente environ {fp(AMENDES.partCE * 100)} % du chiffre d’affaires hors taxes de CNews ; la loi permet d’aller jusqu’à {fp(AMENDES.plafondRecidive * 100)} % en cas de nouvelle violation de la même obligation, soit, au même chiffre d’affaires, environ {fp(AMENDES.plafondRecidive * CA / 1e6)} M€ (calcul).</p>
+          <figure className="pl-chart">
+            <figcaption>En % du chiffre d’affaires annuel de CNews (ordre de grandeur calculé)</figcaption>
+            {PCT.map((p, i) => (
+              <div className="pl-bar" key={i}>
+                <span className="pl-bar-label">{p.label}</span>
+                <span className="pl-bar-track"><span className="pl-bar-fill" style={{ width: `${(p.v / 5) * 100}%`, background: (FAMILLES[p.f] || FAMILLES.neutre).couleur }} /></span>
+                <strong className="pl-bar-val">≈ {fp(p.v)} %</strong>
+              </div>
+            ))}
+          </figure>
+          <dl className="pl-dl">
+            <dt>Méthode</dt><dd>Le ratio de 0,11 % est celui que cite le Conseil d’État. J’en déduis un chiffre d’affaires d’environ {fp(CA / 1e6)} M€ et j’y rapporte les autres montants. Les amendes sont celles des entrées de la page Faits ; le cumul de 630 000 € est celui que rapporte Ozap.</dd>
+            <dt>Limites</dt><dd>Ordres de grandeur : le chiffre d’affaires exact de chaque exercice n’est pas publié ici, et il a varié. Le plafond de 5 % ne vaut qu’en cas de nouvelle violation de la même obligation. Le cumul s’étale sur plusieurs années, alors que le plafond s’applique par décision. Le Conseil d’État a jugé l’amende de 50 000 € non excessive : ce chiffre montre un rapport d’échelle, pas une illégalité. Que les montants soient « dissuasifs » est une appréciation, que ce calcul éclaire sans la trancher.</dd>
+          </dl>
+          <div className="fn-sources">
+            <span>Sources :</span>
+            {AMENDES.sources.map((x, i) => (<a key={i} href={x.url} target="_blank" rel="noopener noreferrer">{x.titre} <em>({domaine(x.url)})</em> ↗</a>))}
           </div>
         </article>
 

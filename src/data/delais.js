@@ -35,7 +35,7 @@ export const SOURCES = [
 
 // Lenteur de la procédure et récidive : ce que disent les acteurs, avec leur qualité.
 // « selon » = point de vue d'une personne ou d'une association, pas un constat de l'Arcom.
-export const CONSTATS = [
+const CONSTATS_BASE = [
   {
     date: '7 mars 2024', qui: 'Olivier Schrameck, ancien président du CSA (2013-2019)', type: 'selon',
     texte: 'Auditionné par la commission d’enquête de l’Assemblée sur la TNT, il juge que la stratégie de sanctions graduées « n’est pas efficace » et la procédure « extrêmement lourde ». Il regrette que la mise en demeure soit « limitée à 5 années » et rappelle qu’en cas de récidive, elle ne permet une sanction que si le manquement est « exactement de même nature ». Selon lui, des juristes habiles trouvent des moyens de s’y soustraire.',
@@ -68,7 +68,7 @@ export const CONSTATS = [
   },
 ]
 
-export const SOURCES2 = [
+const SOURCES2_BASE = [
   { titre: 'LCP, audition d’Olivier Schrameck, 7 mars 2024', url: 'https://lcp.fr/index%2Ephp/actualites/television-les-sanctions-graduees-contre-les-chaines-ne-sont-pas-efficaces-selon-l' },
   { titre: 'Assemblée nationale, rapport de la commission d’enquête sur la TNT (n° 2610, 7 mai 2024)', url: 'https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L16B2610.html' },
   { titre: 'Public Sénat, « Affaire Hanouna-Boyard : quels sont les pouvoirs de l’Arcom ? »', url: 'https://www.publicsenat.fr/actualites/politique/affaire-hanouna-boyard-quels-sont-les-pouvoirs-de-l-arcom-227255' },
@@ -114,3 +114,33 @@ export const SRC_RECOURS = [
   { titre: 'Conseil d’État, CNews, 6 novembre 2025 (n° 495634)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/495634' },
   { titre: 'Conseil d’État, CNews, 6 novembre 2025 (n° 497471)', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-11-06/497471' },
 ]
+
+const CONSTATS_NEW = [
+  {
+    date: '11 décembre 2025', qui: 'Audition de Roch-Olivier Maistre, ancien président de l’Arcom, par la commission d’enquête de l’Assemblée sur l’audiovisuel public', type: 'audition',
+    texte: 'Le président de la commission cite le président actuel de l’Arcom, Martin Ajdari : « l’Arcom ne se prononce que sur saisine », une « pratique constante, antérieure à ma prise de fonctions ». M. Maistre répond que, juridiquement, rien n’empêche l’Arcom de s’autosaisir, et que les cas d’autosaisine correspondaient toujours à ceux qui motivaient aussi des saisines. Il explique que la récidive conduit à « augmenter le barème de la sanction ». Le président de la commission rappelle 52 sanctions contre des chaînes privées entre décembre 2012 et novembre 2024, dont 16 en 2024.',
+    sources: [8],
+  },
+  {
+    date: 'Mars 2026', qui: 'Reporters sans frontières (partie prenante), après la décision de l’Arcom sur l’affaire de Crépol', type: 'selon',
+    texte: 'RSF estime que la dissuasion « fondée sur des mesures d’avertissement a déjà été largement épuisée ». Elle affirme que CNews a répété des pratiques comparables après mars 2025, contre Patrick Cohen et Thomas Legrand en septembre 2025, puis contre RSF elle-même en décembre 2025. Ce sont des affirmations de RSF, pas des constats de l’Arcom.',
+    sources: [9],
+  },
+]
+export const CONSTATS = [...CONSTATS_BASE.slice(0, -1), ...CONSTATS_NEW, CONSTATS_BASE[CONSTATS_BASE.length - 1]]
+export const SOURCES2 = [...SOURCES2_BASE,
+  { titre: 'Assemblée nationale, commission d’enquête sur l’audiovisuel public, audition du 11 décembre 2025', url: 'https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/ceaudio/l17ceaudio2526009_compte-rendu.pdf' },
+  { titre: 'RSF, affaire de Crépol : l’Arcom épingle CNews', url: 'https://rsf.org/fr/campagne-de-d%C3%A9nigrement-contre-des-journalistes-l-arcom-%C3%A9pingle-cnews-mais-ne-prend-pas-acte-de-0' },
+]
+
+// Montants : le Conseil d'État rapporte qu'une amende de 50 000 € représente environ 0,11 % du chiffre d'affaires HT de CNews ;
+// le plafond est de 5 % du chiffre d'affaires HT en cas de nouvelle violation de la même obligation.
+export const AMENDES = {
+  base: 50000, partCE: 0.0011, plafondRecidive: 0.05, max: 200000, cumul: 630000,
+  sources: [
+    { titre: 'Conseil d’État, 21 juillet 2025 (n° 492834) : 50 000 € ≈ 0,11 % du chiffre d’affaires, plafond de 5 % en cas de nouvelle violation', url: 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-07-21/492834' },
+    { titre: 'IRIS Merlin 2025-9 : le Conseil d’État juge l’amende non excessive', url: 'https://merlin.obs.coe.int/download/10400/pdf' },
+    { titre: 'Ozap, 11 février 2026 : amendes de CNews, « 630 000 euros au total »', url: 'https://www.ozap.com/actu/des-propos-de-nature-a-inciter-a-la-haine-larcom-condamne-cnews-a-une-amende-de-100000-euros-apres-deux-emissions-de-lheure-des-pros-2/653646' },
+    { titre: 'Fondation Jean-Jaurès : pertes de CNews de l’ordre du quart de son chiffre d’affaires au lancement (ordre de grandeur)', url: 'https://www.jean-jaures.org/publication/industrie-des-medias-lurgence-economique-la-grande-absente-du-debat-public/' },
+  ],
+}

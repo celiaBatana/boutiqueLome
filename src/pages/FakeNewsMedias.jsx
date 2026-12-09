@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { CHAINES, ANNEES, CATEGORIES, ENTREES, MAJ, PREUVES } from '../data/medias'
 import Pluralisme from './Pluralisme'
 import Delais from './Delais'
+import Proprietaires from './Proprietaires'
 import Methode from './Methode'
 import Sources from './fn/Sources'
 import { SUJETS, sujetsParIds, indexerIds } from '../data/sujets'
@@ -13,6 +14,7 @@ const ONGLETS = [
   { id: 'faits', ico: '🗂️', label: 'Faits', suite: ' & décisions' },
   { id: 'pluralisme', ico: '📊', label: 'Pluralisme' },
   { id: 'delais', ico: '⏱️', label: 'Délais' },
+  { id: 'proprietaires', ico: '🏢', label: 'Propriétaires' },
   { id: 'sources', ico: '🔗', label: 'Sources' },
   { id: 'methode', ico: '📐', label: 'Méthode' },
 ]
@@ -33,7 +35,7 @@ function csv(liste, nomChaine) {
 
 export default function FakeNewsMedias() {
   const init = useMemo(lireUrl, [])
-  const [vue, setVue]       = useState(['faits', 'pluralisme', 'delais', 'sources', 'methode'].includes(init.v) ? init.v : 'faits')
+  const [vue, setVue]       = useState(['faits', 'pluralisme', 'delais', 'proprietaires', 'sources', 'methode'].includes(init.v) ? init.v : 'faits')
   const [chaine, setChaine] = useState(init.c)
   const [annee, setAnnee]   = useState(init.a === 'toutes' ? 'toutes' : Number(init.a))
   const [cat, setCat]       = useState(init.t)
@@ -137,7 +139,7 @@ export default function FakeNewsMedias() {
     else { setVue(u.type === 'delais' ? 'delais' : 'pluralisme'); setQ(''); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   }
 
-  const peutChercher = vue !== 'delais' && vue !== 'methode'
+  const peutChercher = vue !== 'delais' && vue !== 'methode' && vue !== 'proprietaires'
 
   return (
     <div className="fn-page" style={{ '--accent': accent }}>
@@ -191,6 +193,7 @@ export default function FakeNewsMedias() {
       <main id="fn-contenu" className={vue === 'faits' ? 'fn-main-faits' : undefined}>
       {vue === 'pluralisme' && <Pluralisme q={q} />}
       {vue === 'delais' && <Delais />}
+      {vue === 'proprietaires' && <Proprietaires />}
       {vue === 'methode' && <Methode />}
       {vue === 'sources' && <Sources q={q} annee={annee} onOuvrir={ouvrir} />}
 

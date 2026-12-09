@@ -402,4 +402,36 @@ export const INDICATEURS = [
     position: null,
     sources: [ { titre: 'Public Sénat, « A la radio, les invités politiques ont nettement augmenté en dix ans »', url: 'https://www.publicsenat.fr/actualites/politique/a-la-radio-les-invites-politiques-ont-nettement-augmente-en-dix-ans-141693' }, { titre: 'Puremédias (Ozap), matinales radios', url: 'https://www.ozap.com/actu/matinales-radios-le-nombre-d-invites-politiques-en-nette-hausse-sur-dix-ans/579359' } ]
   },
+  {
+    id: 'nahel-version-policiere-2023', niveau: 'analyse', chaine: 'Plusieurs médias (non précisés)',
+    sujets: ['securite', 'pouvoir'],
+    titre: 'Mort de Nahel (juin 2023) : la version policière relayée avant la vidéo',
+    constat: 'Selon Amnesty International, les premiers articles parus le 27 juin 2023, environ deux heures après les faits, citaient des sources policières anonymes affirmant que le conducteur avait refusé d’obtempérer et foncé sur un policier ; ces descriptions ont été contredites par la vidéo d’une témoin diffusée quelques heures plus tard.',
+    periode: 'Juin 2023', perimetre: 'Premières heures de la couverture médiatique, sans liste de chaînes',
+    methode: 'Rapport d’Amnesty International (juillet 2023). Politis, média critique, écrit pour sa part que les premiers médias d’information en continu ont livré la version de la préfecture « sans se donner la peine de vérifier ».',
+    charts: [],
+    limites: 'Ces sources ne disent pas quelles chaînes ont relayé la version policière, ni sous quelle forme (citation, conditionnel, présentation comme un fait). Citer une source policière dans les premières heures est une pratique courante : la critique porte sur l’absence de mise à distance. Le policier mis en cause conteste avoir commis un meurtre et plaide la légitime défense ; il a été renvoyé devant la cour d’assises.',
+    sources: [
+      { titre: 'Amnesty International, rapport de juillet 2023 sur les violences policières et les émeutes', url: 'https://www.amnesty.org/ar/wp-content/uploads/sites/8/2023/07/EUR2169992023FRENCH.pdf' },
+      { titre: 'Politis, « Le chaos et l’émeute : les tenants d’un récit médiatique dangereux », 29 juin 2023', url: 'https://www.politis.fr/articles/2023/06/mort-nahel-le-chaos-et-lemeute-les-tenants-dun-recit-mediatique-dangereux' },
+      { titre: 'Europe 1, renvoi du policier devant la cour d’assises', url: 'https://www.europe1.fr/node/873753' },
+    ],
+  },
+  {
+    id: 'pitie-salpetriere-2019', niveau: 'analyse', chaine: 'Plusieurs médias (France Inter, Europe 1, BFMTV cités)',
+    sujets: ['securite', 'pouvoir'],
+    titre: 'Pitié-Salpêtrière (1er mai 2019) : une « attaque » annoncée par le ministre, relayée puis contredite',
+    constat: 'Le 1er mai 2019, le ministre de l’Intérieur a parlé d’une « attaque » de l’hôpital. Selon Ozap, l’information « a tourné en boucle dans les médias ». Dès le lendemain, des témoignages et une vidéo ont contredit la version d’une attaque, et évoqué plutôt une intrusion et un mouvement de panique.',
+    periode: 'Mai 2019', perimetre: 'Couverture de l’incident par plusieurs médias, dont France Inter, Europe 1 et BFMTV',
+    methode: 'Recoupement de comptes rendus (Public Sénat, Allodocteurs, Ozap, Europe 1). Le terme d’« emballement médiatique » est celui de Politis, média critique.',
+    charts: [],
+    limites: 'C’est un seul épisode, pas une mesure : il ne dit pas à quelle fréquence une version officielle est relayée sans vérification. Les faits d’intrusion ne sont pas contestés (des dizaines de personnes ont pénétré dans l’enceinte et certaines ont tenté d’entrer dans un service de réanimation) ; c’est la qualification d’« attaque » qui l’a été. Europe 1 a elle-même signalé que l’origine des incidents « reste floue » et renvoyé vers la vidéo contredisant la version initiale.',
+    sources: [
+      { titre: 'Public Sénat, « Le scénario d’une attaque battu en brèche »', url: 'https://www.publicsenat.fr/actualites/politique/pitie-salpetriere-le-scenario-d-une-attaque-battu-en-breche-castaner-vivement' },
+      { titre: 'Allodocteurs, « Non, il n’y a pas eu d’attaque de la Pitié-Salpêtrière »', url: 'https://www.allodocteurs.fr/se-soigner-hopital-non-il-ny-a-pas-eu-dattaque-de-la-pitie-salpetriere-1-27032.html' },
+      { titre: 'Ozap, 3 mai 2019 : un auditeur de France Inter accuse la station d’avoir relayé l’information', url: 'https://www.ozap.com/actu/-attaque-de-la-pitie-salpetriere-un-auditeur-de-france-inter-accuse-en-direct-la-station-d-avoir-relaye-la-fake-news/578192' },
+      { titre: 'Europe 1, 2 mai 2019', url: 'https://www.europe1.fr/node/210965' },
+      { titre: 'Politis, 8 mai 2019', url: 'https://www.politis.fr/articles/2019/05/le-gouvernement-des-fake-news-et-du-nimporte-quoi-40396/' },
+    ],
+  },
 ]
