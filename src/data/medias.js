@@ -10,9 +10,11 @@ export const CHAINES = [
   { id: 'm6',      nom: 'M6',       couleur: '#f0a500' },
   { id: 'canalplus', nom: 'Canal+', couleur: '#222222' },
   { id: 'arte',    nom: 'Arte',     couleur: '#ff6a2b' },
+  { id: 'c8',      nom: 'C8',       couleur: '#8a1c7c' },
+  { id: 'francetv', nom: 'France Télévisions (groupe)', couleur: '#5b6475' },
 ]
 
-export const ANNEES = [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+export const ANNEES = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 // Types d'entrées
 export const CATEGORIES = {
@@ -256,4 +258,24 @@ export const ENTREES = [
     titre: 'Chronique de Guillaume Meurice sur France Inter : mise en garde de l’Arcom adressée à Radio France',
     resume: 'Après une chronique du 29 octobre 2023 qualifiant Benjamin Netanyahou de « sorte de nazi, mais sans prépuce », l’Arcom a été saisie, puis a adressé une mise en garde à Radio France, décision jugée inhabituelle pour une séquence humoristique. La directrice de France Inter avait exprimé son « malaise » sur le choix des mots. (Entrée classée sous franceinfo faute de rubrique Radio France sur la page.)',
     sources: [ { titre: 'Europe 1 (saisine de l’Arcom)', url: 'https://www.europe1.fr/node/3432' }, { titre: 'Le Courrier de l’Atlas (mise en garde)', url: 'https://www.lecourrierdelatlas.com/?p=194571' } ] },
+  { id: 'francetv-2013-11-15', chaine: 'francetv', date: '2013-11-15', categorie: 'polemique',
+    titre: 'Fin de la nomination des présidents de l’audiovisuel public par le chef de l’État (réforme de 2009 sous Nicolas Sarkozy)',
+    resume: 'La loi organique du 5 mars 2009 avait confié au président de la République la nomination, par décret, des présidents de France Télévisions, de Radio France et de l’audiovisuel extérieur (après avis conforme du CSA). Elle avait été vivement critiquée : au Sénat, des élus dénonçaient en 2009 une « contradiction absolue entre l’indépendance des médias et la nomination de leurs présidents par un décret du Président de la République ». La loi organique du 15 novembre 2013 rend cette compétence au CSA. Un rapport parlementaire de 2016 note que la nomination par le CSA n’avait pas été fondamentalement contestée entre 1983 et 2009. Les arguments de la majorité qui avait voté la réforme de 2009 ne sont pas détaillés ici.',
+    sources: [ { titre: 'vie-publique.fr – loi organique n° 2013-1026', url: 'https://www.vie-publique.fr/dossierlegislatif/JORFDOLE000027506325' }, { titre: 'Sénat, séance du 8 janvier 2009', url: 'https://www.senat.fr/cra/s20090108/s20090108_0.html' }, { titre: 'Assemblée nationale – rapport sur la loi de 2013 (2016)', url: 'https://www.assemblee-nationale.fr/14/pdf/cr-cedu/15-16/c1516026.pdf' } ] },
+  { id: 'c8-2017-07-26', chaine: 'c8', date: '2017-07-26', categorie: 'sanction',
+    titre: 'Sanctions du CSA contre C8 pour des séquences de « Touche pas à mon poste »',
+    resume: 'Par des décisions des 7 juin et 26 juillet 2017, le CSA sanctionne C8 pour des manquements dans plusieurs séquences de l’émission. Le Conseil d’État confirme les deux premières décisions par arrêts du 18 juin 2018 (existence de la mise en demeure préalable, manquements et nature de la sanction). Public Sénat rappelle une amende de 3 millions d’euros en 2017 pour un canular jugé homophobe.',
+    sources: [ { titre: 'Conseil d’État – décisions du CSA', url: 'https://www.conseil-etat.fr/site/actualites/decisions-du-conseil-superieur-de-l-audiovisuel' }, { titre: 'CMS – le Conseil d’État confirme partiellement les sanctions', url: 'https://cms.law/en/fra/publication/le-conseil-d-etat-confirme-partiellement-les-sanctions-du-csa-relatives-a-l-emission-tpmp' }, { titre: 'Public Sénat – pouvoirs de l’Arcom', url: 'https://www.publicsenat.fr/actualites/politique/affaire-hanouna-boyard-quels-sont-les-pouvoirs-de-l-arcom-227255' } ] },
+  { id: 'france2-2018-04-11', chaine: 'france2', date: '2018-04-11', categorie: 'sanction',
+    titre: 'Mise en demeure de France Télévisions après un reportage d’« Envoyé spécial » pendant un procès d’assises',
+    resume: 'Décision du CSA du 11 avril 2018 à la suite d’un reportage diffusé en décembre 2017 sur France 2 et portant sur des faits jugés en cours d’assises. Le Conseil d’État valide la mise en demeure (2019) : il juge qu’elle n’a pas porté une atteinte disproportionnée à la liberté d’expression et rappelle qu’elle sert à rendre possible une procédure de sanction en cas de réitération.',
+    sources: [ { titre: 'Conseil d’État – mise en demeure de France Télévisions par le CSA', url: 'https://conseil-etat.fr/site/actualites/mise-en-demeure-de-france-televisions-par-le-csa' }, { titre: 'IRIS Merlin – décision du CSA du 11 avril 2018', url: 'https://merlin.obs.coe.int/download/8280/pdf' } ] },
+  { id: 'france2-2018-05-02', chaine: 'france2', date: '2018-05-02', categorie: 'fausse-info',
+    titre: 'Propos tronqués de Jean-Luc Mélenchon : le CSA intervient auprès de France 2',
+    resume: 'Le CSA juge qu’il s’agit d’un « manquement à l’obligation de rigueur dans la présentation et le traitement de l’information » et demande aux responsables de la chaîne d’exercer « à l’avenir une vigilance particulière ».',
+    sources: [ { titre: 'Puremédias (Ozap), 02/05/2018', url: 'https://www.ozap.com/actu/propos-tronques-de-jean-luc-melenchon-le-csa-intervient-aupres-de-france-2/557444' } ] },
+  { id: 'france3-2019-09-23', chaine: 'france3', date: '2019-09-23', categorie: 'sanction',
+    titre: 'Pancarte « Macron dégage » retouchée dans le « 19/20 » : France Télévisions mis en demeure',
+    resume: 'Une pancarte avait été modifiée dans le « 19/20 » de France 3 en décembre 2018 ; des téléspectateurs avaient publié la photo originale et la présentatrice, Catherine Matausch, s’était excusée. Le CSA note les excuses et les mesures prises, mais met France Télévisions en demeure de respecter à l’avenir ses obligations d’honnêteté et de rigueur de l’information (décision relayée le 23 septembre 2019).',
+    sources: [ { titre: 'Puremédias (Ozap), 23/09/2019', url: 'https://www.ozap.com/actu/pancarte-macron-degage-retouchee-france-televisions-mis-en-demeure-par-le-csa/583754' } ] },
 ]
