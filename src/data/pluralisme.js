@@ -521,7 +521,7 @@ export const INDICATEURS = [
   },
   {
     id: 'departs-bollore-journalistes', niveau: 'analyse', chaine: 'Groupe Bolloré (i-Télé/CNews, Europe 1, JDD, Paris Match)',
-    sujets: ['pluralisme', 'pouvoir'],
+    sujets: ['pluralisme', 'pouvoir', 'presse-libre'],
     titre: 'Départs de journalistes dans les médias rachetés par Vincent Bolloré : au moins 500 selon RSF, 618 selon Les Jours',
     constat: 'RSF et le Fonds pour une presse libre ont documenté que plus de 500 journalistes ont quitté les médias rachetés par Vincent Bolloré (Canal+, i-Télé, Europe 1, JDD, Paris Match) en neuf ans. Le décompte de la revue Les Jours, publié en novembre 2026, avance 618 journalistes « virés » en dix ans. À i-Télé, 100 journalistes sur 120 sont partis après une grève de 31 jours en 2016. Selon La Revue des médias (Ina), la plupart des journalistes passés par le groupe Prisma sont partis à contrecœur, voire contraints, souvent après des intimidations ou des violences managériales, toujours dans un contexte d’ingérences du nouvel actionnaire.',
     periode: '2015 – novembre 2026', perimetre: 'Rédactions rachetées par Bolloré (selon les sources : Canal+, i-Télé, Europe 1, JDD, Paris Match, Prisma)',

@@ -26,6 +26,8 @@ export const SUJETS = [
     mots: ['iran', 'ukraine', 'venezuela', 'russie', 'guerre', 'albanie', 'etats-unis', 'trump'] },
   { id: 'social', syn: 'retraites réforme des retraites grève syndicats mobilisation sociale', label: 'Social / retraites / grèves', icone: '✊',
     mots: ['retraite', 'greve', 'gréviste', 'syndica', 'intersyndicale', 'mobilisation sociale', 'reforme des retraites', 'sainte-soline', 'gilets jaunes', 'bassines'] },
+  { id: 'presse-libre', syn: 'liberté de la presse pressions sur les journalistes licenciement éviction suspension grève humoriste chroniqueur', label: 'Pressions sur les journalistes', icone: '🛡️',
+    mots: ['licencie', 'suspendu', 'mis en retrait', 'ecarte', 'eviction', 'greve de la redaction'] },
   { id: 'societe', syn: 'société santé éducation école enseignants lycée covid', label: 'Société / santé / éducation', icone: '🏫',
     mots: ['covid', 'vaccin', 'sante', 'avortement', 'ecole', 'lycee', 'lyceen', 'enseignant', 'professeur', 'proviseur', 'education', 'seconde guerre'] },
 ]

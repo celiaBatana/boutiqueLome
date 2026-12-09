@@ -25,6 +25,7 @@ export default function Methode() {
           <li>Des <strong>décisions officielles</strong> : mises en garde, mises en demeure et sanctions de l’Arcom (ou du CSA avant 2022), décisions de justice, du Conseil d’État.</li>
           <li>Des <strong>rectificatifs et excuses</strong> diffusés par le média lui-même, quand ils sont publiés ou rapportés par une source fiable.</li>
           <li>Des <strong>informations fausses ou trompeuses</strong> établies par une vérification publiée ou par un démenti documenté, avec la réponse du média quand elle existe.</li>
+          <li>Des <strong>pressions sur des journalistes ou des humoristes</strong> (suspensions, licenciements, départs, grèves, campagnes), avec la version de chaque partie et sans conclure à une intention quand aucune décision ne l’établit.</li>
           <li>Des <strong>polémiques documentées</strong>, présentées comme telles, lorsqu’elles ont donné lieu à une saisine, un communiqué ou une décision.</li>
         </ul>
         <p>Ne sont pas recensés : les rumeurs, les propos non sourcés, les opinions, la vie privée des personnes, ni les faits dont la seule source est un message sur un réseau social.</p>

@@ -148,8 +148,10 @@ export default function FakeNewsMedias() {
         <div className="fn-kicker">Observatoire</div>
         <h1>Médias &amp; désinformation</h1>
         <p>
-          Faits documentés concernant les chaînes de télévision et les radios françaises : informations fausses ou trompeuses,
-          sanctions du régulateur, décisions de justice, rectificatifs. Chaque entrée renvoie à ses sources.
+          Un observatoire des faits documentés sur les chaînes de télévision et les radios françaises, chacun avec ses sources.
+          <strong> Faits</strong> : fausses informations, sanctions, condamnations, pressions sur les journalistes.
+          <strong> Pluralisme</strong> : études et mesures. <strong>Délais</strong> : ce que fait (ou tarde à faire) l’Arcom.
+          <strong> Propriétaires</strong> : qui détient quoi.
         </p>
         <div className="fn-chiffres">
           <span><strong>{ENTREES.length}</strong> faits</span>
