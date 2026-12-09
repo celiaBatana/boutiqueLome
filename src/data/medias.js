@@ -154,16 +154,30 @@ export const ENTREES = [
       { titre: 'Puremédias (Ozap), 29/03/2026', url: 'https://www.ozap.com/actu/cnews-bally-bagayoko-annonce-qu-il-va-porter-plainte-apres-les-propos-denonces-comme-racistes-qui-ont-ete-diffuses-sur-la-chaine/654385' },
       { titre: 'Blick (AFP)', url: 'https://www.blick.ch/fr/monde/france-plainte-du-maire-lfi-de-saint-denis-contre-cnews-id21825528.html' },
       { titre: 'Puremédias (Ozap) – saisine de l’Arcom', url: 'https://www.ozap.com/actu/cnews-est-un-cloaque-raciste-l-arcom-saisie-par-des-parlementaires-pour-des-propos-sur-le-maire-de-saint-denis-diffusees-a-l-antenne/654384' } ] },
-  { id: 'bfmtv-2026-04-02', chaine: 'bfmtv', date: '2026-04-02', categorie: 'polemique',
-    titre: 'Garde à vue de Rima Hassan : de la drogue annoncée, démentie par l’intéressée',
-    resume: 'Pendant la garde à vue de l’eurodéputée, des informations sur la découverte de drogue ont été diffusées ; Rima Hassan les conteste, indiquant n’avoir eu que du CBD acheté légalement. La France insoumise reproche à BFMTV d’avoir diffusé de fausses informations et saisit l’Arcom. Il s’agit de la version de LFI et de l’élue ; aucune décision de l’Arcom n’est mentionnée dans les sources consultées.',
-    sources: [
-      { titre: 'Ouest-France', url: 'https://www.ouest-france.fr/politique/la-france-insoumise/garde-a-vue-de-rima-hassan-lfi-denonce-des-fausses-informations-et-saisit-larcom-9de2fe12-32bc-11f1-9a1c-03e0a2077847' },
-      { titre: 'Entrevue', url: 'https://entrevue.fr/justice-et-scandales/rima-hassan-lfi-saisit-larcom-apres-la-diffusion-de-fausses-informations-sur-bfmtv/' } ] },
   { id: 'cnews-2026-04-04', chaine: 'cnews', date: '2026-04-04', categorie: 'rectificatif',
     titre: 'Pascal Praud s’excuse en direct après avoir accusé BFMTV à tort',
     resume: 'Début avril 2026, l’animateur met en cause la déontologie de BFMTV au sujet d’une question posée à un ministre, puis reconnaît son erreur à l’antenne : « Je présente mes excuses. C’est de ma faute. J’aurais dû vérifier. »',
     sources: [
       { titre: 'Puremédias (Ozap)', url: 'https://www.ozap.com/actu/j-aurais-du-verifier-c-est-de-ma-faute-pascal-praud-attaque-bfmtv-sur-une-fake-news-avant-de-retropedaler-et-s-excuser-en-direct-sur-cnews/654507' },
       { titre: 'Orange', url: 'https://divertissements.orange.fr/tv/actu-tv-media/j-aurais-du-verifier-c-est-de-ma-faute-pascal-praud-attaque-bfmtv-sur-une-fake-news-avant-de-retropedaler-et-s-excuser-en-direct-sur-cnews-CNT000002odHwT.html' } ] },
+  { id: 'bfmtv-2026-04-02', chaine: 'bfmtv', date: '2026-04-02', categorie: 'fausse-info',
+    titre: 'Garde à vue de Rima Hassan : de la « drogue de synthèse » affirmée dans des bandeaux, puis classement sans suite',
+    resume: 'Le 2 avril 2026, après une révélation du Parisien (12h30) reprise par l’AFP (13h57), BFMTV présente la saisie de drogue de synthèse comme un fait, dans une dizaine de bandeaux selon Mediapart (de 16h50 à 19h05). Acrimed relève notamment : Alain Marschall, « drogue dans le sac ! » ; Marc Fauvelle, à 19h05, « 1,9 gramme de drogue de synthèse » ; Olivier Truchot évoquant une « deuxième fois » qu’un député LFI est impliqué dans une affaire de drogue ; un bandeau « Hassan/Ménard : "Ça fait beaucoup de drogués à LFI" ». Le parquet avait parlé de matières « s’apparentant » à du CBD et à de la 3-MMC ; Rima Hassan a toujours affirmé n’avoir que du CBD acheté légalement. Le laboratoire conclut que le produit est du CBD, qui « ne peut pas être caractérisé comme produit stupéfiant » ; la procédure est classée sans suite le 9 avril. Interrogés par Libération, l’AFP et BFMTV estiment n’avoir « rien à se reprocher » ; un journaliste de BFMTV, cité par Mediapart, parle d’un « véritable crash ». Selon Acrimed, la chaîne n’avait pas corrigé ses articles le 4 avril. LFI a saisi l’Arcom ; aucune décision n’est mentionnée dans les sources consultées. Acrimed est une association de critique des médias, Mediapart un journal d’enquête : les qualifications (« fiasco », « désinformation de masse ») sont les leurs.',
+    sources: [
+      { titre: 'Acrimed – « Rima Hassan et "la drogue" : fiasco médiatique… » (09/04/2026)', url: 'https://www.acrimed.org/Rima-Hassan-et-la-drogue-fiasco-mediatique' },
+      { titre: 'Mediapart – « Rima Hassan, la drogue et les médias : autopsie d’un fiasco » (10/04/2026, copie PDF)', url: 'https://universitepopulairetoulouse.fr/IMG/pdf/mediapart_rima_hassan_la_drogue_et_les_medias_autopsie_d_un_fiasco.pdf' },
+      { titre: 'RTBF – enquête classée sans suite (09/04/2026)', url: 'https://www.rtbf.be/mot-cle/rima-hassan' },
+      { titre: 'Ouest-France – LFI saisit l’Arcom', url: 'https://www.ouest-france.fr/politique/la-france-insoumise/garde-a-vue-de-rima-hassan-lfi-denonce-des-fausses-informations-et-saisit-larcom-9de2fe12-32bc-11f1-9a1c-03e0a2077847' } ] },
+  { id: 'cnews-2026-04-02', chaine: 'cnews', date: '2026-04-02', categorie: 'polemique',
+    titre: 'Affaire Rima Hassan : « parti de drogués » dans l’émission de Gauthier Le Bret',
+    resume: 'Le soir du 2 avril 2026, selon Acrimed, l’émission de Gauthier Le Bret multiplie les formules accusatrices (« Parti de drogués », « nouvel épisode de la triste série narco-LFI »). Mediapart relève que la chaîne a qualifié LFI de « parti de drogués » et lié l’affaire à « un problème d’immigration ». La procédure sur la drogue a ensuite été classée sans suite (9 avril).',
+    sources: [
+      { titre: 'Acrimed (09/04/2026)', url: 'https://www.acrimed.org/Rima-Hassan-et-la-drogue-fiasco-mediatique' },
+      { titre: 'Mediapart (10/04/2026, copie PDF)', url: 'https://universitepopulairetoulouse.fr/IMG/pdf/mediapart_rima_hassan_la_drogue_et_les_medias_autopsie_d_un_fiasco.pdf' } ] },
+  { id: 'lci-2026-04-14', chaine: 'lci', date: '2026-04-14', categorie: 'rectificatif',
+    titre: 'LCI / Franc-Tireur : le « semi mea culpa » de Caroline Fourest sur l’affaire de la « drogue »',
+    resume: 'Le 7 avril, dans « 24h Pujadas », Caroline Fourest affirme sans conditionnel qu’on a « retrouvé de la drogue, pas simplement du CBD mais aussi de la drogue de synthèse » et que « le parquet confirme » ; Acrimed juge ces affirmations fausses. Le 9 avril, Christophe Barbier déclare : « Ah, aucune drogue ? Et pourtant, c’est confirmé ! ». Le 14 avril, sur LCI, Caroline Fourest reconnaît un « semi mea culpa » et David Pujadas dit : « Peut-être qu’on a été vite en besogne ». Le 15 avril, elle écrit que « la presse n’a pas à présenter ses excuses », tout en reconnaissant qu’elle « se doit de rectifier ».',
+    sources: [
+      { titre: 'Acrimed – « Rima Hassan et "la drogue" (2) » (13/04/2026, mis à jour le 15/04)', url: 'https://www.acrimed.org/Rima-Hassan-et-la-drogue-2-desinformation-de' },
+      { titre: 'Mediapart (10/04/2026, copie PDF)', url: 'https://universitepopulairetoulouse.fr/IMG/pdf/mediapart_rima_hassan_la_drogue_et_les_medias_autopsie_d_un_fiasco.pdf' } ] },
 ]
