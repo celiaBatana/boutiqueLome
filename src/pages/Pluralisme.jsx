@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { INDICATEURS, NIVEAUX, FAMILLES } from '../data/pluralisme'
+import { termes, correspond, surligne } from './fn/utils'
 
 const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 const fmt = (v, unite) => (unite === '%' ? `${String(v).replace('.', ',')} %` : v.toLocaleString('fr-FR'))
@@ -23,7 +25,12 @@ function Chart({ chart }) {
   )
 }
 
-export default function Pluralisme() {
+export default function Pluralisme({ q = '' }) {
+  const [niveau, setNiveau] = useState('tous')
+  const ts = termes(q)
+  const texte = (i) => [i.titre, i.constat, i.chaine, i.periode, i.perimetre, i.methode, i.limites, i.position, ...i.sources.map(s => s.titre)].join(' ')
+  const base = INDICATEURS.filter(i => correspond(texte(i), ts))
+  const liste = base.filter(i => niveau === 'tous' || i.niveau === niveau)
   return (
     <>
       <section className="fn-block pl-intro">
@@ -43,18 +50,34 @@ export default function Pluralisme() {
         </p>
       </section>
 
+      <section className="fn-block">
+        <div className="fn-cats nomt">
+          <button className={`fn-tag ${niveau === 'tous' ? 'on' : ''}`} onClick={() => setNiveau('tous')}>Tous les niveaux <em>{base.length}</em></button>
+          {Object.entries(NIVEAUX).map(([k, v]) => (
+            <button key={k} className={`fn-tag ${niveau === k ? 'on' : ''}`} onClick={() => setNiveau(niveau === k ? 'tous' : k)}>{v.icone} {v.label} <em>{base.filter(i => i.niveau === k).length}</em></button>
+          ))}
+        </div>
+        {liste.length > 1 && (
+          <details className="pl-som">
+            <summary>Sommaire ({liste.length} indicateurs)</summary>
+            <ol>{liste.map(i => <li key={i.id}><a href={`#ind-${i.id}`}>{i.titre}</a> <span>{i.chaine}</span></li>)}</ol>
+          </details>
+        )}
+      </section>
+
       <section className="fn-results">
-        {INDICATEURS.map(ind => {
+        {liste.length === 0 && <div className="fn-empty"><strong>Aucun indicateur ne correspond</strong><span>Essaie moins de mots ou change de niveau de preuve.</span></div>}
+        {liste.map(ind => {
           const n = NIVEAUX[ind.niveau]
           return (
-            <article key={ind.id} className="fn-card pl-card">
+            <article key={ind.id} id={`ind-${ind.id}`} className="fn-card pl-card">
               <div className="fn-meta">
                 <span className={`pl-badge n-${ind.niveau}`}>{n.icone} {n.label}</span>
                 <span className="fn-date">{ind.periode}</span>
                 <span className="pl-chaine">{ind.chaine}</span>
               </div>
-              <h3>{ind.titre}</h3>
-              <p className="pl-constat">{ind.constat}</p>
+              <h3>{surligne(ind.titre, ts)}</h3>
+              <p className="pl-constat">{surligne(ind.constat, ts)}</p>
               {ind.charts.map((c, i) => <Chart key={i} chart={c} />)}
               <dl className="pl-dl">
                 <dt>Périmètre</dt><dd>{ind.perimetre}</dd>

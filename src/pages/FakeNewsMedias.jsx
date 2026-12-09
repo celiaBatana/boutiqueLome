@@ -1,37 +1,88 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { CHAINES, ANNEES, CATEGORIES, ENTREES } from '../data/medias'
 import Pluralisme from './Pluralisme'
 import Delais from './Delais'
+import Sources from './fn/Sources'
+import { norm, termes, correspond, surligne, domaine, fmtDate, lireUrl, ecrireUrl } from './fn/utils'
 import './fakenews.css'
 
-const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
+const ACCENT_NEUTRE = '#4a3fd6'
+const ONGLETS = [
+  { id: 'faits', label: '🗂️ Faits & décisions' },
+  { id: 'pluralisme', label: '📊 Pluralisme & traitement' },
+  { id: 'delais', label: '⏱️ Délais' },
+  { id: 'sources', label: '🔗 Sources' },
+]
+
+const texteEntree = (e) => `${e.titre} ${e.resume} ${e.sources.map(s => s.titre).join(' ')}`
+
+function csv(liste, nomChaine) {
+  const q = (s) => `"${String(s).replace(/"/g, '""')}"`
+  const lignes = [['date', 'chaine', 'type', 'titre', 'resume', 'sources'].join(',')]
+  liste.forEach(e => lignes.push([e.date, nomChaine(e.chaine), CATEGORIES[e.categorie].label, e.titre, e.resume, e.sources.map(s => `${s.titre} <${s.url}>`).join(' | ')].map(q).join(',')))
+  return '﻿' + lignes.join('\n')
+}
 
 export default function FakeNewsMedias() {
-  const [chaine, setChaine] = useState('cnews')
-  const [annee, setAnnee]   = useState('toutes')
-  const [cat, setCat]       = useState('toutes')
-  const [vue, setVue]       = useState('faits')
+  const init = useMemo(lireUrl, [])
+  const [vue, setVue]       = useState(['faits', 'pluralisme', 'delais', 'sources'].includes(init.v) ? init.v : 'faits')
+  const [chaine, setChaine] = useState(init.c)
+  const [annee, setAnnee]   = useState(init.a === 'toutes' ? 'toutes' : Number(init.a))
+  const [cat, setCat]       = useState(init.t)
+  const [q, setQ]           = useState(init.q)
+  const [ordre, setOrdre]   = useState(init.o)
+  const [ouvert, setOuvert] = useState(() => new Set())
+  const [copie, setCopie]   = useState('')
+  const [haut, setHaut]     = useState(false)
+  const [cible, setCible]   = useState(init.e)
+  const champ = useRef(null)
 
   useEffect(() => { document.title = 'Médias & désinformation · Chaînes de TV françaises' }, [])
+  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, q, o: ordre }) }, [vue, chaine, annee, cat, q, ordre])
 
-  const ch = CHAINES.find(c => c.id === chaine)
-
-  const parChaine = useMemo(() => {
-    const m = {}
-    ENTREES.forEach(e => { m[e.chaine] = (m[e.chaine] || 0) + 1 })
-    return m
+  // raccourci « / » pour chercher, bouton retour en haut
+  useEffect(() => {
+    const clavier = (ev) => {
+      if (ev.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { ev.preventDefault(); champ.current?.focus() }
+      if (ev.key === 'Escape' && document.activeElement === champ.current) { setQ(''); champ.current.blur() }
+    }
+    const defile = () => setHaut(window.scrollY > 600)
+    window.addEventListener('keydown', clavier); window.addEventListener('scroll', defile, { passive: true })
+    return () => { window.removeEventListener('keydown', clavier); window.removeEventListener('scroll', defile) }
   }, [])
 
-  const duChaine = ENTREES.filter(e => e.chaine === chaine)
-  const parAnnee = (a) => duChaine.filter(e => e.date.startsWith(String(a))).length
+  // lien direct vers une entrée (?e=id)
+  useEffect(() => {
+    if (!cible) return
+    const e = ENTREES.find(x => x.id === cible)
+    if (e) { setVue('faits'); setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setQ(''); setOuvert(o => new Set(o).add(e.id)) }
+    const t = setTimeout(() => {
+      const el = document.getElementById(`e-${cible}`)
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('fn-flash') }
+      setCible('')
+    }, 150)
+    return () => clearTimeout(t)
+  }, [cible])
 
-  const liste = duChaine
-    .filter(e => annee === 'toutes' || e.date.startsWith(String(annee)))
-    .filter(e => cat === 'toutes' || e.categorie === cat)
-    .sort((a, b) => b.date.localeCompare(a.date))
+  const nomChaine = useCallback((id) => (CHAINES.find(c => c.id === id) || {}).nom || id, [])
+  const ts = termes(q)
+  const ch = CHAINES.find(c => c.id === chaine)
+  const accent = vue === 'faits' && ch ? ch.couleur : ACCENT_NEUTRE
 
-  // regroupement par année
+  // filtrage « à facettes » : chaque compteur ignore son propre filtre
+  const filtrer = useCallback((ignore) => ENTREES.filter(e =>
+    (ignore === 'chaine' || chaine === 'toutes' || e.chaine === chaine) &&
+    (ignore === 'annee'  || annee === 'toutes' || e.date.startsWith(String(annee))) &&
+    (ignore === 'cat'    || cat === 'toutes' || e.categorie === cat) &&
+    correspond(texteEntree(e), ts)), [chaine, annee, cat, q]) // eslint-disable-line
+
+  const liste = useMemo(() => filtrer().sort((a, b) => ordre === 'recent' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)), [filtrer, ordre])
+  const cChaine = useMemo(() => { const m = {}; filtrer('chaine').forEach(e => { m[e.chaine] = (m[e.chaine] || 0) + 1 }); return m }, [filtrer])
+  const cAnnee  = useMemo(() => { const m = {}; filtrer('annee').forEach(e => { const y = e.date.slice(0, 4); m[y] = (m[y] || 0) + 1 }); return m }, [filtrer])
+  const cCat    = useMemo(() => { const m = {}; filtrer('cat').forEach(e => { m[e.categorie] = (m[e.categorie] || 0) + 1 }); return m }, [filtrer])
+  const totalChaines = Object.values(cChaine).reduce((a, b) => a + b, 0)
+  const maxAnnee = Math.max(1, ...Object.values(cAnnee))
+
   const groupes = []
   liste.forEach(e => {
     const y = e.date.slice(0, 4)
@@ -39,8 +90,30 @@ export default function FakeNewsMedias() {
     g ? g.items.push(e) : groupes.push({ y, items: [e] })
   })
 
+  const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || q
+  const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setQ('') }
+
+  const copier = async (id) => {
+    const lien = `${window.location.origin}${window.location.pathname}?e=${id}`
+    try { await navigator.clipboard.writeText(lien); setCopie(id); setTimeout(() => setCopie(''), 1800) } catch { window.prompt('Copie ce lien :', lien) }
+  }
+  const exporter = () => {
+    const url = URL.createObjectURL(new Blob([csv(liste, nomChaine)], { type: 'text/csv;charset=utf-8' }))
+    const a = document.createElement('a'); a.href = url; a.download = 'medias-faits.csv'; a.click(); URL.revokeObjectURL(url)
+  }
+  const bascule = (id) => setOuvert(o => { const n = new Set(o); n.has(id) ? n.delete(id) : n.add(id); return n })
+
+  // ouverture d'un usage depuis l'onglet Sources
+  const ouvrir = (u) => {
+    if (u.type === 'fait') setCible(u.id)
+    else { setVue(u.type === 'delais' ? 'delais' : 'pluralisme'); setQ(''); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  }
+
+  const peutChercher = vue !== 'delais'
+
   return (
-    <div className="fn-page" style={{ '--accent': vue === 'faits' ? ch.couleur : '#4a3fd6' }}>
+    <div className="fn-page" style={{ '--accent': accent }}>
+      <a className="fn-skip" href="#fn-contenu">Aller au contenu</a>
       <header className="fn-hero">
         <div className="fn-kicker">Observatoire</div>
         <h1>Médias &amp; désinformation</h1>
@@ -48,96 +121,141 @@ export default function FakeNewsMedias() {
           Faits documentés concernant les chaînes de télévision françaises : informations fausses ou trompeuses,
           sanctions du régulateur, décisions de justice, rectificatifs. Chaque entrée renvoie à ses sources.
         </p>
+        <div className="fn-chiffres">
+          <span><strong>{ENTREES.length}</strong> faits</span>
+          <span><strong>{new Set(ENTREES.map(e => e.chaine)).size}</strong> chaînes</span>
+          <span><strong>{ANNEES[0]}–{ANNEES[ANNEES.length - 1]}</strong></span>
+        </div>
       </header>
 
-      <nav className="fn-tabs" aria-label="Sections">
-        <button className={`fn-tab ${vue === 'faits' ? 'on' : ''}`} onClick={() => setVue('faits')}>🗂️ Faits &amp; décisions</button>
-        <button className={`fn-tab ${vue === 'pluralisme' ? 'on' : ''}`} onClick={() => setVue('pluralisme')}>📊 Pluralisme &amp; traitement</button>
-        <button className={`fn-tab ${vue === 'delais' ? 'on' : ''}`} onClick={() => setVue('delais')}>⏱️ Délais</button>
-      </nav>
-
-      {vue === 'pluralisme' ? <Pluralisme /> : vue === 'delais' ? <Delais /> : (<>
-      <section className="fn-block">
-        <div className="fn-label">1 · Choisis une chaîne</div>
-        <div className="fn-chaines">
-          {CHAINES.map(c => (
-            <button key={c.id} className={`fn-chaine ${chaine === c.id ? 'on' : ''}`}
-              style={{ '--c': c.couleur }} onClick={() => { setChaine(c.id); setAnnee('toutes'); setCat('toutes') }}>
-              <span className="fn-dot" />
-              {c.nom}
-              {parChaine[c.id] ? <em>{parChaine[c.id]}</em> : null}
-            </button>
+      <div className="fn-sticky">
+        <nav className="fn-tabs" aria-label="Sections">
+          {ONGLETS.map(o => (
+            <button key={o.id} className={`fn-tab ${vue === o.id ? 'on' : ''}`} aria-current={vue === o.id ? 'page' : undefined} onClick={() => setVue(o.id)}>{o.label}</button>
           ))}
-        </div>
-      </section>
-
-      <section className="fn-block">
-        <div className="fn-label">2 · Choisis une année</div>
-        <div className="fn-annees">
-          <button className={`fn-pill ${annee === 'toutes' ? 'on' : ''}`} onClick={() => setAnnee('toutes')}>
-            Toutes <em>{duChaine.length}</em>
-          </button>
-          {ANNEES.map(a => (
-            <button key={a} className={`fn-pill ${annee === a ? 'on' : ''}`} onClick={() => setAnnee(a)}>
-              {a} <em>{parAnnee(a)}</em>
-            </button>
-          ))}
-        </div>
-        <div className="fn-cats">
-          <button className={`fn-tag ${cat === 'toutes' ? 'on' : ''}`} onClick={() => setCat('toutes')}>Tous les types</button>
-          {Object.entries(CATEGORIES).map(([k, v]) => (
-            <button key={k} className={`fn-tag ${cat === k ? 'on' : ''}`} onClick={() => setCat(k)}>{v.icone} {v.label}</button>
-          ))}
-        </div>
-      </section>
-
-      <section className="fn-results">
-        <div className="fn-head">
-          <h2><span className="fn-dot big" /> {ch.nom}{annee !== 'toutes' ? ` · ${annee}` : ''}</h2>
-          <span className="fn-count">{liste.length} entrée{liste.length > 1 ? 's' : ''}</span>
-        </div>
-
-        {liste.length === 0 ? (
-          <div className="fn-empty">
-            <div style={{ fontSize: 42 }}>🗂️</div>
-            <strong>Aucune information renseignée pour l'instant</strong>
-            <span>Les entrées sourcées seront ajoutées ici.</span>
+        </nav>
+        {peutChercher && (
+          <div className="fn-search">
+            <span aria-hidden="true">🔍</span>
+            <input ref={champ} type="search" value={q} onChange={e => setQ(e.target.value)}
+              placeholder={vue === 'sources' ? 'Chercher une source, un site, un sujet…' : 'Chercher : nom, mot-clé, Arcom, Villepin, amende…   ( / )'}
+              aria-label="Rechercher" />
+            {q && <button className="fn-x" onClick={() => setQ('')} aria-label="Effacer la recherche">✕</button>}
           </div>
-        ) : groupes.map(g => (
-          <div key={g.y} className="fn-year">
-            <div className="fn-year-title">{g.y}</div>
-            <div className="fn-timeline">
-              {g.items.map(e => {
-                const c = CATEGORIES[e.categorie] || CATEGORIES.polemique
-                return (
-                  <article key={e.id} className="fn-card">
-                    <div className="fn-meta">
-                      <span className="fn-date">{fmtDate(e.date)}</span>
-                      <span className={`fn-type t-${e.categorie}`}>{c.icone} {c.label}</span>
-                    </div>
-                    <h3>{e.titre}</h3>
-                    <p>{e.resume}</p>
-                    <div className="fn-sources">
-                      <span>Sources :</span>
-                      {e.sources.map((s, i) => (
-                        <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">
-                          {s.titre} <em>({domaine(s.url)})</em> ↗
-                        </a>
-                      ))}
-                    </div>
-                  </article>
-                )
-              })}
+        )}
+      </div>
+
+      <main id="fn-contenu">
+      {vue === 'pluralisme' && <Pluralisme q={q} />}
+      {vue === 'delais' && <Delais />}
+      {vue === 'sources' && <Sources q={q} annee={annee} onOuvrir={ouvrir} />}
+
+      {vue === 'faits' && (<>
+        <section className="fn-block fn-filtres">
+          <div className="fn-label">Chaîne</div>
+          <div className="fn-chaines">
+            <button className={`fn-chaine ${chaine === 'toutes' ? 'on' : ''}`} style={{ '--c': ACCENT_NEUTRE }} onClick={() => setChaine('toutes')}>
+              Toutes <em>{totalChaines}</em>
+            </button>
+            {CHAINES.filter(c => cChaine[c.id] || chaine === c.id).map(c => (
+              <button key={c.id} className={`fn-chaine ${chaine === c.id ? 'on' : ''}`} style={{ '--c': c.couleur }} onClick={() => setChaine(chaine === c.id ? 'toutes' : c.id)}>
+                <span className="fn-dot" />{c.nom}<em>{cChaine[c.id] || 0}</em>
+              </button>
+            ))}
+          </div>
+
+          <div className="fn-label sp">Année</div>
+          <div className="fn-annees fn-annees-h">
+            <button className={`fn-pill ${annee === 'toutes' ? 'on' : ''}`} onClick={() => setAnnee('toutes')}>Toutes</button>
+            {ANNEES.map(a => {
+              const n = cAnnee[a] || 0
+              return (
+                <button key={a} className={`fn-pill fn-an ${annee === a ? 'on' : ''}`} disabled={!n && annee !== a} onClick={() => setAnnee(annee === a ? 'toutes' : a)} title={`${n} entrée${n > 1 ? 's' : ''}`}>
+                  <span>{a}</span><em>{n}</em>
+                  <i className="fn-histo" style={{ width: `${(n / maxAnnee) * 100}%` }} />
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="fn-label sp">Type</div>
+          <div className="fn-cats nomt">
+            <button className={`fn-tag ${cat === 'toutes' ? 'on' : ''}`} onClick={() => setCat('toutes')}>Tous les types</button>
+            {Object.entries(CATEGORIES).map(([k, v]) => (
+              <button key={k} className={`fn-tag ${cat === k ? 'on' : ''}`} onClick={() => setCat(cat === k ? 'toutes' : k)}>
+                {v.icone} {v.label} <em>{cCat[k] || 0}</em>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="fn-results">
+          <div className="fn-head">
+            <h2><span className="fn-dot big" /> {chaine === 'toutes' ? 'Toutes les chaînes' : ch.nom}{annee !== 'toutes' ? ` · ${annee}` : ''}</h2>
+            <span className="fn-count" aria-live="polite">{liste.length} entrée{liste.length > 1 ? 's' : ''}</span>
+          </div>
+          <div className="fn-outils">
+            <label>Tri
+              <select value={ordre} onChange={e => setOrdre(e.target.value)}>
+                <option value="recent">Plus récent d’abord</option>
+                <option value="ancien">Plus ancien d’abord</option>
+              </select>
+            </label>
+            <button className="fn-btn" onClick={() => setOuvert(ouvert.size ? new Set() : new Set(liste.map(e => e.id)))}>{ouvert.size ? 'Replier tout' : 'Déplier tout'}</button>
+            <button className="fn-btn" onClick={exporter} disabled={!liste.length}>⬇ Exporter (CSV)</button>
+            {filtresActifs && <button className="fn-btn ghost" onClick={reinit}>Réinitialiser les filtres</button>}
+          </div>
+
+          {liste.length === 0 ? (
+            <div className="fn-empty">
+              <div style={{ fontSize: 42 }}>🗂️</div>
+              <strong>Aucune entrée ne correspond</strong>
+              <span>{q ? 'Essaie moins de mots, ou retire un filtre.' : 'Les entrées sourcées seront ajoutées ici.'}</span>
+              {filtresActifs && <button className="fn-btn" onClick={reinit}>Réinitialiser les filtres</button>}
             </div>
-          </div>
-        ))}
-      </section>
+          ) : groupes.map(g => (
+            <div key={g.y} className="fn-year">
+              <div className="fn-year-title">{g.y} <small>{g.items.length}</small></div>
+              <div className="fn-timeline">
+                {g.items.map(e => {
+                  const c = CATEGORIES[e.categorie] || CATEGORIES.polemique
+                  const col = (CHAINES.find(x => x.id === e.chaine) || {}).couleur
+                  const long = e.resume.length > 300
+                  const deplie = !long || ouvert.has(e.id) || ts.length > 0
+                  return (
+                    <article key={e.id} id={`e-${e.id}`} className="fn-card" onAnimationEnd={ev => ev.currentTarget.classList.remove('fn-flash')}>
+                      <div className="fn-meta">
+                        <span className="fn-date">{fmtDate(e.date)}</span>
+                        {chaine === 'toutes' && <button className="fn-chip" style={{ '--c': col }} onClick={() => setChaine(e.chaine)} title="Filtrer sur cette chaîne"><span className="fn-dot" />{nomChaine(e.chaine)}</button>}
+                        <span className={`fn-type t-${e.categorie}`}>{c.icone} {c.label}</span>
+                        <button className="fn-perma" onClick={() => copier(e.id)} aria-label="Copier le lien vers cette entrée">{copie === e.id ? '✓ Lien copié' : '🔗'}</button>
+                      </div>
+                      <h3>{surligne(e.titre, ts)}</h3>
+                      <p className={deplie ? '' : 'fn-clamp'}>{surligne(e.resume, ts)}</p>
+                      {long && ts.length === 0 && <button className="fn-more" onClick={() => bascule(e.id)}>{deplie ? 'Réduire' : 'Lire la suite'}</button>}
+                      <div className="fn-sources">
+                        <span>Sources :</span>
+                        {e.sources.map((s, i) => (
+                          <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.titre} <em>({domaine(s.url)})</em> ↗</a>
+                        ))}
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
       </>)}
+      </main>
 
       <footer className="fn-foot">
         Cette page ne recense que des faits publics et sourcés (décisions du régulateur, jugements, vérifications publiées,
-        rectificatifs). Elle n'est pas exhaustive et ne porte aucun jugement sur les personnes. Une erreur ? Signale-la pour correction.
+        rectificatifs). Elle n'est pas exhaustive et ne porte aucun jugement sur les personnes. Une mise en cause n’est pas une condamnation :
+        quand aucune décision n’est connue, l’entrée le dit. Une erreur ? Signale-la pour correction.
       </footer>
+
+      {haut && <button className="fn-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Retour en haut">↑</button>}
     </div>
   )
 }
