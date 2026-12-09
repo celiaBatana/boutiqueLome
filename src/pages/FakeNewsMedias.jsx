@@ -43,6 +43,7 @@ export default function FakeNewsMedias() {
   const [preuve, setPreuve] = useState(init.p)
   const [q, setQ]           = useState(init.q)
   const [ordre, setOrdre]   = useState(init.o)
+  const [grp, setGrp]       = useState(init.g === 'annee' ? 'annee' : 'partie') // regroupement : par année ou par partie
   const [ouvert, setOuvert] = useState(() => new Set())
   const [copie, setCopie]   = useState('')
   const [haut, setHaut]     = useState(false)
@@ -63,7 +64,7 @@ export default function FakeNewsMedias() {
     return () => { document.body.style.overflow = avant; window.removeEventListener('keydown', touche); mq.removeEventListener('change', ferme) }
   }, [panneau])
   useEffect(() => { document.title = 'Médias & désinformation · observatoire des faits documentés' }, [])
-  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, s: sujet, p: preuve, q, o: ordre }) }, [vue, chaine, annee, cat, sujet, preuve, q, ordre])
+  useEffect(() => { ecrireUrl({ v: vue, c: chaine, a: annee, t: cat, s: sujet, p: preuve, q, o: ordre, g: grp }) }, [vue, chaine, annee, cat, sujet, preuve, q, ordre, grp])
 
   // raccourci « / » pour chercher, bouton retour en haut
   useEffect(() => {
@@ -112,13 +113,28 @@ export default function FakeNewsMedias() {
   const totalChaines = Object.values(cChaine).reduce((a, b) => a + b, 0)
   const maxAnnee = Math.max(1, ...Object.values(cAnnee))
 
+  // Regroupement : par année (frise) ou par partie, dans l'ordre d'une démonstration
+  const PARTIES = [
+    { id: 'erreurs', titre: 'Erreurs, fausses informations et rectificatifs', aide: 'Ce que des chaînes ont diffusé de faux ou d’inexact, et ce qu’elles ont corrigé.' },
+    { id: 'regulateur', titre: 'Ce que l’Arcom a sanctionné', aide: 'Avertissements, mises en demeure et amendes du régulateur.' },
+    { id: 'justice', titre: 'Décisions de justice', aide: 'Condamnations et arrêts, y compris du Conseil d’État.' },
+    { id: 'pressions', titre: 'Pressions sur les journalistes et les humoristes', aide: 'Suspensions, licenciements, départs, grèves et campagnes.' },
+    { id: 'polemiques', titre: 'Autres polémiques documentées', aide: 'Cas qui ont donné lieu à une saisine, un communiqué ou un débat public, sans décision.' },
+  ]
+  const partieDe = (e) => (e.sujets || []).includes('presse-libre') ? 'pressions'
+    : e.categorie === 'sanction' ? 'regulateur'
+    : e.categorie === 'condamnation' ? 'justice'
+    : (e.categorie === 'fausse-info' || e.categorie === 'rectificatif') ? 'erreurs' : 'polemiques'
   const groupes = []
-  liste.forEach(e => {
-    const y = e.date.slice(0, 4)
-    const g = groupes.find(x => x.y === y)
-    g ? g.items.push(e) : groupes.push({ y, items: [e] })
-  })
-
+  if (grp === 'partie') {
+    PARTIES.forEach(p => { const items = liste.filter(e => partieDe(e) === p.id); if (items.length) groupes.push({ y: p.id, titre: p.titre, aide: p.aide, items }) })
+  } else {
+    liste.forEach(e => {
+      const y = e.date.slice(0, 4)
+      const g = groupes.find(x => x.y === y)
+      g ? g.items.push(e) : groupes.push({ y, titre: y, items: [e] })
+    })
+  }
   const nbFiltres = (chaine !== 'toutes') + (annee !== 'toutes') + (cat !== 'toutes') + (sujet !== 'tous') + (preuve !== 'toutes')
   const filtresActifs = chaine !== 'toutes' || annee !== 'toutes' || cat !== 'toutes' || sujet !== 'tous' || preuve !== 'toutes' || q
   const reinit = () => { setChaine('toutes'); setAnnee('toutes'); setCat('toutes'); setSujet('tous'); setPreuve('toutes'); setQ('') }
@@ -282,6 +298,12 @@ export default function FakeNewsMedias() {
             <span className="fn-count" aria-live="polite">{liste.length} entrée{liste.length > 1 ? 's' : ''}</span>
           </div>
           <div className="fn-outils">
+            <label>Regrouper par
+              <select value={grp} onChange={e => setGrp(e.target.value)}>
+                <option value="partie">Type de fait</option>
+                <option value="annee">Année</option>
+              </select>
+            </label>
             <label>Tri
               <select value={ordre} onChange={e => setOrdre(e.target.value)}>
                 <option value="recent">Plus récent d’abord</option>
@@ -302,7 +324,8 @@ export default function FakeNewsMedias() {
             </div>
           ) : groupes.map(g => (
             <div key={g.y} className="fn-year">
-              <div className="fn-year-title">{g.y} <small>{g.items.length}</small></div>
+              <div className="fn-year-title">{g.titre} <small>{g.items.length}</small></div>
+              {g.aide && <p className="fn-year-aide">{g.aide}</p>}
               <div className="fn-timeline">
                 {g.items.map(e => {
                   const c = CATEGORIES[e.categorie] || CATEGORIES.polemique

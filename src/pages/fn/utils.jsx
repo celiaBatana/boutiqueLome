@@ -43,7 +43,7 @@ export const typeSource = (url) => {
 // URL de la page : états partagés dans la query string
 export const lireUrl = () => {
   const p = new URLSearchParams(window.location.search)
-  return { v: p.get('v') || 'faits', c: p.get('c') || 'toutes', a: p.get('a') || 'toutes', t: p.get('t') || 'toutes', q: p.get('q') || '', e: p.get('e') || '', o: p.get('o') || 'recent', s: p.get('s') || 'tous', p: p.get('p') || 'toutes' }
+  return { v: p.get('v') || 'faits', c: p.get('c') || 'toutes', a: p.get('a') || 'toutes', t: p.get('t') || 'toutes', q: p.get('q') || '', e: p.get('e') || '', o: p.get('o') || 'recent', g: p.get('g') || 'partie', s: p.get('s') || 'tous', p: p.get('p') || 'toutes' }
 }
 export const ecrireUrl = (etat) => {
   const p = new URLSearchParams()
@@ -55,6 +55,7 @@ export const ecrireUrl = (etat) => {
   if (etat.p && etat.p !== 'toutes') p.set('p', etat.p)
   if (etat.q) p.set('q', etat.q)
   if (etat.o !== 'recent') p.set('o', etat.o)
+  if (etat.g && etat.g !== 'partie') p.set('g', etat.g)
   const s = p.toString()
   window.history.replaceState(null, '', window.location.pathname + (s ? `?${s}` : ''))
 }
