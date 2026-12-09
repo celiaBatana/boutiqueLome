@@ -330,3 +330,9 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
   .me-toc a { color: var(--muted); text-decoration: none; font-weight: 600; }
   .me-toc a:hover { color: var(--accent); }
 }
+
+.fn-src { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
+.fn-src > summary { cursor: pointer; font-weight: 700; color: var(--muted); list-style-position: inside; }
+.fn-src > summary span { font-weight: 500; font-size: 12px; margin-left: 4px; }
+.fn-src .fn-sources { border-top: 0; margin-top: 8px; padding-top: 0; }
+@media (min-width: 900px) { .pl-som ol { columns: 2; column-gap: 28px; display: block; } .pl-som li { break-inside: avoid; margin-bottom: 6px; } }

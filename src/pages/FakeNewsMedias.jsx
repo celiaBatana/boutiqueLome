@@ -321,12 +321,14 @@ export default function FakeNewsMedias() {
                           <button key={x.id} className={`fn-sujet ${sujet === x.id ? 'on' : ''}`} onClick={() => setSujet(sujet === x.id ? 'tous' : x.id)} title="Filtrer sur ce sujet">{x.icone} {x.label}</button>
                         ))}
                       </div>
-                      <div className="fn-sources">
-                        <span>Sources :</span>
-                        {e.sources.map((s, i) => (
-                          <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.titre} <em>({domaine(s.url)})</em> ↗</a>
-                        ))}
-                      </div>
+                      <details className="fn-src" open={ts.length > 0 || undefined}>
+                        <summary>Sources ({e.sources.length}) <span>{[...new Set(e.sources.map(s => domaine(s.url)))].join(', ')}</span></summary>
+                        <div className="fn-sources">
+                          {e.sources.map((s, i) => (
+                            <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">{s.titre} <em>({domaine(s.url)})</em> ↗</a>
+                          ))}
+                        </div>
+                      </details>
                     </article>
                   )
                 })}
