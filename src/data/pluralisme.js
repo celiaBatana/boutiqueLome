@@ -19,21 +19,6 @@ export const FAMILLES = {
 
 export const INDICATEURS = [
   {
-    id: 'rsf-nuit-cnews', niveau: 'etude', chaine: 'CNews',
-    titre: 'CNews : où se situe l’antenne de chaque famille politique ? (la nuit)',
-    constat: 'Part du temps d’antenne de chaque famille politique diffusée entre minuit et 7 h : 60 % pour la gauche, moins de 5 % pour la droite et moins de 2 % pour l’extrême droite.',
-    periode: 'Mars 2025', perimetre: 'Bandeaux « personnalité politique » de CNews',
-    methode: 'RSF : une capture d’écran toutes les 10 secondes sur BFMTV, CNews, franceinfo et LCI (plus d’un million de captures, près de 700 000 bandeaux analysés), lecture automatique puis vérifications manuelles.',
-    charts: [ { titre: 'Part de l’antenne de chaque famille diffusée la nuit (0 h – 7 h)', unite: '%', max: 100, series: [
-      { label: 'Gauche', valeur: 60.13, f: 'gauche' }, { label: 'Droite', valeur: 4.87, f: 'droite' }, { label: 'Extrême droite', valeur: 1.62, f: 'ed' } ] } ],
-    limites: 'Les bandeaux ne donnent pas le temps de parole à la seconde près. Une seule période (mars 2025). Les chiffres de la nuit pour « Ensemble » ne figurent pas dans les sources consultées.',
-    position: 'La chaîne affiche en bandeau : « Conformément à la loi, CNews respecte le pluralisme et le temps de parole » (cité par RSF). Selon RSF, ces « rattrapages nocturnes » donnent artificiellement du temps de parole aux forces privées d’antenne en journée.',
-    sources: [
-      { titre: 'RSF – « Le grand contournement »', url: 'https://rsf.org/fr/pluralisme-en-france-sur-cnews-le-grand-contournement' },
-      { titre: 'RSF – données et méthodologie', url: 'https://rsf.org/fr/enqu%C3%AAte-rsf-pluralisme-en-france-sur-cnews-le-grand-contournement-donn%C3%A9es-et-m%C3%A9thodologie' },
-      { titre: 'Public Sénat', url: 'https://www.publicsenat.fr/actualites/societe/pluralisme-de-linformation-reporters-sans-frontieres-pointe-du-doigt-cnews-pour-manquement-au-pluralisme' } ],
-  },
-  {
     id: 'rsf-jour-cnews', niveau: 'etude', chaine: 'CNews',
     titre: 'CNews : qui apparaît en journée ?',
     constat: 'En journée (forte audience), l’extrême droite représente 40,6 % des bandeaux de personnalités politiques, la droite 28,2 %, Ensemble 15,7 % et la gauche 15,4 %.',
@@ -47,6 +32,21 @@ export const INDICATEURS = [
     sources: [
       { titre: 'Public Sénat', url: 'https://www.publicsenat.fr/actualites/societe/pluralisme-de-linformation-reporters-sans-frontieres-pointe-du-doigt-cnews-pour-manquement-au-pluralisme' },
       { titre: 'RSF – « Le grand contournement »', url: 'https://rsf.org/fr/pluralisme-en-france-sur-cnews-le-grand-contournement' } ],
+  },
+  {
+    id: 'rsf-nuit-cnews', niveau: 'etude', chaine: 'CNews',
+    titre: 'CNews : où se situe l’antenne de chaque famille politique ? (la nuit)',
+    constat: 'Part du temps d’antenne de chaque famille politique diffusée entre minuit et 7 h : 60 % pour la gauche, moins de 5 % pour la droite et moins de 2 % pour l’extrême droite.',
+    periode: 'Mars 2025', perimetre: 'Bandeaux « personnalité politique » de CNews',
+    methode: 'RSF : une capture d’écran toutes les 10 secondes sur BFMTV, CNews, franceinfo et LCI (plus d’un million de captures, près de 700 000 bandeaux analysés), lecture automatique puis vérifications manuelles.',
+    charts: [ { titre: 'Part de l’antenne de chaque famille diffusée la nuit (0 h – 7 h)', unite: '%', max: 100, series: [
+      { label: 'Gauche', valeur: 60.13, f: 'gauche' }, { label: 'Droite', valeur: 4.87, f: 'droite' }, { label: 'Extrême droite', valeur: 1.62, f: 'ed' } ] } ],
+    limites: 'Les bandeaux ne donnent pas le temps de parole à la seconde près. Une seule période (mars 2025). Les chiffres de la nuit pour « Ensemble » ne figurent pas dans les sources consultées.',
+    position: 'La chaîne affiche en bandeau : « Conformément à la loi, CNews respecte le pluralisme et le temps de parole » (cité par RSF). Selon RSF, ces « rattrapages nocturnes » donnent artificiellement du temps de parole aux forces privées d’antenne en journée.',
+    sources: [
+      { titre: 'RSF – « Le grand contournement »', url: 'https://rsf.org/fr/pluralisme-en-france-sur-cnews-le-grand-contournement' },
+      { titre: 'RSF – données et méthodologie', url: 'https://rsf.org/fr/enqu%C3%AAte-rsf-pluralisme-en-france-sur-cnews-le-grand-contournement-donn%C3%A9es-et-m%C3%A9thodologie' },
+      { titre: 'Public Sénat', url: 'https://www.publicsenat.fr/actualites/societe/pluralisme-de-linformation-reporters-sans-frontieres-pointe-du-doigt-cnews-pour-manquement-au-pluralisme' } ],
   },
   {
     id: 'arcom-cnews-2026', niveau: 'officiel', chaine: 'CNews',
