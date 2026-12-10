@@ -32,7 +32,11 @@ export default function Proprietaires() {
               </div>
             ))}
           </div>
-          <dl className="pl-dl"><dt>Limites</dt><dd>{MILLIARDAIRES.limites}</dd></dl>
+          <dl className="pl-dl">
+            <dt>Pour vérifier</dt>
+            <dd><ul>{MILLIARDAIRES.verifier.map(v => (<li key={v.k}><a href={SRC_MILL[v.k].url} target="_blank" rel="noopener noreferrer">{SRC_MILL[v.k].titre} ↗</a> — {v.note}</li>))}</ul></dd>
+            <dt>Limites</dt><dd>{MILLIARDAIRES.limites}</dd>
+          </dl>
         </article>
         <article className="fn-card pl-card">
           <div className="fn-meta"><span className="pl-badge n-analyse">🏢 Propriété</span><span className="fn-date">Consulté le 9 déc. 2026</span><span className="pl-chaine">Télévision et radio</span></div>
