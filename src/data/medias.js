@@ -19,7 +19,7 @@ export const CHAINES = [
 ]
 
 // Date de la dernière mise à jour des données (à modifier à chaque ajout ou correction)
-export const MAJ = '2026-12-09'
+export const MAJ = '2026-12-10'
 
 // Niveau de preuve d'une entrée : sur quoi repose le fait
 export const PREUVES = {

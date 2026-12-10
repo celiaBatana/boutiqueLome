@@ -17,3 +17,21 @@ export const LIGNES = [
   { medias: 'C8', groupe: 'Groupe Canal+ (ancien)', actionnaire: 'Bolloré (ancien actionnaire de référence)', detail: 'Fréquence TNT non reconduite en 2025 par l’Arcom : la chaîne n’émet plus.', src: ['ps'] },
   { medias: 'France 2, France 3, franceinfo, France Inter, Radio France', groupe: 'Audiovisuel public', actionnaire: 'État (financement public)', detail: 'France Télévisions et Radio France sont financées par des fonds publics ; leur budget est examiné chaque année au Parlement.', src: ['an'] },
 ]
+
+// « Une poignée de milliardaires » : ce que disent les sources, et ce qu'elles mesurent vraiment.
+export const MILLIARDAIRES = {
+  intro: 'On lit souvent que « dix milliardaires possèdent les médias français ». Le chiffre existe dans plusieurs sources, mais il ne mesure pas la même chose d’une source à l’autre.',
+  reperes: [
+    { quoi: 'Quotidiens nationaux', chiffre: '90 % des ventes (papier et numérique) seraient contrôlées par 10 milliardaires', qui: 'La Boussole, reprenant des travaux sur la concentration de la presse', src: 'lab' },
+    { quoi: 'Télévision et radio (ancien)', chiffre: 'les mêmes dix possèderaient des télévisions et radios totalisant 55 % et 40 % des parts d’audience', qui: 'Calcul du média Basta !, d’après un article ancien (années 2010) : à ne pas lire comme un chiffre actuel', src: 'bas' },
+    { quoi: 'Médias privés (tous supports)', chiffre: '9 milliardaires détiendraient plus de 80 % des médias privés', qui: 'Blog Geopix ; la définition de « médias » n’est pas précisée dans l’extrait que j’ai lu', src: 'geo' },
+    { quoi: 'Catalogue de médias', chiffre: '10 milliardaires possèdent au moins un média dans le catalogue de Facteur (Bolloré, Arnault, Ladreit de Lacharrière, Křetínský, Saadé, Niel, Bouygues, Pinault, Mohn, Dassault)', qui: 'Facteur, site d’évaluation des médias ; il compte les propriétaires, pas l’audience', src: 'fac' },
+  ],
+  limites: 'Les chiffres ne se comparent pas : certains portent sur les ventes de quotidiens, d’autres sur l’audience, d’autres sur le nombre de titres. Aucun n’est une source officielle, et je n’ai pas pu consulter l’étude d’origine de chacun. Le nombre « dix » dépend de qui on compte (un groupe comme le Crédit Mutuel n’est pas une fortune individuelle, et une famille compte pour un). Être propriétaire n’établit pas, à soi seul, une influence sur la rédaction ; les départs de journalistes chez Bolloré (onglet Pluralisme, rubrique 5) sont un autre type d’élément, qui porte sur des cas précis.',
+}
+export const SRC_MILL = {
+  lab: { titre: 'La Boussole, « 10 milliardaires accaparent 90 % des ventes de quotidiens nationaux en France »', url: 'https://www.labouscule.com/ethique-solidarite/10-milliardaires-saccaparent-90-des-ventes-de-quotidiens-nationaux/' },
+  bas: { titre: 'Basta !, « Le pouvoir d’influence délirant des dix milliardaires qui possèdent la presse française »', url: 'https://basta.media/le-pouvoir-d-influence-delirant-des-dix-milliardaires-qui-possedent-la-presse' },
+  geo: { titre: 'Geopix, « Qui possède les médias français ? »', url: 'https://geopix.blog/qui-possede-les-medias-francais-milliardaires/' },
+  fac: { titre: 'Facteur, « À qui appartiennent les médias en France ? La liste »', url: 'https://facteur.app/catalogue/proprietaires' },
+}

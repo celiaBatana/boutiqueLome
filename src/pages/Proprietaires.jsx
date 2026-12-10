@@ -1,4 +1,4 @@
-import { LIGNES, SRC } from '../data/proprietaires'
+import { LIGNES, SRC, MILLIARDAIRES, SRC_MILL } from '../data/proprietaires'
 
 const domaine = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 
@@ -18,6 +18,22 @@ export default function Proprietaires() {
       </section>
 
       <section className="fn-results">
+        <article className="fn-card pl-card">
+          <div className="fn-meta"><span className="pl-badge n-analyse">💶 Concentration</span><span className="fn-date">Consulté le 10 déc. 2026</span><span className="pl-chaine">Presse, télévision et radio</span></div>
+          <h3>« Dix milliardaires possèdent les médias » : que mesure ce chiffre ?</h3>
+          <p>{MILLIARDAIRES.intro}</p>
+          <div className="pr-liste">
+            {MILLIARDAIRES.reperes.map((r, i) => (
+              <div className="pr-ligne" key={i}>
+                <div className="pr-medias"><strong>{r.quoi}</strong></div>
+                <div className="pr-qui"><strong>{r.chiffre}</strong><span>{r.qui}</span>
+                  <small><a href={SRC_MILL[r.src].url} target="_blank" rel="noopener noreferrer">{domaine(SRC_MILL[r.src].url)} ↗</a></small>
+                </div>
+              </div>
+            ))}
+          </div>
+          <dl className="pl-dl"><dt>Limites</dt><dd>{MILLIARDAIRES.limites}</dd></dl>
+        </article>
         <article className="fn-card pl-card">
           <div className="fn-meta"><span className="pl-badge n-analyse">🏢 Propriété</span><span className="fn-date">Consulté le 9 déc. 2026</span><span className="pl-chaine">Télévision et radio</span></div>
           <h3>Actionnaires de référence, par groupe</h3>
