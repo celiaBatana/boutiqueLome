@@ -512,7 +512,7 @@ export const INDICATEURS = [
     id: 'sherbrooke-questions-droite-radicale', niveau: 'analyse', chaine: 'Matinales (service public et privé)',
     sujets: ['droite-ed', 'pluralisme'],
     titre: 'Mémoire universitaire : questions et interruptions face aux invités de droite radicale en matinale',
-    constat: 'Un travail de recherche de l’Université de Sherbrooke (revue Omilía, 2025) analyse les questions et les interruptions adressées par les journalistes aux invités RN et Reconquête ! dans les matinales. Il conclut que les invités de droite radicale reçoivent des questions qui menacent leur « face » et que les questions du service public sont les plus menaçantes. Il note aussi des différences entre RN et Reconquête !.',
+    constat: 'Un travail de recherche de l’Université de Sherbrooke (revue Omilía, 2025) analyse les questions et les interruptions adressées par les journalistes aux invités RN et Reconquête ! dans les matinales. Il conclut que les invités de droite radicale reçoivent des questions qui menacent leur « face » et que les questions du service public sont les plus menaçantes. Il note aussi des différences entre RN et Reconquête.',
     periode: '2025', perimetre: 'Entretiens matinaux, échantillon limité',
     methode: 'Analyse conversationnelle (questions de type « Bavelas », interruptions) comparée à des travaux antérieurs.',
     charts: [],

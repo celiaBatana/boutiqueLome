@@ -92,7 +92,7 @@
 .pl-chaine { font-size: 12px; color: var(--muted); font-weight: 600; }
 .pl-card { margin-top: 16px; }
 .pl-card::before { display: none; }
-.pl-constat { font-weight: 600; color: var(--txt) !important; }
+.pl-constat { font-weight: 400; color: var(--txt) !important; }
 .pl-chart { margin: 4px 0 14px; padding: 14px 16px; background: color-mix(in srgb, var(--accent) 5%, var(--card)); border: 1px solid var(--line); border-radius: 14px; }
 .pl-chart figcaption { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
 .pl-bar { display: grid; grid-template-columns: minmax(110px, 190px) 1fr auto; align-items: center; gap: 10px; margin-top: 7px; font-size: 13px; }
@@ -171,7 +171,7 @@ mark { background: #ffe58a; color: #1a1400; border-radius: 4px; padding: 0 2px; 
 .fn-more { cursor: pointer; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; padding: 0 0 10px; }
 .fn-flash { animation: fnflash 2.2s ease-out 1; }
 @keyframes fnflash { 0%, 40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: 0 6px 22px rgba(16,24,40,.05); } }
-.fn-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: var(--accent); color: #fff; font-size: 20px; font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,.25); z-index: 30; }
+.fn-top { position: fixed; right: 18px; bottom: 18px; width: 38px; height: 38px; opacity: .85; border-radius: 50%; border: 0; cursor: pointer; background: var(--accent); color: #fff; font-size: 20px; font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,.25); z-index: 30; }
 .fn-link { cursor: pointer; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 13px; text-align: left; padding: 2px 0; text-decoration: underline; text-underline-offset: 3px; }
 
 .pl-som { margin-top: 12px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 16px; font-size: 13.5px; }
